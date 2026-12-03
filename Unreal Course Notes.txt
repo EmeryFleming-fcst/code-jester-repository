@@ -3,6 +3,8 @@ Tested with Unreal 5.8 and Rider
 Include Courses, Course Order, and Explanation
 Include Quizzes
 Assignment at the end of each
+Give warning that there won't be as much hand holding.
+Design Patterns
 --------------------------------------------------------------------------------------------
 Explain why FVector, FText, etc are used.
 TEXT Macro Explanation
@@ -55,3 +57,22 @@ Chapter 5
 -- 5.7: Video of your character moving in the world.
 -- 5.17: Video of turning/moving character with crosshair.
 -- 5:27: Video of shooting the character and it's death animation.
+-- 5:40: Image of behavior Tree
+-- 5.49: Game with Level
+
+-- Issues with Particle System?
+
+UNIT 3
+--- Chapter 2
+-- 2.2: Can Add Starter Content from previous project. Otherwise, talk to the instructor.
+-- 2.11: Image of Level
+-- 2.17: Image/Video of Game playing through to completion
+--- Chapter 3
+-- 3.4: Image of the level
+-- 3.14: Video of Tank Moving
+-- 3.21: Crystal Collection
+-- 3.28: Projectile Hitting Vehicle
+-- 3.36: Video of your own Custom Level
+--- Chapter 4
+-- 4.4: Image of character
+-- 4.11: Player Moving and Turning
