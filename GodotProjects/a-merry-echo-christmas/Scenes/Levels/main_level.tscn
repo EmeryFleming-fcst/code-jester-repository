@@ -2,14 +2,18 @@
 
 [ext_resource type="Script" uid="uid://2xddrfylpyuq" path="res://Scripts/Levels/MainLevel.cs" id="1_o3eya"]
 [ext_resource type="PackedScene" uid="uid://dhnucipalar0i" path="res://Scenes/Modules/Input/c_input_module.tscn" id="1_s08vq"]
+[ext_resource type="PackedScene" uid="uid://blde3wthi8j5a" path="res://Scenes/Modules/Processing/processing_module.tscn" id="3_tgb3g"]
 
-[node name="MainLevel" type="Node2D" unique_id=43076958 node_paths=PackedStringArray("backgroundParentNode", "inputModule")]
+[node name="MainLevel" type="Node2D" unique_id=43076958 node_paths=PackedStringArray("backgroundParentNode", "inputModule", "processingModule")]
 script = ExtResource("1_o3eya")
 backgroundParentNode = NodePath("Background")
 inputModule = NodePath("Modules/CInputModule")
+processingModule = NodePath("Modules/ProcessingModule")
 
 [node name="Background" type="Node2D" parent="." unique_id=1167599885]
 
 [node name="Modules" type="Node" parent="." unique_id=1594934699]
 
 [node name="CInputModule" parent="Modules" unique_id=1027661462 instance=ExtResource("1_s08vq")]
+
+[node name="ProcessingModule" parent="Modules" unique_id=818252802 instance=ExtResource("3_tgb3g")]

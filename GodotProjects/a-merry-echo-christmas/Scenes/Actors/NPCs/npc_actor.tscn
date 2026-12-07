@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://b38gi2ogvwps8"]
+
+[node name="NPCActor" type="CharacterBody2D" unique_id=1396837506]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=797575086]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2082041060]

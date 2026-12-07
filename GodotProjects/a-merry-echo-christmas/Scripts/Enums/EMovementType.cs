@@ -7,6 +7,7 @@
 public enum EMovementType
 {
     ControlledMovement,
+    ControlledUnidirectionalMovement,
     DirectionalMovement,
     DestinationMovement
     

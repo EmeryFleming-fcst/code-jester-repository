@@ -1,6 +1,7 @@
 using Godot;
 using Chimera.Animations;
 using Chimera.Modules.Input;
+using Chimera.Modules.Processing;
 
 /// <summary>
 /// The glue class for the MainLevel of AMerryEchoChristmas.
@@ -27,6 +28,7 @@ public partial class MainLevel : Node
 
     [ExportGroup("Scene Modules")] 
     [Export] private CInputModule inputModule;
+    [Export] private CProcessingModule processingModule;
 
     #endregion
     
@@ -43,6 +45,19 @@ public partial class MainLevel : Node
     
     #endregion
 
+    #region Private Enabler Methods
+
+    /// <summary>
+    /// Enables the processing module.
+    /// </summary>
+    /// <param name="enabled">Whether the processing module should be enabled or not</param>
+    private void EnableProcessingModule(bool enabled)
+    {
+        processingModule.EnableAllProcessing(enabled);
+        
+    } // end method
+    
+    #endregion
     
     #region Private Loading Methods
 
