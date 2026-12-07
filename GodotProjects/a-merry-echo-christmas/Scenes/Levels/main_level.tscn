@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bxui54eohjvhh"]
+
+[ext_resource type="Script" uid="uid://2xddrfylpyuq" path="res://Scripts/Levels/MainLevel.cs" id="1_o3eya"]
+[ext_resource type="PackedScene" uid="uid://dhnucipalar0i" path="res://Scenes/Modules/Input/c_input_module.tscn" id="1_s08vq"]
+
+[node name="MainLevel" type="Node2D" unique_id=43076958 node_paths=PackedStringArray("backgroundParentNode", "inputModule")]
+script = ExtResource("1_o3eya")
+backgroundParentNode = NodePath("Background")
+inputModule = NodePath("Modules/CInputModule")
+
+[node name="Background" type="Node2D" parent="." unique_id=1167599885]
+
+[node name="Modules" type="Node" parent="." unique_id=1594934699]
+
+[node name="CInputModule" parent="Modules" unique_id=1027661462 instance=ExtResource("1_s08vq")]

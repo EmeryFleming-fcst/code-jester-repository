@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://bwg3c0j4j0htj"]
+
+[ext_resource type="Texture2D" uid="uid://4fsi0fmyn1e8" path="res://Assets/Base/EchoXmasBase 640x360-1.png" id="1_2u4j0"]
+[ext_resource type="Script" uid="uid://2q1544hlo5lp" path="res://Scripts/Animation/CAnimator.cs" id="1_k7615"]
+[ext_resource type="Texture2D" uid="uid://fmddujm3w44p" path="res://Assets/Base/EchoXmasBase 640x360-2.png" id="2_kowwq"]
+[ext_resource type="Texture2D" uid="uid://cprt53p3j6c8c" path="res://Assets/Base/EchoXmasBase 640x360-3.png" id="3_k7615"]
+[ext_resource type="Texture2D" uid="uid://ducv563cw34fe" path="res://Assets/Base/EchoXmasBase 640x360-4.png" id="4_gsj62"]
+
+[sub_resource type="Animation" id="Animation_7b78q"]
+resource_name = "Background_Idle"
+loop_mode = 1
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("1_2u4j0"), ExtResource("2_kowwq"), ExtResource("3_k7615"), ExtResource("4_gsj62")]
+}
+
+[sub_resource type="Animation" id="Animation_ug1sx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_2u4j0")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_clbtj"]
+_data = {
+&"Background_Idle": SubResource("Animation_7b78q"),
+&"RESET": SubResource("Animation_ug1sx")
+}
+
+[node name="LevelBackground" type="Node2D" unique_id=618108484 node_paths=PackedStringArray("animationPlayer")]
+script = ExtResource("1_k7615")
+animationPlayer = NodePath("AnimationPlayer")
+animationName = "Background_Idle"
+loop = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=518023599]
+z_index = -1
+position = Vector2(320, 180)
+texture = ExtResource("1_2u4j0")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1636523473]
+libraries/ = SubResource("AnimationLibrary_clbtj")
