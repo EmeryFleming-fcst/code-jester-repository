@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dbtk6iq3r2x0o"]
+
+[ext_resource type="Script" uid="uid://dvxhtm5xps6u0" path="res://Scripts/Levels/Main.cs" id="1_s0gyx"]
+[ext_resource type="PackedScene" uid="uid://ba48dcrxieto2" path="res://Scenes/Characters/Player/player.tscn" id="2_yjsus"]
+
+[node name="Main" type="Node3D" unique_id=286436941]
+script = ExtResource("1_s0gyx")
+
+[node name="Player" parent="." unique_id=2092595894 instance=ExtResource("2_yjsus")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1493938738]
+transform = Transform3D(0.99994546, 0, -0.010448158, 0, 1, 0, 0.010448158, 0, 0.99994546, -0.02440381, 0, 4.208179)

@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://ba48dcrxieto2"]
+
+[ext_resource type="Texture2D" uid="uid://dlocx6k6du4hi" path="res://Assets/Sprites/Characters/Player/Idle Blinking/Idle Blinking_000.png" id="1_46w32"]
+[ext_resource type="Script" uid="uid://bg6yl8hkffm88" path="res://Scripts/Characters/Player/Player.cs" id="1_eiaiy"]
+[ext_resource type="Texture2D" uid="uid://ww1aim63swyy" path="res://Assets/Sprites/Characters/Player/Idle Blinking/Idle Blinking_001.png" id="2_eiaiy"]
+[ext_resource type="Texture2D" uid="uid://drgmlyik4tufj" path="res://Assets/Sprites/Characters/Player/Idle Blinking/Idle Blinking_002.png" id="3_cflke"]
+[ext_resource type="Texture2D" uid="uid://wwlp6l435d24" path="res://Assets/Sprites/Characters/Player/Sliding/Sliding_000.png" id="3_gelu2"]
+[ext_resource type="Texture2D" uid="uid://d0qth6rpmrgpo" path="res://Assets/Sprites/Characters/Player/Idle Blinking/Idle Blinking_003.png" id="4_4yec0"]
+[ext_resource type="Texture2D" uid="uid://csff0i2ialiu8" path="res://Assets/Sprites/Characters/Player/Sliding/Sliding_001.png" id="4_uvgfe"]
+[ext_resource type="Texture2D" uid="uid://b5475p25wp3i0" path="res://Assets/Sprites/Characters/Player/Sliding/Sliding_002.png" id="5_e5xbx"]
+[ext_resource type="Texture2D" uid="uid://dvklkudfegcdu" path="res://Assets/Sprites/Characters/Player/Idle Blinking/Idle Blinking_004.png" id="5_me3gr"]
+[ext_resource type="Texture2D" uid="uid://bm23yjcedhul2" path="res://Assets/Sprites/Characters/Player/Idle Blinking/Idle Blinking_005.png" id="6_2iqoh"]
+[ext_resource type="Texture2D" uid="uid://b3plhtmipen0w" path="res://Assets/Sprites/Characters/Player/Sliding/Sliding_003.png" id="6_8uivy"]
+[ext_resource type="Texture2D" uid="uid://cyawgduoow8bc" path="res://Assets/Sprites/Characters/Player/Idle Blinking/Idle Blinking_006.png" id="7_gii1i"]
+[ext_resource type="Texture2D" uid="uid://c23xixl380cgg" path="res://Assets/Sprites/Characters/Player/Sliding/Sliding_004.png" id="7_yfcdn"]
+[ext_resource type="Texture2D" uid="uid://b6mbjnory6yis" path="res://Assets/Sprites/Characters/Player/Idle Blinking/Idle Blinking_007.png" id="8_1ujki"]
+[ext_resource type="Texture2D" uid="uid://cuqjvjm7xy4gi" path="res://Assets/Sprites/Characters/Player/Sliding/Sliding_005.png" id="8_68bc3"]
+[ext_resource type="Texture2D" uid="uid://cnx3su0ymj1uq" path="res://Assets/Sprites/Characters/Player/Idle Blinking/Idle Blinking_008.png" id="9_gs6v2"]
+[ext_resource type="Texture2D" uid="uid://5hxu0h7k1yo5" path="res://Assets/Sprites/Characters/Player/Idle Blinking/Idle Blinking_009.png" id="10_ywskp"]
+[ext_resource type="Texture2D" uid="uid://ba3aikkb2kqpn" path="res://Assets/Sprites/Characters/Player/Idle Blinking/Idle Blinking_010.png" id="11_gelu2"]
+[ext_resource type="Texture2D" uid="uid://daj8fdssad6e4" path="res://Assets/Sprites/Characters/Player/Idle Blinking/Idle Blinking_011.png" id="12_uvgfe"]
+[ext_resource type="Texture2D" uid="uid://dewkua4l1lqi1" path="res://Assets/Sprites/Characters/Player/Idle Blinking/Idle Blinking_012.png" id="13_e5xbx"]
+[ext_resource type="Texture2D" uid="uid://cug1f4ucw4qmw" path="res://Assets/Sprites/Characters/Player/Idle Blinking/Idle Blinking_013.png" id="14_8uivy"]
+[ext_resource type="Texture2D" uid="uid://dc51fcgsss0tj" path="res://Assets/Sprites/Characters/Player/Idle Blinking/Idle Blinking_014.png" id="15_yfcdn"]
+[ext_resource type="Texture2D" uid="uid://pqjb1qm7ov45" path="res://Assets/Sprites/Characters/Player/Idle Blinking/Idle Blinking_015.png" id="16_68bc3"]
+[ext_resource type="Texture2D" uid="uid://crhoepcnvt8th" path="res://Assets/Sprites/Characters/Player/Idle Blinking/Idle Blinking_016.png" id="17_mf3wh"]
+[ext_resource type="Texture2D" uid="uid://uyj5blsr7jxk" path="res://Assets/Sprites/Characters/Player/Idle Blinking/Idle Blinking_017.png" id="18_2qsty"]
+[ext_resource type="Texture2D" uid="uid://dfcmivctbdv13" path="res://Assets/Sprites/Characters/Player/Running/Running_000.png" id="19_h8opa"]
+[ext_resource type="Texture2D" uid="uid://dlaq7u14mcqou" path="res://Assets/Sprites/Characters/Player/Running/Running_001.png" id="20_c3p1j"]
+[ext_resource type="Texture2D" uid="uid://5somqjm87bn5" path="res://Assets/Sprites/Characters/Player/Running/Running_002.png" id="21_gnhsk"]
+[ext_resource type="Texture2D" uid="uid://bpikroouox3tn" path="res://Assets/Sprites/Characters/Player/Running/Running_003.png" id="22_v1h8f"]
+[ext_resource type="Texture2D" uid="uid://dbu4u1uajnvhv" path="res://Assets/Sprites/Characters/Player/Running/Running_004.png" id="23_f47x5"]
+[ext_resource type="Texture2D" uid="uid://bme33msakps4v" path="res://Assets/Sprites/Characters/Player/Running/Running_005.png" id="24_ht3jl"]
+[ext_resource type="Texture2D" uid="uid://hoe3pxuige2e" path="res://Assets/Sprites/Characters/Player/Running/Running_006.png" id="25_856el"]
+[ext_resource type="Texture2D" uid="uid://clgolvruy5lch" path="res://Assets/Sprites/Characters/Player/Running/Running_007.png" id="26_oql2n"]
+[ext_resource type="Texture2D" uid="uid://dog238w4n1lvc" path="res://Assets/Sprites/Characters/Player/Running/Running_008.png" id="27_j3cns"]
+[ext_resource type="Texture2D" uid="uid://fc11kw65kdk8" path="res://Assets/Sprites/Characters/Player/Running/Running_009.png" id="28_fu5o4"]
+[ext_resource type="Texture2D" uid="uid://b0pwudngmnvy0" path="res://Assets/Sprites/Characters/Player/Running/Running_010.png" id="29_sofil"]
+[ext_resource type="Texture2D" uid="uid://iv42dhuesqnx" path="res://Assets/Sprites/Characters/Player/Running/Running_011.png" id="30_ybcsq"]
+[ext_resource type="Script" uid="uid://dyju3hivcpu3n" path="res://Scripts/Characters/Player/IdleState.cs" id="32_cflke"]
+[ext_resource type="Script" uid="uid://de4oef5tccntb" path="res://Scripts/Characters/Player/MoveState.cs" id="33_me3gr"]
+[ext_resource type="Script" uid="uid://ddlbjhgk1lpm1" path="res://Scripts/Characters/Player/StateMachine.cs" id="34_2iqoh"]
+[ext_resource type="Script" uid="uid://mp71rpjyxysa" path="res://Scripts/Characters/Player/DashState.cs" id="41_uvgfe"]
+
+[sub_resource type="Animation" id="Animation_mf3wh"]
+resource_name = "Dash"
+length = 1.0000166964694857
+step = 0.16666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5, 0.6666667, 0.8333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("3_gelu2"), ExtResource("4_uvgfe"), ExtResource("5_e5xbx"), ExtResource("6_8uivy"), ExtResource("7_yfcdn"), ExtResource("8_68bc3")]
+}
+
+[sub_resource type="Animation" id="Animation_n6yol"]
+resource_name = "Idle"
+length = 1.0000055630061775
+loop_mode = 1
+step = 0.055555556
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.055555556, 0.11111111, 0.16666667, 0.22222222, 0.2777778, 0.33333334, 0.3888889, 0.44444445, 0.5, 0.5555556, 0.6111111, 0.6666667, 0.7222222, 0.7777778, 0.8333333, 0.8888889, 0.9444445),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("1_46w32"), ExtResource("2_eiaiy"), ExtResource("3_cflke"), ExtResource("4_4yec0"), ExtResource("5_me3gr"), ExtResource("6_2iqoh"), ExtResource("7_gii1i"), ExtResource("8_1ujki"), ExtResource("9_gs6v2"), ExtResource("10_ywskp"), ExtResource("11_gelu2"), ExtResource("12_uvgfe"), ExtResource("13_e5xbx"), ExtResource("14_8uivy"), ExtResource("15_yfcdn"), ExtResource("16_68bc3"), ExtResource("17_mf3wh"), ExtResource("18_2qsty")]
+}
+
+[sub_resource type="Animation" id="Animation_8xw4w"]
+resource_name = "Move"
+length = 1.000008363135904
+loop_mode = 1
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25, 0.33333334, 0.4166667, 0.5, 0.5833334, 0.6666667, 0.75, 0.8333334, 0.9166667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("19_h8opa"), ExtResource("20_c3p1j"), ExtResource("21_gnhsk"), ExtResource("22_v1h8f"), ExtResource("23_f47x5"), ExtResource("24_ht3jl"), ExtResource("25_856el"), ExtResource("26_oql2n"), ExtResource("27_j3cns"), ExtResource("28_fu5o4"), ExtResource("29_sofil"), ExtResource("30_ybcsq")]
+}
+
+[sub_resource type="Animation" id="Animation_n0rfk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_46w32")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xmo1i"]
+_data = {
+&"Dash": SubResource("Animation_mf3wh"),
+&"Idle": SubResource("Animation_n6yol"),
+&"Move": SubResource("Animation_8xw4w"),
+&"RESET": SubResource("Animation_n0rfk")
+}
+
+[node name="Player" type="CharacterBody3D" unique_id=2092595894 node_paths=PackedStringArray("AnimationPlayerNode", "SpriteNode", "StateMachine")]
+script = ExtResource("1_eiaiy")
+AnimationPlayerNode = NodePath("AnimationPlayer")
+SpriteNode = NodePath("Sprite3D")
+StateMachine = NodePath("StateMachine")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=968073474]
+texture_filter = 0
+texture = ExtResource("1_46w32")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=538825908]
+libraries/ = SubResource("AnimationLibrary_xmo1i")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1093313794 node_paths=PackedStringArray("currentState", "states")]
+script = ExtResource("34_2iqoh")
+currentState = NodePath("IdleState")
+states = [NodePath("IdleState"), NodePath("MoveState"), NodePath("DashState")]
+
+[node name="IdleState" type="Node" parent="StateMachine" unique_id=163739696]
+script = ExtResource("32_cflke")
+
+[node name="MoveState" type="Node" parent="StateMachine" unique_id=894160465]
+script = ExtResource("33_me3gr")
+
+[node name="DashState" type="Node" parent="StateMachine" unique_id=1696257804]
+script = ExtResource("41_uvgfe")
