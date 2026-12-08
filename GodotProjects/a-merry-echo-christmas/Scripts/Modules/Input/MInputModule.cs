@@ -9,11 +9,11 @@ namespace Chimera.Modules.Input;
 /// A Module used to hold and reference the different possible Input Events that should
 /// be listened for.
 /// </summary>
-public partial class CInputModule : Node
+public partial class MInputModule : Node
 {
     #region Private Variables
 
-    private FrozenDictionary<EInputType, CInputContext> inputContexts;
+    private FrozenDictionary<EInputType, FInputFragment> inputFragments;
 
     #endregion
 
@@ -25,17 +25,18 @@ public partial class CInputModule : Node
     public override void _Ready()
     {
         // Get all the child input nodes.
-        Dictionary<EInputType, CInputContext> tempContexts = new();
+        Dictionary<EInputType, FInputFragment> tempContexts = new();
 
         foreach (Node node in GetChildren())
         {
-            if (node is CInputContext inputContext)
+            if (node is FInputFragment inputContext)
             {
                 tempContexts.Add(inputContext.GetInputType(), inputContext);
             }
         }
         
-        inputContexts = tempContexts.ToFrozenDictionary();
+        inputFragments = tempContexts.ToFrozenDictionary();
+        tempContexts.Clear();
 
     } // end method
     
@@ -50,16 +51,16 @@ public partial class CInputModule : Node
     /// <param name="executionType">The type of event</param>
     /// <param name="handler">The callback function</param>
     /// <returns>True if the subscription succeeded, otherwise false</returns>
-    public bool SubscribeToInputEvent(EInputType inputType, EInputExecutionType executionType, Action handler)
+    public bool SubscribeToInputEvent(EInputType inputType, EInputExecutionType executionType, EventHandler handler)
     {
-        if (!inputContexts.TryGetValue(inputType, out var context)) return false;
+        if (!inputFragments.TryGetValue(inputType, out var context)) return false;
         switch (executionType)
         {
             case EInputExecutionType.InputPressed:
-                context.CInputPressed += handler;
+                context.EInputPressed += handler;
                 break;
             case EInputExecutionType.InputReleased:
-                context.CInputReleased += handler;
+                context.EInputReleased += handler;
                 break;
         }
             
@@ -74,21 +75,68 @@ public partial class CInputModule : Node
     /// <param name="executionType">The type of event</param>
     /// <param name="handler">The callback function</param>
     /// <returns>True if successfully unsubscribed, otherwise false</returns>
-    public bool UnSubscribeToInputEvent(EInputType inputType, EInputExecutionType executionType, Action handler)
+    public bool UnSubscribeToInputEvent(EInputType inputType, EInputExecutionType executionType, EventHandler handler)
     {
-        if (!inputContexts.TryGetValue(inputType, out var context)) return false;
+        if (!inputFragments.TryGetValue(inputType, out var context)) return false;
         switch (executionType)
         {
             case EInputExecutionType.InputPressed:
-                context.CInputPressed -= handler;
+                context.EInputPressed -= handler;
                 break;
             case EInputExecutionType.InputReleased:
-                context.CInputReleased -= handler;
+                context.EInputReleased -= handler;
                 break;
         }
             
         return true;
 
+    } // end method
+
+    /// <summary>
+    /// Toggles all input processing.
+    /// </summary>
+    /// <param name="processingEnabled">True if the processing is enabled, false if it's disabled</param>
+    public void ToggleAllInputProcessing(bool processingEnabled)
+    {
+        foreach (FInputFragment fragment in inputFragments.Values)
+        {
+            fragment.ToggleInputListening(processingEnabled);
+        }
+        
+    } // end method
+
+    /// <summary>
+    /// Toggles the input processing for the specified input fragment.
+    /// </summary>
+    /// <param name="inputType"></param>
+    /// <param name="processingEnabled"></param>
+    public bool ToggleInputProcessing(EInputType inputType, bool processingEnabled)
+    {
+        if (!inputFragments.TryGetValue(inputType, out FInputFragment fragment)) return false;
+        
+        fragment.ToggleInputListening(processingEnabled);
+        return true;
+
+    } // end method
+    
+    #endregion
+    
+    #region Protected Methods
+
+    /// <summary>
+    /// Disposal method override
+    /// </summary>
+    /// <param name="disposing">True if the object is actively disposing</param>
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            ToggleAllInputProcessing(false);
+            inputFragments = null;
+        }
+        
+        base.Dispose(disposing);
+        
     } // end method
     
     #endregion
@@ -100,7 +148,7 @@ public partial class CInputModule : Node
     /// </summary>
     private void DisplayInputContexts()
     {
-        foreach (KeyValuePair<EInputType, CInputContext> context in inputContexts)
+        foreach (KeyValuePair<EInputType, FInputFragment> context in inputFragments)
         {
             GD.PrintS(context.Key, context.Value);
         }

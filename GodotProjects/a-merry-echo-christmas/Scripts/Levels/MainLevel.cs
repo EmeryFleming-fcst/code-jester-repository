@@ -1,5 +1,7 @@
+using System;
 using Godot;
 using Chimera.Animations;
+using Chimera.Enums;
 using Chimera.Modules.Input;
 using Chimera.Modules.Processing;
 
@@ -27,7 +29,7 @@ public partial class MainLevel : Node
     [Export] private Node2D backgroundParentNode;
 
     [ExportGroup("Scene Modules")] 
-    [Export] private CInputModule inputModule;
+    [Export] private MInputModule inputModule;
     [Export] private CProcessingModule processingModule;
 
     #endregion
@@ -40,12 +42,24 @@ public partial class MainLevel : Node
     public override void _Ready()
     {
         LoadBackground();
+        EnableInputModule(true);
+        inputModule.SubscribeToInputEvent(EInputType.MoveLeft, EInputExecutionType.InputPressed, TestMethod);
         
     } // end method
     
     #endregion
 
     #region Private Enabler Methods
+
+    /// <summary>
+    /// Enables all the input processing for the input module.
+    /// </summary>
+    /// <param name="enabled">Whether the processing should be enabled or not</param>
+    private void EnableInputModule(bool enabled)
+    {
+        inputModule.ToggleAllInputProcessing(enabled);
+        
+    } // end method
 
     /// <summary>
     /// Enables the processing module.
@@ -79,5 +93,10 @@ public partial class MainLevel : Node
     } // end method
     
     #endregion
+
+    private void TestMethod(object context, EventArgs args)
+    {
+        GD.Print("Hello World!");
+    }
     
 } // end class

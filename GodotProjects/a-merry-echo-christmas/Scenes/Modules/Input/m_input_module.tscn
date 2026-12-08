@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://dhnucipalar0i"]
 
-[ext_resource type="Script" uid="uid://bvjd8scfmwkpm" path="res://Scripts/Modules/Input/CInputModule.cs" id="1_0415k"]
-[ext_resource type="Script" uid="uid://r4hw8hyxwdtf" path="res://Scripts/Modules/Input/CInputContext.cs" id="2_ed8dc"]
+[ext_resource type="Script" uid="uid://bvjd8scfmwkpm" path="res://Scripts/Modules/Input/MInputModule.cs" id="1_rb374"]
+[ext_resource type="Script" uid="uid://r4hw8hyxwdtf" path="res://Scripts/Modules/Input/FInputFragment.cs" id="2_ed8dc"]
 
-[node name="CInputModule" type="Node" unique_id=1027661462]
-script = ExtResource("1_0415k")
+[node name="MInputModule" type="Node" unique_id=1027661462]
+script = ExtResource("1_rb374")
 
 [node name="MoveLeft" type="Node" parent="." unique_id=643129953]
 script = ExtResource("2_ed8dc")
