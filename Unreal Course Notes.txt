@@ -77,3 +77,5 @@ UNIT 3
 -- 4.4: Image of character
 -- 4.11: Player Moving and Turning
 -- 4.18: Video of the Enemy Attacking 
+-- 4.22: Alien Turning Bug. It will be solved in the next lecture.
+-- 4.33: Show Kill Counter Working
