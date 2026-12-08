@@ -1,17 +1,20 @@
 ﻿using System;
 using System.Collections.Generic;
 using Godot;
-
 namespace Chimera.Modules.Pooling;
 
-public class CObjectPoolModule<T> : IDisposable where T : Node, IPoolableFragment
+/// <summary>
+/// A Generic class for object pooling
+/// </summary>
+/// <typeparam name="T">A generic that must be both a Node and IPoolableFragment</typeparam>
+public class MObjectPoolModule<T> : IDisposable where T : Node, IPoolableFragment
 {
     #region Public Events
 
-    public event Action OnObjectGet;
-    public event Action OnObjectReturned;
-    public event Action OnObjectRemoved;
-    public event Action OnPoolEmpty;
+    public event EventHandler OnObjectGet;
+    public event EventHandler OnObjectReturned;
+    public event EventHandler OnObjectRemoved;
+    public event EventHandler OnPoolEmpty;
     
     #endregion
     
@@ -19,8 +22,8 @@ public class CObjectPoolModule<T> : IDisposable where T : Node, IPoolableFragmen
     
     private readonly PackedScene scene;
     private readonly Node rootNode;
-    private readonly List<T> pooledFragments;
     private readonly List<T> allPoolableFragments;
+    private readonly List<T> pooledFragments;
     private readonly bool poolCanExpand;
 
     #endregion
@@ -35,12 +38,15 @@ public class CObjectPoolModule<T> : IDisposable where T : Node, IPoolableFragmen
     /// <param name="canExpand">Whether the object pool can expand</param>
     /// <param name="prewarm">Whether the pool should be prewarmed</param>
     /// <param name="prewarmCount">How much the pool should be prewarmed by</param>
-    public CObjectPoolModule(PackedScene scene, Node rootNode, bool canExpand, 
+    public MObjectPoolModule(PackedScene scene, Node rootNode, bool canExpand, 
         bool prewarm = false, int prewarmCount = 0)
     {
+        // Set the passed values.
         this.scene = scene;
         this.rootNode = rootNode;
         poolCanExpand = canExpand;
+        
+        // Create the empty lists.
         pooledFragments = new();
         allPoolableFragments = new();
         
@@ -57,7 +63,7 @@ public class CObjectPoolModule<T> : IDisposable where T : Node, IPoolableFragmen
     /// </summary>
     /// <param name="externallyPrewarmedFragments">The external lists of poolable objects</param>
     /// <param name="rootNode">The root node where they are to be spawned</param>
-    public CObjectPoolModule(List<T> externallyPrewarmedFragments, Node rootNode)
+    public MObjectPoolModule(List<T> externallyPrewarmedFragments, Node rootNode)
     {
         this.rootNode = rootNode;
         poolCanExpand = false;
@@ -104,10 +110,12 @@ public class CObjectPoolModule<T> : IDisposable where T : Node, IPoolableFragmen
     /// <returns>True if the fragment was successfully returned, otherwise false</returns>
     public bool ReturnPoolableFragment(T fragment)
     {
+        // Validate that it's a valid instance, it belongs to the pool, and that it isn't already pooled.
         if(fragment == null || !GodotObject.IsInstanceValid(fragment)) return false;
         if(!allPoolableFragments.Contains(fragment)) return false;
         if(fragment.IsPooled) return false;
 
+        // Handle deletion of fragment.
         if (fragment.IsReadyForDeletion)
         {
             RemoveFragment(fragment);
@@ -115,9 +123,10 @@ public class CObjectPoolModule<T> : IDisposable where T : Node, IPoolableFragmen
             return true;
         }
         
+        // Return the fragment to the pool.
         fragment.DeactivateToPool();
         pooledFragments.Add(fragment);
-        OnObjectReturned?.Invoke();
+        OnObjectReturned?.Invoke(this, EventArgs.Empty);
         return true;
 
     } // end method
@@ -205,21 +214,24 @@ public class CObjectPoolModule<T> : IDisposable where T : Node, IPoolableFragmen
             int lastIndex = pooledFragments.Count - 1;
             instance = pooledFragments[index];
             
+            // Swap indices and remove the item.
             pooledFragments[index] =  pooledFragments[lastIndex];
             pooledFragments.RemoveAt(lastIndex);
 
+            // If the fragment is valid, break out of the loop.
             if (IsFragmentValid(instance)) break;
             
+            // If the fragment is invalid, remove it from the created list and prepare for next iteration.
             allPoolableFragments.Remove(instance);
             instance = null;
             index = 0;
         }
-
+        
         if (instance == null)
         {
             if (!poolCanExpand)
             {
-                OnPoolEmpty?.Invoke();
+                OnPoolEmpty?.Invoke(this, EventArgs.Empty);
                 return null;
             }
             
@@ -229,7 +241,7 @@ public class CObjectPoolModule<T> : IDisposable where T : Node, IPoolableFragmen
         }
         
         instance.ActivateFromPool();
-        OnObjectGet?.Invoke();
+        OnObjectGet?.Invoke(this, EventArgs.Empty);
         
         return instance;
 
@@ -261,7 +273,7 @@ public class CObjectPoolModule<T> : IDisposable where T : Node, IPoolableFragmen
     {
         RemoveByReference(pooledFragments, fragment);
         RemoveByReference(allPoolableFragments, fragment);
-        OnObjectRemoved?.Invoke();
+        OnObjectRemoved?.Invoke(this, EventArgs.Empty);
         
     } // end method
 

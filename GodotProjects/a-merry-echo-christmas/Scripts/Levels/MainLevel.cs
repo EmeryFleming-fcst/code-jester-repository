@@ -30,7 +30,7 @@ public partial class MainLevel : Node
 
     [ExportGroup("Scene Modules")] 
     [Export] private MInputModule inputModule;
-    [Export] private CProcessingModule processingModule;
+    [Export] private MProcessingModule processingModule;
 
     #endregion
     

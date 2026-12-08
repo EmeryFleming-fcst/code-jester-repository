@@ -6,7 +6,7 @@ namespace Chimera.Modules.Processing;
 /// <summary>
 /// The master processing unit by which all frame-by-frame processes are executed.
 /// </summary>
-public partial class CProcessingModule : Node
+public partial class MProcessingModule : Node
 {
 	#region Export Variables
 
