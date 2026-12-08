@@ -1,17 +1,18 @@
-using Chimera.Enums;
 using Godot;
 using System;
+using Chimera.Enums;
 namespace Chimera.Modules.Input;
 
 /// <summary>
-/// A class that holds the context for a type of input, along with the events that are fired when they are triggered.
+/// A class that holds the fragment for a type of input,
+/// along with the events that are fired when they are triggered.
 /// </summary>
-public partial class CInputContext : Node
+public partial class FInputFragment : Node
 {
     #region Events
 
-    public Action CInputPressed;
-    public Action CInputReleased;
+    public event EventHandler EInputPressed;
+    public event EventHandler EInputReleased;
     
     #endregion
     
@@ -48,12 +49,12 @@ public partial class CInputContext : Node
     {
         if (@event.IsActionPressed(inputName))
         {
-            CInputPressed?.Invoke();
+            EInputPressed?.Invoke(this, EventArgs.Empty);
         }
 
         if (@event.IsActionReleased(inputName))
         {
-            CInputReleased?.Invoke();
+            EInputReleased?.Invoke(this, EventArgs.Empty);
         }
         
     } // end method
@@ -69,7 +70,8 @@ public partial class CInputContext : Node
     public EInputType GetInputType()
     {
         return inputType;
-    }
+        
+    } // end method
     
     /// <summary>
     /// Toggle input listening for the class.
@@ -81,6 +83,26 @@ public partial class CInputContext : Node
         
     } // end method
     
+    #endregion
+    
+    #region Protected Functions
+
+    /// <summary>
+    /// Disposes the object.
+    /// </summary>
+    /// <param name="disposing">If the object is being disposed</param>
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            EInputPressed = null;
+            EInputReleased = null;
+        }
+        
+        base.Dispose(disposing);
+        
+    } // end method
+
     #endregion
     
 } // end class
