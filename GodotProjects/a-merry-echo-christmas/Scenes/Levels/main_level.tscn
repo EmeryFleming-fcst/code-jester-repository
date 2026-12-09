@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://2xddrfylpyuq" path="res://Scripts/Levels/MainLevel.cs" id="1_o3eya"]
 [ext_resource type="PackedScene" uid="uid://dhnucipalar0i" path="res://Scenes/Modules/Input/m_input_module.tscn" id="1_s08vq"]
+[ext_resource type="PackedScene" uid="uid://b38gi2ogvwps8" path="res://Scenes/Actors/NPCs/npc_actor.tscn" id="3_tgb3g"]
 
 [node name="MainLevel" type="Node2D" unique_id=43076958 node_paths=PackedStringArray("backgroundParentNode", "inputModule")]
 script = ExtResource("1_o3eya")
@@ -13,3 +14,6 @@ inputModule = NodePath("Modules/MInputModule")
 [node name="Modules" type="Node" parent="." unique_id=1594934699]
 
 [node name="MInputModule" parent="Modules" unique_id=1027661462 instance=ExtResource("1_s08vq")]
+
+[node name="NeutralActor" parent="." unique_id=1396837506 instance=ExtResource("3_tgb3g")]
+position = Vector2(551, 218)

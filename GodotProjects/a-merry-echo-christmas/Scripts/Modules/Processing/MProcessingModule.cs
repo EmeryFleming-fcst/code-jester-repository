@@ -62,7 +62,19 @@ public partial class MProcessingModule : Node
 		FlushPendingRemovals();
 		
 	} // end method
-	
+
+	/// <summary>
+	/// Called when the object exits the tree.
+	/// </summary>
+	public override void _ExitTree()
+	{
+		processingFragments.Clear();
+		physicsProcessingFragments.Clear();
+		pendingRemovals.Clear();
+		base._ExitTree();
+		
+	} // end method
+
 	#endregion
 	
 	#region Public Methods

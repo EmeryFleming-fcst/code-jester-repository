@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using Chimera.Enums;
 using Chimera.Modules.Processing;
 namespace Chimera.Modules.Spawning;
 
@@ -74,7 +75,13 @@ public partial class CSpawningModule : Marker2D, IProcessingFragment
     {
         // Not Implemented
         
-    } // end method
+    }
+
+    public EProcessingFragmentType GetProcessingFragmentType()
+    {
+        return EProcessingFragmentType.Normal;
+    }
+    // end method
     
     #endregion
     

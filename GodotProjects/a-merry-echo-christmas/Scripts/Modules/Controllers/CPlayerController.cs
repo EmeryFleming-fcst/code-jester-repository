@@ -14,7 +14,7 @@ public partial class CPlayerController : CharacterBody2D
     
     [ExportCategory("References")]
     [Export] private AnimationPlayer animationPlayer;
-    [Export] private CMovementModule movementModule;
+    [Export] private MMovementModule movementModule;
     
     [ExportCategory("Variables")]
     [Export] private float movementSpeed;
@@ -49,13 +49,13 @@ public partial class CPlayerController : CharacterBody2D
     
     public void Process(float delta)
     {
-        movementModule.ProcessMovement(movementDirection, delta);
+        //movementModule.ProcessMovement(movementDirection, delta);
         
     } // end method
 
     public void PhysicsProcess(float delta)
     {
-        movementModule.ProcessPhysicsMovement(movementDirection, delta);
+        //movementModule.ProcessPhysicsMovement(movementDirection, delta);
         
     } // end method
 

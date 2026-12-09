@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b38gi2ogvwps8"]
 
 [ext_resource type="Texture2D" uid="uid://jnpce0ipqph6" path="res://Assets/SubwoofersWalking/BaseWoofer/BaseWoofer1.png" id="1_h0oun"]
+[ext_resource type="Script" uid="uid://ddh6mpb661pya" path="res://Scripts/Actors/ASubwoofer.cs" id="1_qk4o6"]
 [ext_resource type="Texture2D" uid="uid://c1j8sy7fyssk4" path="res://Assets/Subwoofers Pull/Shadow1.png" id="2_10l16"]
 [ext_resource type="Texture2D" uid="uid://ctrhwfglrucvl" path="res://Assets/SubwoofersWalking/BaseWoofer/BaseWoofer2.png" id="2_dijvo"]
 [ext_resource type="Texture2D" uid="uid://bsp5dy2ec0red" path="res://Assets/Subwoofers Pull/Subwoofer/Woofer1.png" id="2_y2mag"]
@@ -12,6 +13,8 @@
 [ext_resource type="Texture2D" uid="uid://dwbe6j74bi3m6" path="res://Assets/Subwoofers Pull/Shadow2.png" id="6_uruh3"]
 [ext_resource type="Texture2D" uid="uid://bsej8250pm7dc" path="res://Assets/Subwoofers Pull/Shadow3.png" id="7_op154"]
 [ext_resource type="Texture2D" uid="uid://dn25jnf4xiayf" path="res://Assets/Subwoofers Pull/Shadow4.png" id="8_tlwek"]
+[ext_resource type="Script" uid="uid://c622t26ln2q0x" path="res://Scripts/Modules/Movement/MMovementModule.cs" id="14_dgks4"]
+[ext_resource type="Script" uid="uid://mjehctlycg7w" path="res://Scripts/Modules/Movement/LinearDirectionalMovementFragment.cs" id="15_qk4o6"]
 
 [sub_resource type="Animation" id="Animation_vudax"]
 resource_name = "Jump"
@@ -110,8 +113,16 @@ _data = {
 radius = 64.0
 height = 136.0
 
-[node name="NPCActor" type="CharacterBody2D" unique_id=1396837506]
+[node name="NeutralActor" type="CharacterBody2D" unique_id=1396837506 node_paths=PackedStringArray("shadowSprite", "baseAnimationPlayer", "shadowAnimationPlayer", "baseSprite", "movementModule")]
 collision_layer = 2
+script = ExtResource("1_qk4o6")
+shadowSprite = NodePath("Shadow")
+baseAnimationPlayer = NodePath("Body/BodyAnimator")
+shadowAnimationPlayer = NodePath("Shadow/ShadowAnimator")
+baseSprite = NodePath("Body")
+movementModule = NodePath("MovementModule")
+movementDirection = Vector2(1, 0)
+movementSpeed = 75.0
 
 [node name="Body" type="Sprite2D" parent="." unique_id=797575086]
 z_index = 2
@@ -133,3 +144,9 @@ libraries/ = SubResource("AnimationLibrary_hpi41")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=48911675]
 position = Vector2(0, -52)
 shape = SubResource("CapsuleShape2D_3fygf")
+
+[node name="MovementModule" type="Node" parent="." unique_id=102758413]
+script = ExtResource("14_dgks4")
+
+[node name="LinearMovement" type="Node" parent="MovementModule" unique_id=2126624603]
+script = ExtResource("15_qk4o6")

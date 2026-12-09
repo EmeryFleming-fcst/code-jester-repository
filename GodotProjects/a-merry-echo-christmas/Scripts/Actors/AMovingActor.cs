@@ -1,0 +1,99 @@
+using Chimera.Enums;
+using Godot;
+using Chimera.Modules.Movement;
+using Chimera.Modules.Processing;
+namespace Chimera.Actors;
+
+/// <summary>
+/// An implementation of AActor that moves, requiring a movement module and sprite visual.
+/// </summary>
+public abstract partial class AMovingActor : AActor, IProcessingFragment
+{
+    #region Export Variables
+    
+    [ExportCategory("Component References")] 
+    [Export] protected Sprite2D baseSprite;
+    [Export] protected MMovementModule movementModule;
+    
+    [ExportCategory("Processor Settings")]
+    [Export] protected EProcessingFragmentType processingFragmentType;
+    
+    [ExportCategory("Movement Settings")]
+    [Export] protected Vector2 movementDirection;
+    [Export] protected float movementSpeed;
+    
+    #endregion 
+    
+    #region Godot Functions
+
+    /// <summary>
+    /// Called when the object is ready in the scene.
+    /// </summary>
+    public override void _Ready()
+    {
+        movementModule.Setup(this, movementSpeed);
+        
+    } // end method
+    
+    #endregion
+    
+    #region Interface Methods
+    
+    /// <summary>
+    /// A virtual method for normal processing.
+    /// </summary>
+    /// <param name="delta">The delta time value</param>
+    public virtual void Process(double delta) {}
+
+    /// <summary>
+    /// A virtual method for physics processing.
+    /// </summary>
+    /// <param name="delta">The delta time value</param>
+    public virtual void PhysicsProcess(double delta) {}
+
+    /// <summary>
+    /// Returns the type of processing the Processing Fragment uses.
+    /// </summary>
+    /// <returns>An EProcessingFragmentType</returns>
+    public EProcessingFragmentType GetProcessingFragmentType()
+    {
+        return processingFragmentType;
+        
+    } // end method
+
+    #endregion
+    
+    #region Public Methods
+
+    /// <summary>
+    /// Handles sprite flipping horizontally based on the movement direction.
+    /// </summary>
+    public void HandleSpriteFlipH()
+    {
+        baseSprite.FlipH = (movementDirection.X < 0);
+
+    } // end method
+
+    /// <summary>
+    /// Handles sprite flipping horizontally based on the passed value.
+    /// </summary>
+    /// <param name="flipLeft">True if the sprite should flip left, otherwise false</param>
+    public void HandleSpriteFlipH(bool flipLeft)
+    {
+        baseSprite.FlipH = flipLeft;
+        
+    } // end method
+
+    /// <summary>
+    /// Toggles the movement of the moving actor.
+    /// </summary>
+    /// <param name="movementEnabled">True if the actor can move, otherwise false</param>
+    public void ToggleMovement(bool movementEnabled)
+    {
+        movementModule.ToggleMovementEnabled(movementEnabled);
+        
+    } // end method
+    
+    #endregion
+    
+} // end class

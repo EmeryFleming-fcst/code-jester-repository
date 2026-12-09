@@ -59,6 +59,17 @@ public partial class FInputFragment : Node
         
     } // end method
 
+    /// <summary>
+    /// Called when the object exits the tree.
+    /// </summary>
+    public override void _ExitTree()
+    {
+        EInputPressed = null;
+        EInputReleased = null;
+        base._ExitTree();
+        
+    } // end method
+
     #endregion
     
     #region Public Functions
@@ -83,26 +94,6 @@ public partial class FInputFragment : Node
         
     } // end method
     
-    #endregion
-    
-    #region Protected Functions
-
-    /// <summary>
-    /// Disposes the object.
-    /// </summary>
-    /// <param name="disposing">If the object is being disposed</param>
-    protected override void Dispose(bool disposing)
-    {
-        if (disposing)
-        {
-            EInputPressed = null;
-            EInputReleased = null;
-        }
-        
-        base.Dispose(disposing);
-        
-    } // end method
-
     #endregion
     
 } // end class

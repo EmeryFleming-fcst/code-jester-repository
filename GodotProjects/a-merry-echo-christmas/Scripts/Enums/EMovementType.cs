@@ -6,9 +6,6 @@
 /// </summary>
 public enum EMovementType
 {
-    ControlledMovement,
-    ControlledUnidirectionalMovement,
-    DirectionalMovement,
-    DestinationMovement
+    LinearDirectional
     
 } // end enum

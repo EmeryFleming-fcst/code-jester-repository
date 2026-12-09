@@ -1,5 +1,4 @@
-﻿using System;
-
+﻿using Chimera.Enums;
 namespace Chimera.Modules.Processing;
 
 /// <summary>
@@ -7,8 +6,8 @@ namespace Chimera.Modules.Processing;
 /// </summary>
 public interface IProcessingFragment
 {
-    public event EventHandler RemoveProcessor;
     public void Process(double delta);
     public void PhysicsProcess(double delta);
+    public EProcessingFragmentType GetProcessingFragmentType();
     
 } // end interface
