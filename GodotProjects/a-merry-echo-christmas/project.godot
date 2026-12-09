@@ -65,6 +65,11 @@ Escape={
 ]
 }
 
+[layer_names]
+
+2d_physics/layer_1="Player"
+2d_physics/layer_2="Subwoofer"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
