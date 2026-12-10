@@ -12,20 +12,20 @@ namespace Chimera.Modules.Movement;
 /// </summary>
 public partial class MMovementModule : Node
 {
-    #region Events
+    #region EVENTS
     
     public event EventHandler OnMovementStarted;
     public event EventHandler OnMovementEnded;
     
     #endregion
     
-    #region Export Variables
+    #region EXPORT VARIABLES
 
     [Export] private bool canMoveOnStart;
     
     #endregion
     
-    #region Private Variables
+    #region PRIVATE VARIABLES
     
     private readonly Dictionary<EMovementType, IMovementFragment> movementFragments = new();
     private AMovingActor movingActor;
@@ -34,7 +34,7 @@ public partial class MMovementModule : Node
     
     #endregion
     
-    #region Godot Methods
+    #region GODOT METHODS
     
     /// <summary>
     /// Called when the object is ready in the scene.
@@ -74,7 +74,7 @@ public partial class MMovementModule : Node
     
     #endregion
 
-    #region Public Methods
+    #region PUBLIC METHODS
 
     /// <summary>
     /// Sets up the fragments with the character body they will be moving, along with a movement speed.
@@ -168,7 +168,7 @@ public partial class MMovementModule : Node
     
     #endregion
     
-    #region Private Methods
+    #region PRIVATE METHODS
     
     /// <summary>
     /// Handles the MovementStarted event fired from the active fragment.

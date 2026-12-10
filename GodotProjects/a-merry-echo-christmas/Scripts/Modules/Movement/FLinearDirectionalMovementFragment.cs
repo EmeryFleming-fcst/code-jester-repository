@@ -7,29 +7,29 @@ namespace Chimera.Modules.Movement;
 /// <summary>
 /// A movement fragment for an entity that linearly moves in a specified direction.
 /// </summary>
-public partial class LinearDirectionalMovementFragment : Node, IMovementFragment
+public partial class FLinearDirectionalMovementFragment : Node, IMovementFragment
 {
-    #region Events
+    #region EVENTS
     
     public event EventHandler MovementStarted;
     public event EventHandler MovementStopped;
     
     #endregion
     
-    #region Export Variables
+    #region EXPORT VARIABLES
     
     [Export] private EMovementType movementType;
     
     #endregion
     
-    #region Private Variables
+    #region PRIVATE VARIABLES
 
     private AMovingActor characterBody;
     private float movementSpeed;
     
     #endregion
     
-    #region Godot Methods
+    #region GODOT METHODS
 
     /// <summary>
     /// Called when the object exits the tree.
@@ -43,7 +43,7 @@ public partial class LinearDirectionalMovementFragment : Node, IMovementFragment
 
     #endregion
     
-    #region Interface Methods
+    #region INTERFACE METHODS
     
     /// <summary>
     /// Sets up the initial movement values for the fragment.

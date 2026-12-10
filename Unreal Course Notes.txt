@@ -10,9 +10,6 @@ Explain Different Types of Operators [Scope, Arrow, Period]
 Explain why FVector, FText, etc are used.
 TEXT Macro Explanation
 
-itch.io
-
-
 Unreal: Include OnRamp
 
 UNIT 1

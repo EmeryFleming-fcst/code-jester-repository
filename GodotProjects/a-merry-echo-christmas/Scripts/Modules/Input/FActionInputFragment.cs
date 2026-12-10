@@ -9,26 +9,26 @@ namespace Chimera.Modules.Input;
 /// <remarks>Defaults to not listening for input. Call ToggleInputListening to enable</remarks>
 public partial class FActionInputFragment : Node, IInputFragment
 {
-    #region Events
+    #region EVENTS
 
     public event EventHandler EInputPressed;
     public event EventHandler EInputReleased;
     
     #endregion
     
-    #region Export Variables
+    #region EXPORT VARIABLES
     
     [Export] public EInputType InputType { get; set; }
     
     #endregion
     
-    #region Private Variables
+    #region PRIVATE VARIABLES
 
     private string inputName;
     
     #endregion
     
-    #region Godot Functions
+    #region GODOT METHODS
 
     /// <summary>
     /// Called when the object is ready.
@@ -72,7 +72,7 @@ public partial class FActionInputFragment : Node, IInputFragment
 
     #endregion
     
-    #region Public Functions
+    #region PUBLIC METHODS
 
     /// <summary>
     /// Toggle input listening for the class.

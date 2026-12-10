@@ -6,10 +6,10 @@ namespace Chimera.Modules.Pooling;
 /// <summary>
 /// A Generic class for object pooling
 /// </summary>
-/// <typeparam name="T">A generic that must be both a Node and IPoolableFragment</typeparam>
+/// <typeparam name="T">A generic that must be both a Node and an IPoolableFragment</typeparam>
 public class MObjectPoolModule<T> : IDisposable where T : Node, IPoolableFragment
 {
-    #region Public Events
+    #region PUBLIC EVENTS
 
     public event EventHandler OnObjectGet;
     public event EventHandler OnObjectReturned;
@@ -18,7 +18,7 @@ public class MObjectPoolModule<T> : IDisposable where T : Node, IPoolableFragmen
     
     #endregion
     
-    #region Private Variables
+    #region PRIVATE VARIABLES
     
     private readonly PackedScene scene;
     private readonly Node rootNode;
@@ -28,16 +28,16 @@ public class MObjectPoolModule<T> : IDisposable where T : Node, IPoolableFragmen
 
     #endregion
     
-    #region Public Methods
+    #region PUBLIC METHODS
     
     /// <summary>
-    /// The constructor for the object pool that uses a packed scene to generate the pool.
+    /// The constructor for the object pool that uses a single packed scene to generate the pool.
     /// </summary>
     /// <param name="scene">The packed scene to be spawned</param>
-    /// <param name="rootNode">The root node where they are to be spawned</param>
-    /// <param name="canExpand">Whether the object pool can expand</param>
-    /// <param name="prewarm">Whether the pool should be prewarmed</param>
-    /// <param name="prewarmCount">How much the pool should be prewarmed by</param>
+    /// <param name="rootNode">The root node the packed scene should be attached to</param>
+    /// <param name="canExpand">True if the object pool can expand beyond its capacity</param>
+    /// <param name="prewarm">True if the pool should be prewarmed</param>
+    /// <param name="prewarmCount">The amount the pool should be prewarmed by</param>
     public MObjectPoolModule(PackedScene scene, Node rootNode, bool canExpand, 
         bool prewarm = false, int prewarmCount = 0)
     {
@@ -59,11 +59,12 @@ public class MObjectPoolModule<T> : IDisposable where T : Node, IPoolableFragmen
     } // end method
 
     /// <summary>
-    /// The constructor for the object pool that uses an external list.
+    /// The constructor for the object pool that use an array of packed scenes. The default behavior is to
+    /// step through the array and instantiate each packed scene.
     /// </summary>
-    /// <param name="externallyPrewarmedFragments">The external lists of poolable objects</param>
+    /// <param name="scenes">The packed scenes to pool</param>
     /// <param name="rootNode">The root node where they are to be spawned</param>
-    public MObjectPoolModule(List<T> externallyPrewarmedFragments, Node rootNode)
+    public MObjectPoolModule(PackedScene[] scenes, Node rootNode)
     {
         this.rootNode = rootNode;
         poolCanExpand = false;
@@ -71,10 +72,9 @@ public class MObjectPoolModule<T> : IDisposable where T : Node, IPoolableFragmen
         pooledFragments = new();
         allPoolableFragments = new();
 
-        foreach (T fragment in externallyPrewarmedFragments)
+        foreach (PackedScene sceneFragment in scenes)
         {
-            pooledFragments.Add(fragment);
-            allPoolableFragments.Add(fragment);
+            InstantiateSceneToFragment(sceneFragment);
         }
 
     } // end method
@@ -82,10 +82,12 @@ public class MObjectPoolModule<T> : IDisposable where T : Node, IPoolableFragmen
     /// <summary>
     /// Returns a pooled fragment.
     /// </summary>
+    /// <param name="index">The index of the fragment to be retrieved</param>
     /// <returns>A pooled fragment, or null if the object pool is empty</returns>
-    public T GetPooledFragment()
+    public T GetPooledFragment(int index = 0)
     {
-        return GetPooledFragmentByIndex(0);
+        if(index < 0 || index >= pooledFragments.Count) index = 0;
+        return GetPooledFragmentByIndex(index);
         
     } // end method
 
@@ -176,7 +178,7 @@ public class MObjectPoolModule<T> : IDisposable where T : Node, IPoolableFragmen
     
     #endregion
     
-    #region Private Methods
+    #region PRIVATE METHODS
 
     /// <summary>
     /// Prewarms the pool with a specified number of objects. If the pool is not empty,
@@ -189,9 +191,7 @@ public class MObjectPoolModule<T> : IDisposable where T : Node, IPoolableFragmen
         
         for (int i = 0; i < prewarmCount; i++)
         {
-            T fragment = scene.Instantiate<T>();
-            rootNode.AddChild(fragment);
-            fragment.DeactivateToPool();
+            T fragment = InstantiateSceneToFragment(scene);
             pooledFragments.Add(fragment);
             allPoolableFragments.Add(fragment);
         }
@@ -243,6 +243,20 @@ public class MObjectPoolModule<T> : IDisposable where T : Node, IPoolableFragmen
         instance.ActivateFromPool();
         OnObjectGet?.Invoke(this, EventArgs.Empty);
         
+        return instance;
+
+    } // end method
+
+    /// <summary>
+    /// Instantiates the passed scene.
+    /// </summary>
+    /// <param name="sceneFragment">The scene to be instantiated</param>
+    private T InstantiateSceneToFragment(PackedScene sceneFragment)
+    {
+        T instance = sceneFragment.Instantiate<T>();
+        rootNode.AddChild(instance);
+        instance.DeactivateToPool();
+
         return instance;
 
     } // end method

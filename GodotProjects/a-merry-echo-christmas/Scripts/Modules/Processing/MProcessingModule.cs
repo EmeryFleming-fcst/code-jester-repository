@@ -9,13 +9,13 @@ namespace Chimera.Modules.Processing;
 /// </summary>
 public partial class MProcessingModule : Node
 {
-	#region Export Variables
+	#region EXPORT VARIABLES
 
 	[Export] private bool processingEnabledOnStart;
 	
 	#endregion
 	
-	#region Private Variables
+	#region PRIVATE VARIABLES
 	
 	private readonly List<IProcessingFragment> processingFragments = new();
 	private readonly List<IProcessingFragment> physicsProcessingFragments = new();
@@ -23,7 +23,7 @@ public partial class MProcessingModule : Node
 	
 	#endregion
 	
-	#region Godot Methods
+	#region GODOT METHODS
 
 	/// <summary>
 	/// Called when the object is ready in the scene.
@@ -78,7 +78,7 @@ public partial class MProcessingModule : Node
 
 	#endregion
 	
-	#region Public Methods
+	#region PUBLIC METHODS
 
 	/// <summary>
 	/// Registers a processing fragment to be processed by the module.
@@ -176,7 +176,7 @@ public partial class MProcessingModule : Node
 	
 	#endregion
 	
-	#region Private Methods
+	#region PRIVATE METHODS
 
 	/// <summary>
 	/// Flushes all the pending removals from the processing lists.

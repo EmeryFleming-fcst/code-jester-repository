@@ -9,7 +9,7 @@ namespace Chimera.Modules.Input;
 /// <remarks><b>Setup must be called before using this fragment</b></remarks>
 public partial class FMoveInputFragment : Node, IInputFragment
 {
-    #region Export Variables
+    #region EXPORT VARIABLES
     
     [Export] public EInputType InputType { get; set; }
     [Export] private EInputType upInput;
@@ -19,7 +19,7 @@ public partial class FMoveInputFragment : Node, IInputFragment
     
     #endregion
     
-    #region Private Variables
+    #region PRIVATE VARIABLES
     
     private MInputModule inputModule;
     private string upInputName;
@@ -29,7 +29,7 @@ public partial class FMoveInputFragment : Node, IInputFragment
     
     #endregion
     
-    #region Godot Methods
+    #region GODOT METHODS
 
     /// <inheritdoc/>
     public override void _Ready()
@@ -58,7 +58,7 @@ public partial class FMoveInputFragment : Node, IInputFragment
     
     #endregion
 
-    #region Public Methods
+    #region PUBLIC METHODS
 
     /// <summary>
     /// Sets up the preconditions for the fragment.

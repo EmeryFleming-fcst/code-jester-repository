@@ -11,20 +11,20 @@ namespace Chimera.Modules.Input;
 /// <remarks>MovementDirection should only be updated if there is a FMoveInputFragment</remarks>
 public partial class MInputModule : Node
 {
-    #region Export Variables
+    #region EXPORT VARIABLES
 
     public Vector2 MovementDirection { get; set; }
 
     #endregion
     
-    #region Private Variables
+    #region PRIVATE VARIABLES
 
     private FrozenDictionary<EInputType, FActionInputFragment> inputFragments;
     private FMoveInputFragment moveInputFragment;
 
     #endregion
 
-    #region Godot Methods
+    #region GODOT METHODS
     
     /// <inheritdoc/>
     public override void _Ready()
@@ -54,6 +54,7 @@ public partial class MInputModule : Node
     public override void _ExitTree()
     {
         ToggleAllInputProcessing(false);
+        
         inputFragments = null;
         moveInputFragment = null;
         base._ExitTree();
@@ -62,7 +63,7 @@ public partial class MInputModule : Node
 
     #endregion
 
-    #region Public Methods
+    #region PUBLIC METHODS
     
     /// <summary>
     /// Subscribes to an input event belonging to the selected input type.
@@ -149,7 +150,7 @@ public partial class MInputModule : Node
     
     #endregion
     
-    #region Debug Methods
+    #region DEBUG METHODS
 
     /// <summary>
     /// Displays the content of the InputContexts dictionary.

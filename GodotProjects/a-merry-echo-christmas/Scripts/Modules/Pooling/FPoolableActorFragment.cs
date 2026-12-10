@@ -1,36 +1,27 @@
-﻿using Godot;
+﻿using Chimera.Actors;
 namespace Chimera.Modules.Pooling;
 
 /// <summary>
-/// An abstract class representing a poolable character body.
-/// Implements the IPoolableFragment interface.
-/// Adds OnSpawned and OnDespawned methods, as well as a protected collision shape.
-/// The poolable character body shares the process type with its parent node.
+/// <para>An abstract class representing a poolable actor.</para>
+/// <para>Implements the IPoolableFragment interface.</para>
+/// <para>Adds OnSpawned and OnDespawned methods, as well as a protected collision shape.</para>
+/// <para>The poolable actor shares the process type with its parent node.</para>
 /// </summary>
-public abstract partial class FPoolableCharacterBodyFragment: CharacterBody2D, IPoolableFragment
+public abstract partial class FPoolableActorFragment: AActor, IPoolableFragment
 {
-    #region Properties
+    #region PROPERTIES
     
     public bool IsPooled { get; private set; }
     public bool IsReadyForDeletion { get; set; }
 
     #endregion
     
-    #region Protected Properties
-
-    protected CollisionShape2D collider;
+    #region INTERFACE METHODS
     
-    #endregion
-    
-    #region Interface Methods
-    
-    /// <summary>
-    /// Called when the fragment is retrieved from the pool.
-    /// </summary>
+    /// <inheritdoc/>
     public void ActivateFromPool()
     {
         IsPooled = false;
-        Visible = true;
 
         ProcessMode = ProcessModeEnum.Inherit;
         
@@ -38,13 +29,10 @@ public abstract partial class FPoolableCharacterBodyFragment: CharacterBody2D, I
 
     } // end method
 
-    /// <summary>
-    /// Called when the fragment is returned to the pool.
-    /// </summary>
+    /// <inheritdoc/>
     public void DeactivateToPool()
     {
         IsPooled = true;
-        Visible = false;
 
         ProcessMode = ProcessModeEnum.Disabled;
 
@@ -54,7 +42,7 @@ public abstract partial class FPoolableCharacterBodyFragment: CharacterBody2D, I
     
     #endregion
     
-    #region Protected Methods
+    #region PROTECTED METHODS
     
     /// <summary>
     /// Called when the object is spawned.

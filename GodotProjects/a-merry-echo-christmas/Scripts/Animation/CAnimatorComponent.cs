@@ -2,11 +2,11 @@ using Godot;
 namespace Chimera.Animations;
 
 /// <summary>
-/// An animation class used for one-off animations that can loop.
+/// An animation component used for one-off animations that can loop.
 /// </summary>
-public partial class CAnimator : Node
+public partial class CAnimatorComponent : Node
 {
-    #region Export Variables
+    #region EXPORT VARIABLES
     
     [Export] private AnimationPlayer animationPlayer;
     [Export] private string animationName;
@@ -15,13 +15,13 @@ public partial class CAnimator : Node
     
     #endregion
     
-    #region Private Variables
+    #region PRIVATE VARIABLES
 
     private Animation animation;
     
     #endregion
     
-    #region Godot Methods
+    #region GODOT METHODS
 
     /// <summary>
     /// Called when the object is ready in the scene.
@@ -38,7 +38,7 @@ public partial class CAnimator : Node
 
     #endregion
     
-    #region Public Methods
+    #region PUBLIC METHODS
 
     /// <summary>
     /// Plays the animation attached to the animation player.

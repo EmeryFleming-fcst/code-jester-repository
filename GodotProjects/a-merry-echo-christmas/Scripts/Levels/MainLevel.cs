@@ -19,7 +19,7 @@ public partial class MainLevel : Node
     
     #region Private Variables
 
-    private CAnimator backgroundAnimator;
+    private CAnimatorComponent _backgroundAnimatorComponent;
     
     #endregion
     
@@ -84,11 +84,11 @@ public partial class MainLevel : Node
         Node node = Background.Instantiate();
         
         // Get a stored reference to it.
-        backgroundAnimator = node as CAnimator;
+        _backgroundAnimatorComponent = node as CAnimatorComponent;
         
         // Add it to the scene.
         backgroundParentNode.AddChild(node);
-        backgroundAnimator?.PlayAnimation();
+        _backgroundAnimatorComponent?.PlayAnimation();
 
     } // end method
     
