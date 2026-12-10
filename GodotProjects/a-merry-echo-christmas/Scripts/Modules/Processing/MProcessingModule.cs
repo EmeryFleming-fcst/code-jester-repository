@@ -5,6 +5,7 @@ namespace Chimera.Modules.Processing;
 
 /// <summary>
 /// The master processing unit by which all frame-by-frame processes are executed.
+/// <remarks>Set processing enabled start in the inspector</remarks>
 /// </summary>
 public partial class MProcessingModule : Node
 {
@@ -94,6 +95,9 @@ public partial class MProcessingModule : Node
 			case EProcessingFragmentType.Physics:
 				physicsProcessingFragments.Add(processingFragment);
 				break;
+			default:
+				processingFragments.Add(processingFragment);
+				break;
 		}
 		
 	} // end method
@@ -140,6 +144,36 @@ public partial class MProcessingModule : Node
 		
 	} // end method
 
+	/// <summary>
+	/// Sets the processing mode for the processing module.
+	/// </summary>
+	/// <param name="processingMode">The processing mode of the module</param>
+	public void SetProcessingMode(EProcessingModuleMode processingMode)
+	{
+		switch (processingMode)
+		{
+			case EProcessingModuleMode.InheritProcessing:
+				ProcessMode = ProcessModeEnum.Inherit;
+				break; 
+			case EProcessingModuleMode.AlwaysProcess:
+				ProcessMode = ProcessModeEnum.Always;
+				break;
+			case EProcessingModuleMode.PausableProcessing:
+				ProcessMode = ProcessModeEnum.Pausable;
+				break;
+			case EProcessingModuleMode.ProcessWhenPaused:
+				ProcessMode = ProcessModeEnum.WhenPaused;
+				break;
+			case EProcessingModuleMode.NeverProcess:
+				ProcessMode = ProcessModeEnum.Disabled;
+				break;
+			default:
+				ProcessMode = ProcessModeEnum.Inherit;
+				break;
+		}
+		
+	} // end method
+	
 	#endregion
 	
 	#region Private Methods

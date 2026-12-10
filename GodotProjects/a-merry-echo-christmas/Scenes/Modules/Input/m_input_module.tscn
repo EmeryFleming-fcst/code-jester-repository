@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dhnucipalar0i"]
 
 [ext_resource type="Script" uid="uid://bvjd8scfmwkpm" path="res://Scripts/Modules/Input/MInputModule.cs" id="1_rb374"]
-[ext_resource type="Script" uid="uid://r4hw8hyxwdtf" path="res://Scripts/Modules/Input/FInputFragment.cs" id="2_ed8dc"]
+[ext_resource type="Script" uid="uid://r4hw8hyxwdtf" path="res://Scripts/Modules/Input/FActionInputFragment.cs" id="2_ed8dc"]
 
 [node name="MInputModule" type="Node" unique_id=1027661462]
 script = ExtResource("1_rb374")
@@ -11,20 +11,20 @@ script = ExtResource("2_ed8dc")
 
 [node name="MoveRight" type="Node" parent="." unique_id=865794]
 script = ExtResource("2_ed8dc")
-inputType = 1
+InputType = 1
 
 [node name="MoveUp" type="Node" parent="." unique_id=612701846]
 script = ExtResource("2_ed8dc")
-inputType = 2
+InputType = 2
 
 [node name="MoveDown" type="Node" parent="." unique_id=364150117]
 script = ExtResource("2_ed8dc")
-inputType = 3
+InputType = 3
 
 [node name="ClawRelease" type="Node" parent="." unique_id=921652245]
 script = ExtResource("2_ed8dc")
-inputType = 4
+InputType = 4
 
 [node name="Escape" type="Node" parent="." unique_id=385244141]
 script = ExtResource("2_ed8dc")
-inputType = 5
+InputType = 5
