@@ -2,14 +2,16 @@ using Chimera.Enums;
 using Godot;
 using Chimera.Modules.Movement;
 using Chimera.Modules.Processing;
+using Chimera.Modules.Spawning;
+
 namespace Chimera.Actors;
 
 /// <summary>
 /// An implementation of AActor that moves, requiring a movement module and sprite visual.
 /// </summary>
-public abstract partial class AMovingActor : AActor, IProcessingFragment
+public abstract partial class AMovingActor : FActorSpawningFragment, IProcessingFragment
 {
-    #region Export Variables
+    #region EXPORT VARIABLES
     
     [ExportCategory("Component References")] 
     [Export] protected Sprite2D baseSprite;
@@ -24,7 +26,7 @@ public abstract partial class AMovingActor : AActor, IProcessingFragment
     
     #endregion 
     
-    #region Godot Functions
+    #region GODOT METHODS
 
     /// <summary>
     /// Called when the object is ready in the scene.
@@ -37,7 +39,7 @@ public abstract partial class AMovingActor : AActor, IProcessingFragment
     
     #endregion
     
-    #region Interface Methods
+    #region INTERFACE METHODS
     
     /// <summary>
     /// A virtual method for normal processing.
@@ -63,7 +65,7 @@ public abstract partial class AMovingActor : AActor, IProcessingFragment
 
     #endregion
     
-    #region Public Methods
+    #region PUBLIC METHODS
 
     /// <summary>
     /// Handles sprite flipping horizontally based on the movement direction.

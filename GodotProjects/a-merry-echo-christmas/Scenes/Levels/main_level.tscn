@@ -2,14 +2,19 @@
 
 [ext_resource type="Script" uid="uid://2xddrfylpyuq" path="res://Scripts/Levels/MainLevel.cs" id="1_o3eya"]
 [ext_resource type="PackedScene" uid="uid://dhnucipalar0i" path="res://Scenes/Modules/Input/m_input_module.tscn" id="1_s08vq"]
+[ext_resource type="PackedScene" uid="uid://w4fjm1rssb5e" path="res://Scenes/Modules/Spawning/subwoofer_spawner.tscn" id="3_tgb3g"]
 
-[node name="MainLevel" type="Node2D" unique_id=43076958 node_paths=PackedStringArray("backgroundParentNode", "inputModule")]
+[node name="MainLevel" type="Node2D" unique_id=43076958 node_paths=PackedStringArray("backgroundParentNode", "inputModule", "actorSpawningModule")]
 script = ExtResource("1_o3eya")
 backgroundParentNode = NodePath("Background")
 inputModule = NodePath("Modules/MInputModule")
+actorSpawningModule = NodePath("Modules/SubwooferSpawner")
 
 [node name="Background" type="Node2D" parent="." unique_id=1167599885]
 
 [node name="Modules" type="Node" parent="." unique_id=1594934699]
 
 [node name="MInputModule" parent="Modules" unique_id=1027661462 instance=ExtResource("1_s08vq")]
+
+[node name="SubwooferSpawner" parent="Modules" unique_id=1562585572 instance=ExtResource("3_tgb3g")]
+position = Vector2(311, 178)

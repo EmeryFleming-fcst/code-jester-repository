@@ -19,7 +19,7 @@ public partial class ASubwoofer : AMovingActor
     public override void _Ready()
     {
         base._Ready();
-        movementModule.ToggleMovementEnabled(true);
+        movementModule.ToggleMovementEnabled(false);
         
     } // end method
 
@@ -40,4 +40,14 @@ public partial class ASubwoofer : AMovingActor
     
     #endregion
 
+    public override void OnFragmentSpawn()
+    {
+        GD.Print(("I was Spawned, YAY"));
+    }
+
+    public override void OnFragmentRelease()
+    {
+        //throw new System.NotImplementedException();
+    }
+    
 } // end class

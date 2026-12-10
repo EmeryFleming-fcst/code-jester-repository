@@ -4,6 +4,7 @@ using Chimera.Animations;
 using Chimera.Enums;
 using Chimera.Modules.Input;
 using Chimera.Modules.Processing;
+using Chimera.Modules.Spawning;
 
 /// <summary>
 /// The glue class for the MainLevel of AMerryEchoChristmas.
@@ -31,6 +32,7 @@ public partial class MainLevel : Node
     [ExportGroup("Scene Modules")] 
     [Export] private MInputModule inputModule;
     [Export] private MProcessingModule processingModule;
+    [Export] private MActorSpawningModule actorSpawningModule;
 
     #endregion
     
@@ -44,9 +46,15 @@ public partial class MainLevel : Node
         LoadBackground();
         EnableInputModule(true);
         inputModule.SubscribeToInputEvent(EInputType.MoveLeft, EInputExecutionType.InputPressed, TestMethod);
+        actorSpawningModule.Initialize();
         
     } // end method
-    
+
+    public override void _Process(double delta)
+    {
+        actorSpawningModule.Process(delta);
+    }
+
     #endregion
 
     #region Private Enabler Methods
@@ -95,8 +103,10 @@ public partial class MainLevel : Node
     #endregion
 
     private void TestMethod(object context, EventArgs args)
-    {
-        GD.Print("Hello World!");
+    { 
+        FActorSpawningFragment thing =  actorSpawningModule.TrySpawnActorFragment();
+        GD.Print(thing);
+        
     }
     
 } // end class

@@ -81,13 +81,18 @@ public partial class MActorSpawningModule : Marker2D, IProcessingFragment
     /// <inheritdoc/>
     public void Process(double delta)
     {
-        timeElapsed += delta;
+        if (!canSpawnActor)
+        {
+            timeElapsed += delta;
+        }
+        
         if (!(timeElapsed >= currentDelay)) return;
 
         // Invoke the event as long as spawning is not completed.
         if (!CheckSpawnCompletionCondition())
         {
             FragmentReadyToSpawn?.Invoke(this, EventArgs.Empty);
+            canSpawnActor = true;
             timeElapsed = 0.0;
         }
         else
@@ -139,8 +144,10 @@ public partial class MActorSpawningModule : Marker2D, IProcessingFragment
         }
         else
         {
-            sceneFragments = new List<PackedScene>();
+            sceneFragments = scenes.ToList();
         }
+
+        canSpawnActor = true;
 
     } // end method
     
@@ -187,8 +194,10 @@ public partial class MActorSpawningModule : Marker2D, IProcessingFragment
         }
         else
         {
-            sceneFragments = new List<PackedScene>();
+            sceneFragments = scenes.ToList();
         }
+
+        canSpawnActor = true;
 
     } // end method
 
