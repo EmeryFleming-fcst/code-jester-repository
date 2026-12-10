@@ -5,9 +5,12 @@ Include Quizzes
 Assignment at the end of each
 Give warning that there won't be as much hand holding.
 Design Patterns
+Explain Different Types of Operators [Scope, Arrow, Period]
 --------------------------------------------------------------------------------------------
 Explain why FVector, FText, etc are used.
 TEXT Macro Explanation
+
+itch.io
 
 
 Unreal: Include OnRamp
@@ -80,3 +83,11 @@ UNIT 3
 -- 4.22: Alien Turning Bug. It will be solved in the next lecture.
 -- 4.23: Show Kill Counter Working
 -- 4.29: Video of Full Game
+
+UNIT 4
+
+--- Chapter 2
+---- 2.10: If your car is blurring while moving:
+Edit->Project Settings->Search "Anti Aliasing"->Set Anti-Aliasing Method to None or FXAA (Make sure you are setting the one under Default Settings and not Mobile)
+---- 2.11: Video of Full Vehicle Moving
+
