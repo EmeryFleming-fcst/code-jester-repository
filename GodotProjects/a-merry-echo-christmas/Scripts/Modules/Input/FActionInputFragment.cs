@@ -4,10 +4,10 @@ using Chimera.Enums;
 namespace Chimera.Modules.Input;
 
 /// <summary>
-/// A class that holds the fragment for a type of input,
-/// along with the events that are fired when they are triggered.
+/// A fragment that listens to action presses and action releases.
 /// </summary>
-public partial class FInputFragment : Node
+/// <remarks>Defaults to not listening for input. Call ToggleInputListening to enable</remarks>
+public partial class FActionInputFragment : Node, IInputFragment
 {
     #region Events
 
@@ -18,7 +18,7 @@ public partial class FInputFragment : Node
     
     #region Export Variables
     
-    [Export] private EInputType inputType;
+    [Export] public EInputType InputType { get; set; }
     
     #endregion
     
@@ -35,7 +35,7 @@ public partial class FInputFragment : Node
     /// </summary>
     public override void _Ready()
     {
-        inputName = inputType.ToString();
+        inputName = InputType.ToString();
         ToggleInputListening(false);
         
     } // end method
@@ -74,16 +74,6 @@ public partial class FInputFragment : Node
     
     #region Public Functions
 
-    /// <summary>
-    /// Gets the input type of the input context.
-    /// </summary>
-    /// <returns>An EInputType of the input context</returns>
-    public EInputType GetInputType()
-    {
-        return inputType;
-        
-    } // end method
-    
     /// <summary>
     /// Toggle input listening for the class.
     /// </summary>

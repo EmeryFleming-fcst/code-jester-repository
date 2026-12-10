@@ -6,32 +6,42 @@ using Chimera.Enums;
 namespace Chimera.Modules.Input;
 
 /// <summary>
-/// A Module used to hold and reference the different possible Input Events that should
-/// be listened for.
+/// A Module used to hold and reference the different possible Input Events that should be listened for.
 /// </summary>
+/// <remarks>MovementDirection should only be updated if there is a FMoveInputFragment</remarks>
 public partial class MInputModule : Node
 {
+    #region Export Variables
+
+    public Vector2 MovementDirection { get; set; }
+
+    #endregion
+    
     #region Private Variables
 
-    private FrozenDictionary<EInputType, FInputFragment> inputFragments;
+    private FrozenDictionary<EInputType, FActionInputFragment> inputFragments;
+    private FMoveInputFragment moveInputFragment;
 
     #endregion
 
     #region Godot Methods
     
-    /// <summary>
-    /// Called when the object is ready.
-    /// </summary>
+    /// <inheritdoc/>
     public override void _Ready()
     {
         // Get all the child input nodes.
-        Dictionary<EInputType, FInputFragment> tempContexts = new();
+        Dictionary<EInputType, FActionInputFragment> tempContexts = new();
 
         foreach (Node node in GetChildren())
         {
-            if (node is FInputFragment inputContext)
+            if (node is FActionInputFragment inputContext)
             {
-                tempContexts.Add(inputContext.GetInputType(), inputContext);
+                tempContexts.Add(inputContext.InputType, inputContext);
+            }
+            else if (node is FMoveInputFragment moveInput)
+            {
+                moveInput.Setup(this);
+                moveInputFragment = moveInput;
             }
         }
         
@@ -39,13 +49,23 @@ public partial class MInputModule : Node
         tempContexts.Clear();
 
     } // end method
-    
+
+    /// <inheritdoc/>
+    public override void _ExitTree()
+    {
+        ToggleAllInputProcessing(false);
+        inputFragments = null;
+        moveInputFragment = null;
+        base._ExitTree();
+        
+    } // end method
+
     #endregion
 
     #region Public Methods
     
     /// <summary>
-    /// Subscribes to an input event belong to the selected input type.
+    /// Subscribes to an input event belonging to the selected input type.
     /// </summary>
     /// <param name="inputType">The name of the input event</param>
     /// <param name="executionType">The type of event</param>
@@ -98,45 +118,33 @@ public partial class MInputModule : Node
     /// <param name="processingEnabled">True if the processing is enabled, false if it's disabled</param>
     public void ToggleAllInputProcessing(bool processingEnabled)
     {
-        foreach (FInputFragment fragment in inputFragments.Values)
+        foreach (FActionInputFragment fragment in inputFragments.Values)
         {
             fragment.ToggleInputListening(processingEnabled);
         }
-        
+
+        moveInputFragment?.ToggleInputListening(processingEnabled);
+
     } // end method
 
     /// <summary>
     /// Toggles the input processing for the specified input fragment.
     /// </summary>
-    /// <param name="inputType"></param>
-    /// <param name="processingEnabled"></param>
+    /// <param name="inputType">The type of input to toggle</param>
+    /// <param name="processingEnabled">True if the processing should be enabled</param>
     public bool ToggleInputProcessing(EInputType inputType, bool processingEnabled)
     {
-        if (!inputFragments.TryGetValue(inputType, out FInputFragment fragment)) return false;
-        
-        fragment.ToggleInputListening(processingEnabled);
-        return true;
-
-    } // end method
-    
-    #endregion
-    
-    #region Protected Methods
-
-    /// <summary>
-    /// Disposal method override
-    /// </summary>
-    /// <param name="disposing">True if the object is actively disposing</param>
-    protected override void Dispose(bool disposing)
-    {
-        if (disposing)
+        if (moveInputFragment != null && inputType == moveInputFragment.InputType)
         {
-            ToggleAllInputProcessing(false);
-            inputFragments = null;
+            moveInputFragment.ToggleInputListening(processingEnabled);
+            return true;
         }
         
-        base.Dispose(disposing);
+        if (!inputFragments.TryGetValue(inputType, out FActionInputFragment fragment)) return false;
+        fragment.ToggleInputListening(processingEnabled);
         
+        return true;
+
     } // end method
     
     #endregion
@@ -148,7 +156,7 @@ public partial class MInputModule : Node
     /// </summary>
     private void DisplayInputContexts()
     {
-        foreach (KeyValuePair<EInputType, FInputFragment> context in inputFragments)
+        foreach (KeyValuePair<EInputType, FActionInputFragment> context in inputFragments)
         {
             GD.PrintS(context.Key, context.Value);
         }
