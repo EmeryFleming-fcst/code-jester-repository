@@ -3,6 +3,8 @@ using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using Chimera.Enums;
+using Chimera.Utilities;
+
 namespace Chimera.Modules.Input;
 
 /// <summary>
@@ -72,7 +74,7 @@ public partial class MInputModule : Node
     /// <param name="executionType">The type of event</param>
     /// <param name="handler">The callback function</param>
     /// <returns>True if the subscription succeeded, otherwise false</returns>
-    public bool SubscribeToInputEvent(EInputType inputType, EInputExecutionType executionType, EventHandler handler)
+    public bool SubscribeToInputEvent(EInputType inputType, EInputExecutionType executionType, EventHandler<InputTypeEventArgs> handler)
     {
         if (!inputFragments.TryGetValue(inputType, out var context)) return false;
         switch (executionType)
@@ -96,7 +98,7 @@ public partial class MInputModule : Node
     /// <param name="executionType">The type of event</param>
     /// <param name="handler">The callback function</param>
     /// <returns>True if successfully unsubscribed, otherwise false</returns>
-    public bool UnSubscribeToInputEvent(EInputType inputType, EInputExecutionType executionType, EventHandler handler)
+    public bool UnSubscribeToInputEvent(EInputType inputType, EInputExecutionType executionType, EventHandler<InputTypeEventArgs> handler)
     {
         if (!inputFragments.TryGetValue(inputType, out var context)) return false;
         switch (executionType)

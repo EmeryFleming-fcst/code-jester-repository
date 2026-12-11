@@ -1,6 +1,7 @@
 using Chimera.Enums;
 using Godot;
 using Chimera.Modules.Movement;
+using Chimera.Modules.Pooling;
 using Chimera.Modules.Processing;
 using Chimera.Modules.Spawning;
 
@@ -9,7 +10,7 @@ namespace Chimera.Actors;
 /// <summary>
 /// An implementation of AActor that moves, requiring a movement module and sprite visual.
 /// </summary>
-public abstract partial class AMovingActor : FActorSpawningFragment, IProcessingFragment
+public abstract partial class AMovingActor : FPoolableActorFragment, IProcessingFragment
 {
     #region EXPORT VARIABLES
     

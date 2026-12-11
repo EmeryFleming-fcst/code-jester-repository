@@ -40,14 +40,15 @@ public partial class ASubwoofer : AMovingActor
     
     #endregion
 
-    public override void OnFragmentSpawn()
+    protected override void OnSpawned()
     {
-        GD.Print(("I was Spawned, YAY"));
+        GD.Print("ASubwoofer OnSpawned");
+        base.OnSpawned();
     }
 
-    public override void OnFragmentRelease()
+    protected override void OnDespawned()
     {
-        //throw new System.NotImplementedException();
+        
     }
     
 } // end class

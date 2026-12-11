@@ -1,8 +1,10 @@
 using System;
 using Godot;
 using Chimera.Animations;
+using Chimera.Controllers;
 using Chimera.Enums;
 using Chimera.Modules.Input;
+using Chimera.Modules.Pooling;
 using Chimera.Modules.Processing;
 using Chimera.Modules.Spawning;
 
@@ -33,6 +35,7 @@ public partial class MainLevel : Node
     [Export] private MInputModule inputModule;
     [Export] private MProcessingModule processingModule;
     [Export] private MActorSpawningModule actorSpawningModule;
+    [Export] private CharacterController characterController;
 
     #endregion
     
@@ -44,41 +47,17 @@ public partial class MainLevel : Node
     public override void _Ready()
     {
         LoadBackground();
-        EnableInputModule(true);
-        inputModule.SubscribeToInputEvent(EInputType.MoveLeft, EInputExecutionType.InputPressed, TestMethod);
-        actorSpawningModule.Initialize();
-        
+        SetupCharacterControllerInputBindings();
+        EnableInputModuleProcessing();
+        characterController.ToggleMovementEnabled(true);
+
     } // end method
 
-    public override void _Process(double delta)
+    public override void _PhysicsProcess(double delta)
     {
-        actorSpawningModule.Process(delta);
+        characterController.PhysicsProcess(delta);
     }
 
-    #endregion
-
-    #region Private Enabler Methods
-
-    /// <summary>
-    /// Enables all the input processing for the input module.
-    /// </summary>
-    /// <param name="enabled">Whether the processing should be enabled or not</param>
-    private void EnableInputModule(bool enabled)
-    {
-        inputModule.ToggleAllInputProcessing(enabled);
-        
-    } // end method
-
-    /// <summary>
-    /// Enables the processing module.
-    /// </summary>
-    /// <param name="enabled">Whether the processing module should be enabled or not</param>
-    private void EnableProcessingModule(bool enabled)
-    {
-        processingModule.EnableAllProcessing(enabled);
-        
-    } // end method
-    
     #endregion
     
     #region Private Loading Methods
@@ -104,9 +83,92 @@ public partial class MainLevel : Node
 
     private void TestMethod(object context, EventArgs args)
     { 
-        FActorSpawningFragment thing =  actorSpawningModule.TrySpawnActorFragment();
+        FPoolableActorFragment thing =  actorSpawningModule.TryGetActorFragment();
         GD.Print(thing);
         
     }
+
+    private void OnFragmentReadyToSpawn(object sender, EventArgs args)
+    {
+        GD.Print("ReadyToSpawn");
+        //SetPhysicsProcess(false);
+        
+    }
+
+    private void HandleOnSpawnComplete(object sender, EventArgs args)
+    {
+        GD.Print("Spawning Complete");
+        SetPhysicsProcess(false);
+    }
+    
+    #region PRIVATE METHODS
+
+    /// <summary>
+    /// Enables the input processing for the input module.
+    /// </summary>
+    private void EnableInputModuleProcessing()
+    {
+        inputModule.ToggleAllInputProcessing(true);
+        
+    } // end method
+
+    /// <summary>
+    /// Disables the input processing for the input module.
+    /// </summary>
+    private void DisableInputModuleProcessing()
+    {
+        inputModule.ToggleAllInputProcessing(false);
+        
+    } // end method
+
+    /// <summary>
+    /// Sets up the character controller input bindings.
+    /// </summary>
+    private void SetupCharacterControllerInputBindings()
+    {
+        inputModule.SubscribeToInputEvent(EInputType.MoveLeft, EInputExecutionType.InputPressed,
+            characterController.HandleMovementInputPressed);
+        inputModule.SubscribeToInputEvent(EInputType.MoveRight, EInputExecutionType.InputPressed,
+            characterController.HandleMovementInputPressed);
+        inputModule.SubscribeToInputEvent(EInputType.MoveUp, EInputExecutionType.InputPressed,
+            characterController.HandleMovementInputPressed);
+        inputModule.SubscribeToInputEvent(EInputType.MoveDown, EInputExecutionType.InputPressed,
+            characterController.HandleMovementInputPressed);
+        inputModule.SubscribeToInputEvent(EInputType.MoveLeft, EInputExecutionType.InputReleased,
+            characterController.HandleMovementInputReleased);
+        inputModule.SubscribeToInputEvent(EInputType.MoveRight, EInputExecutionType.InputReleased,
+            characterController.HandleMovementInputReleased);
+        inputModule.SubscribeToInputEvent(EInputType.MoveUp, EInputExecutionType.InputReleased,
+            characterController.HandleMovementInputReleased);
+        inputModule.SubscribeToInputEvent(EInputType.MoveDown, EInputExecutionType.InputReleased,
+            characterController.HandleMovementInputReleased);
+
+    } // end method
+
+    /// <summary>
+    /// Removes all the character controller input bindings.
+    /// </summary>
+    private void RemoveCharacterControllerInputBindings()
+    {
+        inputModule.UnSubscribeToInputEvent(EInputType.MoveLeft, EInputExecutionType.InputPressed,
+            characterController.HandleMovementInputPressed);
+        inputModule.UnSubscribeToInputEvent(EInputType.MoveRight, EInputExecutionType.InputPressed,
+            characterController.HandleMovementInputPressed);
+        inputModule.UnSubscribeToInputEvent(EInputType.MoveUp, EInputExecutionType.InputPressed,
+            characterController.HandleMovementInputPressed);
+        inputModule.UnSubscribeToInputEvent(EInputType.MoveDown, EInputExecutionType.InputPressed,
+            characterController.HandleMovementInputPressed);
+        inputModule.UnSubscribeToInputEvent(EInputType.MoveLeft, EInputExecutionType.InputReleased,
+            characterController.HandleMovementInputReleased);
+        inputModule.UnSubscribeToInputEvent(EInputType.MoveRight, EInputExecutionType.InputReleased,
+            characterController.HandleMovementInputReleased);
+        inputModule.UnSubscribeToInputEvent(EInputType.MoveUp, EInputExecutionType.InputReleased,
+            characterController.HandleMovementInputReleased);
+        inputModule.UnSubscribeToInputEvent(EInputType.MoveDown, EInputExecutionType.InputReleased,
+            characterController.HandleMovementInputReleased);
+        
+    } // end method
+    
+    #endregion
     
 } // end class

@@ -71,10 +71,12 @@ public class MObjectPoolModule<T> : IDisposable where T : Node, IPoolableFragmen
 
         pooledFragments = new();
         allPoolableFragments = new();
-
+        
         foreach (PackedScene sceneFragment in scenes)
         {
-            InstantiateSceneToFragment(sceneFragment);
+            T fragment = InstantiateSceneToFragment(sceneFragment);
+            pooledFragments.Add(fragment);
+            allPoolableFragments.Add(fragment);
         }
 
     } // end method
@@ -206,7 +208,7 @@ public class MObjectPoolModule<T> : IDisposable where T : Node, IPoolableFragmen
     private T GetPooledFragmentByIndex(int index)
     {
         T instance = null;
-
+        
         // This check is to ensure a valid instance is found, even if the fragment was freed externally.
         while (pooledFragments.Count > 0)
         {
@@ -217,7 +219,7 @@ public class MObjectPoolModule<T> : IDisposable where T : Node, IPoolableFragmen
             // Swap indices and remove the item.
             pooledFragments[index] =  pooledFragments[lastIndex];
             pooledFragments.RemoveAt(lastIndex);
-
+            
             // If the fragment is valid, break out of the loop.
             if (IsFragmentValid(instance)) break;
             
@@ -231,7 +233,6 @@ public class MObjectPoolModule<T> : IDisposable where T : Node, IPoolableFragmen
         {
             if (!poolCanExpand)
             {
-                OnPoolEmpty?.Invoke(this, EventArgs.Empty);
                 return null;
             }
             
@@ -242,6 +243,11 @@ public class MObjectPoolModule<T> : IDisposable where T : Node, IPoolableFragmen
         
         instance.ActivateFromPool();
         OnObjectGet?.Invoke(this, EventArgs.Empty);
+
+        if (allPoolableFragments.Count == 0)
+        {
+            OnPoolEmpty?.Invoke(this, EventArgs.Empty);
+        }
         
         return instance;
 

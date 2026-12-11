@@ -49,21 +49,21 @@ public partial class FLinearDirectionalMovementFragment : Node, IMovementFragmen
     /// Sets up the initial movement values for the fragment.
     /// </summary>
     /// <param name="movingBody">The CharacterBody2D being moved</param>
-    /// <param name="movementSpeed">The movement speed of the CharacterBody2D</param>
-    public void SetupMovement(AMovingActor movingBody, float movementSpeed = 0)
+    /// <param name="moveSpeed">The movement speed of the CharacterBody2D</param>
+    public void SetupMovement(AMovingActor movingBody, float moveSpeed = 0)
     {
         characterBody = movingBody;
-        this.movementSpeed = movementSpeed;
+        this.movementSpeed = moveSpeed;
         
     } // end method
 
     /// <summary>
     /// Sets the movement speed of the movement fragment.
     /// </summary>
-    /// <param name="movementSpeed">The new movement speed for the movement fragment</param>
-    public void SetMovementSpeed(float movementSpeed)
+    /// <param name="moveSpeed">The new movement speed for the movement fragment</param>
+    public void SetMovementSpeed(float moveSpeed)
     {
-        this.movementSpeed = movementSpeed;
+        movementSpeed = moveSpeed;
         
     } // end method
     
