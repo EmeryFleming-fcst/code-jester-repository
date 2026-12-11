@@ -78,44 +78,42 @@ public partial class MActorSpawningModule : Marker2D, IProcessingFragment
     
     #region INTERFACE METHODS
     
-    /// <inheritdoc/>
-    public void Process(double delta)
-    {
-        if (!canSpawnActor)
-        {
-            timeElapsed += delta;
-        }
-        
-        if (!(timeElapsed >= currentDelay)) return;
+    /// <summary>
+    /// Not implemented
+    /// </summary>
+    /// <param name="delta">The delta variable</param>
+    public void Process(double delta) {} // end method
 
+    /// <inheritdoc/>
+    public void PhysicsProcess(double delta)
+    {
+        // Lock process for processing.
+        if (canSpawnActor) return;
+        
+        // Update time
+        timeElapsed += delta;
+        
+        // Stop execution until time overlaps currentDelay
+        if (!(timeElapsed >= currentDelay)) return;
+        
         // Invoke the event as long as spawning is not completed.
         if (!CheckSpawnCompletionCondition())
         {
             FragmentReadyToSpawn?.Invoke(this, EventArgs.Empty);
             canSpawnActor = true;
-            timeElapsed = 0.0;
+            timeElapsed = 0.0f;
         }
         else
         {
             OnSpawnComplete();
         }
-
-    } // end method
-
-    /// <summary>
-    /// Not implemented.
-    /// </summary>
-    /// <param name="delta">The delta time variable</param>
-    public void PhysicsProcess(double delta)
-    {
-        // Not Implemented
         
     } // end method
 
     /// <inheritdoc/>
     public EProcessingFragmentType GetProcessingFragmentType()
     {
-        return EProcessingFragmentType.Normal;
+        return EProcessingFragmentType.Physics;
         
     } // end method
     
@@ -130,11 +128,15 @@ public partial class MActorSpawningModule : Marker2D, IProcessingFragment
     {
         spawnPosition = GlobalPosition;
         parentNode = this;
-        sceneFragments = scenes.ToList();
 
         if (DelayOnSpawn)
         {
             currentDelay = CalculateDelay();
+            canSpawnActor = true;
+        }
+        else
+        {
+            canSpawnActor = false;
         }
 
         if (ObjectsPooled)
@@ -146,8 +148,6 @@ public partial class MActorSpawningModule : Marker2D, IProcessingFragment
         {
             sceneFragments = scenes.ToList();
         }
-
-        canSpawnActor = true;
 
     } // end method
     
@@ -183,9 +183,17 @@ public partial class MActorSpawningModule : Marker2D, IProcessingFragment
             scenes = null;
             scenes = spawnFragments;
         }
-        
-        // Calculate the current delay to be used
-        currentDelay = CalculateDelay();
+
+        if (DelayOnSpawn)
+        {
+            // Calculate the current delay to be used
+            currentDelay = CalculateDelay();
+            canSpawnActor = false;
+        }
+        else
+        {
+            canSpawnActor = true;
+        }
 
         if (ObjectsPooled)
         {
@@ -196,8 +204,6 @@ public partial class MActorSpawningModule : Marker2D, IProcessingFragment
         {
             sceneFragments = scenes.ToList();
         }
-
-        canSpawnActor = true;
 
     } // end method
 
@@ -299,6 +305,7 @@ public partial class MActorSpawningModule : Marker2D, IProcessingFragment
         {
             fragment.OnFragmentSpawn();
             parentNode.AddChild(fragment);
+            currentDelay = CalculateDelay();
             canSpawnActor = false;
         }
 
@@ -322,9 +329,10 @@ public partial class MActorSpawningModule : Marker2D, IProcessingFragment
         if (objectPool == null) return null;
 
         FPoolableActorFragment fragment = objectPool.GetPooledFragment(index);
+        currentDelay = CalculateDelay();
         canSpawnActor = false;
         
-        if (IsOneShot)
+        if (IsOneShot && fragment != null)
         {
             fragment.IsReadyForDeletion = true;
         }

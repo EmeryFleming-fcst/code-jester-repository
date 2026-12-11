@@ -3,6 +3,7 @@ using Godot;
 using Chimera.Animations;
 using Chimera.Enums;
 using Chimera.Modules.Input;
+using Chimera.Modules.Pooling;
 using Chimera.Modules.Processing;
 using Chimera.Modules.Spawning;
 
@@ -47,12 +48,14 @@ public partial class MainLevel : Node
         EnableInputModule(true);
         inputModule.SubscribeToInputEvent(EInputType.MoveLeft, EInputExecutionType.InputPressed, TestMethod);
         actorSpawningModule.Initialize();
-        
+        actorSpawningModule.FragmentReadyToSpawn += OnFragmentReadyToSpawn;
+        actorSpawningModule.SpawningCompleted += HandleOnSpawnComplete;
+
     } // end method
 
-    public override void _Process(double delta)
+    public override void _PhysicsProcess(double delta)
     {
-        actorSpawningModule.Process(delta);
+        actorSpawningModule.PhysicsProcess(delta);
     }
 
     #endregion
@@ -104,9 +107,22 @@ public partial class MainLevel : Node
 
     private void TestMethod(object context, EventArgs args)
     { 
-        FActorSpawningFragment thing =  actorSpawningModule.TrySpawnActorFragment();
+        FPoolableActorFragment thing =  actorSpawningModule.TryGetActorFragment();
         GD.Print(thing);
         
+    }
+
+    private void OnFragmentReadyToSpawn(object sender, EventArgs args)
+    {
+        GD.Print("ReadyToSpawn");
+        //SetPhysicsProcess(false);
+        
+    }
+
+    private void HandleOnSpawnComplete(object sender, EventArgs args)
+    {
+        GD.Print("Spawning Complete");
+        SetPhysicsProcess(false);
     }
     
 } // end class

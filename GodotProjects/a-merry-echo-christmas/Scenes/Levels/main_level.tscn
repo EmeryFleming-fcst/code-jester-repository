@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://2xddrfylpyuq" path="res://Scripts/Levels/MainLevel.cs" id="1_o3eya"]
 [ext_resource type="PackedScene" uid="uid://dhnucipalar0i" path="res://Scenes/Modules/Input/m_input_module.tscn" id="1_s08vq"]
 [ext_resource type="PackedScene" uid="uid://w4fjm1rssb5e" path="res://Scenes/Modules/Spawning/subwoofer_spawner.tscn" id="3_tgb3g"]
+[ext_resource type="PackedScene" uid="uid://b38gi2ogvwps8" path="res://Scenes/Actors/NPCs/npc_actor.tscn" id="4_vl75t"]
 
 [node name="MainLevel" type="Node2D" unique_id=43076958 node_paths=PackedStringArray("backgroundParentNode", "inputModule", "actorSpawningModule")]
 script = ExtResource("1_o3eya")
@@ -18,3 +19,7 @@ actorSpawningModule = NodePath("Modules/SubwooferSpawner")
 
 [node name="SubwooferSpawner" parent="Modules" unique_id=1562585572 instance=ExtResource("3_tgb3g")]
 position = Vector2(311, 178)
+scenes = Array[PackedScene]([ExtResource("4_vl75t"), ExtResource("4_vl75t")])
+IsOneShot = true
+ObjectsPooled = true
+DelayOnSpawn = true
