@@ -83,8 +83,11 @@ UNIT 3
 
 UNIT 4
 
---- Chapter 2
+--- Chapter 2 (Not really any new lessons besides Sprite Usage)
 ---- 2.10: If your car is blurring while moving:
 Edit->Project Settings->Search "Anti Aliasing"->Set Anti-Aliasing Method to None or FXAA (Make sure you are setting the one under Default Settings and not Mobile)
 ---- 2.11: Video of Full Vehicle Moving
+--- 2.12: Black Screen when Pressing Play after placing down Player Start? Open up the BP_PlayerCharacter blueprint and rotate the camera on the Z Axis -90 degrees.
+---- 2.15: If Collision is not working, make sure to check that all of the objects are on the same Y-Axis.
+---- 2.19: Submit Finished Game Video
 
