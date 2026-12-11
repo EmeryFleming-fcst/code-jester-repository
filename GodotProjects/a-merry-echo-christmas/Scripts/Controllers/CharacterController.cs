@@ -13,7 +13,8 @@ public partial class CharacterController : AMovingActor
 
     private Dictionary<(EInputType, EInputExecutionType), Action> inputBindings;
     private bool canChangeDirection = true;
-    private EInputType activeInputType;
+    private List<EInputType> queuedInputs;
+    private EInputType? activeInputType;
     
     #endregion
     
@@ -22,7 +23,8 @@ public partial class CharacterController : AMovingActor
     /// <inheritdoc/>
     public override void _Ready()
     {
-        inputBindings = new();
+        inputBindings = new Dictionary<(EInputType, EInputExecutionType), Action>();
+        queuedInputs = [];
         base._Ready();
 
     } // end method
@@ -61,30 +63,19 @@ public partial class CharacterController : AMovingActor
     /// <param name="args">The arguments passed by the object</param>
     public void HandleMovementInputPressed(object sender, InputTypeEventArgs args)
     {
-        //if (!canChangeDirection) return;
+        // Safety check to prevent duplicate key press registrations.
+        if (args.InputType == activeInputType || queuedInputs.Contains(args.InputType)) return;
 
-        switch (args.InputType)
+        if (activeInputType == null)
         {
-            case EInputType.MoveLeft:
-                movementDirection = Vector2.Left;
-                activeInputType = EInputType.MoveLeft;
-                break;
-            case EInputType.MoveRight:
-                movementDirection = Vector2.Right;
-                activeInputType = EInputType.MoveRight;
-                break;
-            case EInputType.MoveUp:
-                movementDirection = Vector2.Up;
-                activeInputType = EInputType.MoveUp;
-                break;
-            case EInputType.MoveDown:
-                movementDirection = Vector2.Down;
-                activeInputType = EInputType.MoveDown;
-                break;
+            activeInputType = args.InputType;
+            SetMovementDirection(args.InputType);
+            return;
         }
         
-        //canChangeDirection = false;
-
+        // Queue the input if a movement is already active.
+        queuedInputs.Add(args.InputType);
+        
     } // end method
     
     /// <summary>
@@ -94,10 +85,28 @@ public partial class CharacterController : AMovingActor
     /// <param name="args">The arguments passed by the object</param>
     public void HandleMovementInputReleased(object sender, InputTypeEventArgs args)
     {
-        //if (args.InputType != activeInputType) return;
-        
-        movementDirection = Vector2.Zero;
-        //canChangeDirection = true;
+        // Ignore input releases outside the active one.
+        if (args.InputType == activeInputType)
+        {
+            activeInputType = null;
+            movementDirection = Vector2.Zero;
+            
+            // Active any queued inputs
+            if (queuedInputs.Count > 0)
+            {
+                int lastIndex = queuedInputs.Count - 1;
+                
+                activeInputType = queuedInputs[lastIndex];
+                queuedInputs.RemoveAt(lastIndex);
+                
+                SetMovementDirection(activeInputType.Value);
+            }
+        }
+        else
+        {
+            // Remove queued input.
+            queuedInputs.Remove(args.InputType);
+        }
         
     } // end method
 
@@ -148,5 +157,37 @@ public partial class CharacterController : AMovingActor
         inputBindings.Clear();
         
     } // end method
+    
+    #region Private Methods
+
+    /// <summary>
+    /// Sets the movement direction of the controller to the passed input type.
+    /// </summary>
+    /// <param name="inputType">The input type for the movement</param>
+    private void SetMovementDirection(EInputType inputType)
+    {
+        switch (inputType)
+        {
+            case EInputType.MoveLeft:
+                movementDirection = Vector2.Left;
+                activeInputType = EInputType.MoveLeft;
+                break;
+            case EInputType.MoveRight:
+                movementDirection = Vector2.Right;
+                activeInputType = EInputType.MoveRight;
+                break;
+            case EInputType.MoveUp:
+                movementDirection = Vector2.Up;
+                activeInputType = EInputType.MoveUp;
+                break;
+            case EInputType.MoveDown:
+                movementDirection = Vector2.Down;
+                activeInputType = EInputType.MoveDown;
+                break;
+        }
+        
+    } // end method
+    
+    #endregion
     
 } // end class
