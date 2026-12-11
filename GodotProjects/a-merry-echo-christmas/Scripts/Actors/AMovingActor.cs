@@ -3,8 +3,6 @@ using Godot;
 using Chimera.Modules.Movement;
 using Chimera.Modules.Pooling;
 using Chimera.Modules.Processing;
-using Chimera.Modules.Spawning;
-
 namespace Chimera.Actors;
 
 /// <summary>
@@ -26,6 +24,12 @@ public abstract partial class AMovingActor : FPoolableActorFragment, IProcessing
     [Export] protected float movementSpeed;
     
     #endregion 
+    
+    #region PROTECTED VARIABLES
+
+    protected bool lastFacingLeft;
+    
+    #endregion
     
     #region GODOT METHODS
 
@@ -73,7 +77,16 @@ public abstract partial class AMovingActor : FPoolableActorFragment, IProcessing
     /// </summary>
     public void HandleSpriteFlipH()
     {
-        baseSprite.FlipH = (movementDirection.X < 0);
+        // It no movement is occuring, face the last moving direction. Prevents sprite flickering.
+        if (movementDirection.X == 0)
+        {
+            baseSprite.FlipH = lastFacingLeft;
+        }
+        else
+        {
+            baseSprite.FlipH = (movementDirection.X < 0);
+            lastFacingLeft = (movementDirection.X < 0);
+        }
 
     } // end method
 
@@ -84,6 +97,7 @@ public abstract partial class AMovingActor : FPoolableActorFragment, IProcessing
     public void HandleSpriteFlipH(bool flipLeft)
     {
         baseSprite.FlipH = flipLeft;
+        lastFacingLeft = (movementDirection.X < 0);
         
     } // end method
 

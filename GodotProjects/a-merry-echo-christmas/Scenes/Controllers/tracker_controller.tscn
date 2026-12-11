@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://dsaymalww8fr6"]
+
+[ext_resource type="Script" uid="uid://cojtvkxji8ugy" path="res://Scripts/Controllers/TrackerController.cs" id="1_l2hmk"]
+[ext_resource type="Texture2D" uid="uid://dvoq1opnv3tbj" path="res://Assets/Hook/hook1.png" id="1_wgrht"]
+[ext_resource type="Texture2D" uid="uid://c8yk0nm54f5rq" path="res://Assets/Hook/hook2.png" id="2_kaojv"]
+[ext_resource type="Texture2D" uid="uid://b5cv6mextxvpt" path="res://Assets/Hook/hook3.png" id="3_l2hmk"]
+[ext_resource type="Texture2D" uid="uid://cm8g3o3dsrehk" path="res://Assets/Hook/hook4.png" id="4_6g0n1"]
+
+[sub_resource type="Animation" id="Animation_3m3e2"]
+resource_name = "Jump"
+loop_mode = 1
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("1_wgrht"), ExtResource("2_kaojv"), ExtResource("3_l2hmk"), ExtResource("4_6g0n1")]
+}
+
+[sub_resource type="Animation" id="Animation_ylgqj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_wgrht")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cn5kr"]
+_data = {
+&"Jump": SubResource("Animation_3m3e2"),
+&"RESET": SubResource("Animation_ylgqj")
+}
+
+[node name="TrackerController" type="Node2D" unique_id=855480468 node_paths=PackedStringArray("animationPlayer")]
+script = ExtResource("1_l2hmk")
+animationPlayer = NodePath("Animator")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=813900930]
+texture = ExtResource("1_wgrht")
+
+[node name="Animator" type="AnimationPlayer" parent="." unique_id=1450616632]
+libraries/ = SubResource("AnimationLibrary_cn5kr")

@@ -36,6 +36,7 @@ public partial class MainLevel : Node
     [Export] private MProcessingModule processingModule;
     [Export] private MActorSpawningModule actorSpawningModule;
     [Export] private CharacterController characterController;
+    [Export] private TrackerController trackerController;
 
     #endregion
     
@@ -48,14 +49,17 @@ public partial class MainLevel : Node
     {
         LoadBackground();
         SetupCharacterControllerInputBindings();
+        InitializeCharacterController();
+        InitializeTrackerController();
+        InitializeUniveralInputs();
         EnableInputModuleProcessing();
-        characterController.ToggleMovementEnabled(true);
 
     } // end method
 
     public override void _PhysicsProcess(double delta)
     {
         characterController.PhysicsProcess(delta);
+        trackerController.PhysicsProcess(delta);
     }
 
     #endregion
@@ -120,7 +124,61 @@ public partial class MainLevel : Node
         inputModule.ToggleAllInputProcessing(false);
         
     } // end method
+    
+    #endregion
+    
+    #region COMPLETED METHODS
 
+    private void InitializeUniveralInputs()
+    {
+        
+    } // end method
+
+    private void UnitializeUniveralInputs()
+    {
+        
+    } // end method
+
+    /// <summary>
+    /// Handles the initialization for the tracker controller.
+    /// </summary>
+    private void InitializeTrackerController()
+    {
+        trackerController.Initialize(characterController);
+        inputModule.SubscribeToInputEvent(EInputType.Jump, EInputExecutionType.InputPressed,
+            trackerController.TrackToTargetWithEvent);
+
+    } // end method
+
+    /// <summary>
+    /// Handles the uninitialization for the tracker controller.
+    /// </summary>
+    private void UninitializeTrackerController()
+    {
+        inputModule.UnSubscribeToInputEvent(EInputType.Jump, EInputExecutionType.InputPressed,
+            trackerController.TrackToTargetWithEvent);
+        
+    } // end method
+
+    /// <summary>
+    /// Handles the initialization for the character controller.
+    /// </summary>
+    private void InitializeCharacterController()
+    {
+        SetupCharacterControllerInputBindings();
+        characterController.EnableController();
+        
+    } // end method
+
+    /// <summary>
+    /// Handles the uninitialization for the character controller.
+    /// </summary>
+    private void UninitializeCharacterController()
+    {
+        RemoveCharacterControllerInputBindings();
+        
+    } // end method
+    
     /// <summary>
     /// Sets up the character controller input bindings.
     /// </summary>

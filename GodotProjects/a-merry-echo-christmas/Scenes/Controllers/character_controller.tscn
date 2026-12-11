@@ -8,23 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://dcqapqg1m53l" path="res://Assets/Hook/Targetting3.png" id="6_v3vae"]
 [ext_resource type="Texture2D" uid="uid://dhi7ikap0arum" path="res://Assets/Hook/Targetting4.png" id="7_yg80y"]
 
-[sub_resource type="Animation" id="Animation_frk8l"]
-resource_name = "Move"
-loop_mode = 1
-step = 0.25
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("TargetingSprite:texture")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.25, 0.5, 0.75),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [ExtResource("4_w523y"), ExtResource("5_par63"), ExtResource("6_v3vae"), ExtResource("7_yg80y")]
-}
-
 [sub_resource type="Animation" id="Animation_q601y"]
 length = 0.001
 tracks/0/type = "value"
@@ -40,14 +23,37 @@ tracks/0/keys = {
 "values": [ExtResource("4_w523y")]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_qihtg"]
-_data = {
-&"Move": SubResource("Animation_frk8l"),
-&"RESET": SubResource("Animation_q601y")
+[sub_resource type="Animation" id="Animation_frk8l"]
+resource_name = "Walk"
+loop_mode = 1
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TargetingSprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("4_w523y"), ExtResource("5_par63"), ExtResource("6_v3vae"), ExtResource("7_yg80y")]
 }
 
-[node name="CharacterController" type="CharacterBody2D" unique_id=347922001 node_paths=PackedStringArray("baseSprite", "movementModule")]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qihtg"]
+_data = {
+&"RESET": SubResource("Animation_q601y"),
+&"Walk": SubResource("Animation_frk8l")
+}
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4sf2g"]
+radius = 27.0
+height = 74.0
+
+[node name="CharacterController" type="CharacterBody2D" unique_id=347922001 node_paths=PackedStringArray("animator", "baseSprite", "movementModule")]
+collision_mask = 4
 script = ExtResource("1_0x2v8")
+animator = NodePath("AnimationPlayer")
 baseSprite = NodePath("TargetingSprite")
 movementModule = NodePath("MovementModule")
 processingFragmentType = 1
@@ -64,3 +70,7 @@ texture = ExtResource("4_w523y")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1392956465]
 libraries/ = SubResource("AnimationLibrary_qihtg")
+
+[node name="BoundaryCollider" type="CollisionShape2D" parent="." unique_id=561485593]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_4sf2g")

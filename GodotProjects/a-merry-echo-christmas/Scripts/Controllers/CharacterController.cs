@@ -3,12 +3,18 @@ using System.Collections.Generic;
 using Chimera.Actors;
 using Godot;
 using Chimera.Enums;
+using Chimera.Statics;
 using Chimera.Utilities;
-
 namespace Chimera.Controllers;
 
 public partial class CharacterController : AMovingActor
 {
+    #region Export Variables
+
+    [Export] private AnimationPlayer animator;
+    
+    #endregion
+    
     #region PRIVATE VARIABLES
 
     private Dictionary<(EInputType, EInputExecutionType), Action> inputBindings;
@@ -21,22 +27,31 @@ public partial class CharacterController : AMovingActor
     #region GODOT METHODS
 
     /// <inheritdoc/>
-    public override void _Ready()
-    {
-        inputBindings = new Dictionary<(EInputType, EInputExecutionType), Action>();
-        queuedInputs = [];
-        base._Ready();
-
-    } // end method
-
-    /// <inheritdoc/>
     public override void _ExitTree()
     {
         UnbindAllInputTypes();
+        inputBindings.Clear();
+        queuedInputs.Clear();
         base._ExitTree();
         
     } // end method
 
+    #endregion
+    
+    #region PUBLIC METHODS
+
+    /// <summary>
+    /// Enables the controller processes.
+    /// </summary>
+    public void EnableController()
+    {
+        inputBindings = new Dictionary<(EInputType, EInputExecutionType), Action>();
+        queuedInputs = [];
+        ToggleMovementEnabled(true);
+        animator.Play(AnimationStatics.WALK);
+        
+    } // end method
+    
     #endregion
 
     /// <inheritdoc/>
@@ -91,7 +106,7 @@ public partial class CharacterController : AMovingActor
             activeInputType = null;
             movementDirection = Vector2.Zero;
             
-            // Active any queued inputs
+            // Activate any queued inputs
             if (queuedInputs.Count > 0)
             {
                 int lastIndex = queuedInputs.Count - 1;
