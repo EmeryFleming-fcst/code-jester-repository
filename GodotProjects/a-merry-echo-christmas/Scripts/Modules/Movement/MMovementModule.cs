@@ -79,13 +79,13 @@ public partial class MMovementModule : Node
     /// <summary>
     /// Sets up the fragments with the character body they will be moving, along with a movement speed.
     /// </summary>
-    /// <param name="movingActor">The actor being moved</param>
+    /// <param name="actor">The actor being moved</param>
     /// <param name="movementSpeed">The movement speed of the character body</param>
-    public void Setup(AMovingActor movingActor, float movementSpeed = 0.0f)
+    public void Setup(AMovingActor actor, float movementSpeed = 0.0f)
     {
         foreach (IMovementFragment movementContext in movementFragments.Values)
         {
-            movementContext.SetupMovement(movingActor, movementSpeed);
+            movementContext.SetupMovement(actor, movementSpeed);
         }
         
         canMove = canMoveOnStart;

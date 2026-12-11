@@ -1,6 +1,8 @@
 using Godot;
 using System;
 using Chimera.Enums;
+using Chimera.Utilities;
+
 namespace Chimera.Modules.Input;
 
 /// <summary>
@@ -11,8 +13,8 @@ public partial class FActionInputFragment : Node, IInputFragment
 {
     #region EVENTS
 
-    public event EventHandler EInputPressed;
-    public event EventHandler EInputReleased;
+    public event EventHandler<InputTypeEventArgs> EInputPressed;
+    public event EventHandler<InputTypeEventArgs> EInputReleased;
     
     #endregion
     
@@ -24,6 +26,7 @@ public partial class FActionInputFragment : Node, IInputFragment
     
     #region PRIVATE VARIABLES
 
+    private InputTypeEventArgs eventArgument;
     private string inputName;
     
     #endregion
@@ -36,6 +39,7 @@ public partial class FActionInputFragment : Node, IInputFragment
     public override void _Ready()
     {
         inputName = InputType.ToString();
+        eventArgument = new(InputType);
         ToggleInputListening(false);
         
     } // end method
@@ -49,12 +53,12 @@ public partial class FActionInputFragment : Node, IInputFragment
     {
         if (@event.IsActionPressed(inputName))
         {
-            EInputPressed?.Invoke(this, EventArgs.Empty);
+            EInputPressed?.Invoke(this, eventArgument);
         }
 
         if (@event.IsActionReleased(inputName))
         {
-            EInputReleased?.Invoke(this, EventArgs.Empty);
+            EInputReleased?.Invoke(this, eventArgument);
         }
         
     } // end method

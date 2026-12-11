@@ -12,7 +12,7 @@ public interface IMovementFragment
     public event EventHandler MovementStarted;
     public event EventHandler MovementStopped;
     
-    public void SetupMovement(AMovingActor movingBody, float movementSpeed = 0.0f);
+    public void SetupMovement(AMovingActor movingBody, float moveSpeed = 0.0f);
     public void SetMovementSpeed(float movementSpeed);
     public EMovementType GetMovementType();
     public void Move(Vector2 direction = new Vector2(), double delta = 0.0f);

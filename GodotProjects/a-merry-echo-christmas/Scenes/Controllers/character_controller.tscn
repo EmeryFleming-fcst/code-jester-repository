@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://ponuxfinut4o"]
+
+[ext_resource type="Script" uid="uid://ckxi14ojd7wbs" path="res://Scripts/Controllers/CharacterController.cs" id="1_0x2v8"]
+[ext_resource type="Script" uid="uid://c622t26ln2q0x" path="res://Scripts/Modules/Movement/MMovementModule.cs" id="2_w523y"]
+[ext_resource type="Script" uid="uid://mjehctlycg7w" path="res://Scripts/Modules/Movement/FLinearDirectionalMovementFragment.cs" id="3_mlnfj"]
+[ext_resource type="Texture2D" uid="uid://dym724okkdvsj" path="res://Assets/Hook/Targetting1.png" id="4_w523y"]
+[ext_resource type="Texture2D" uid="uid://cy7yo6hfic4cs" path="res://Assets/Hook/Targetting2.png" id="5_par63"]
+[ext_resource type="Texture2D" uid="uid://dcqapqg1m53l" path="res://Assets/Hook/Targetting3.png" id="6_v3vae"]
+[ext_resource type="Texture2D" uid="uid://dhi7ikap0arum" path="res://Assets/Hook/Targetting4.png" id="7_yg80y"]
+
+[sub_resource type="Animation" id="Animation_frk8l"]
+resource_name = "Move"
+loop_mode = 1
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TargetingSprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("4_w523y"), ExtResource("5_par63"), ExtResource("6_v3vae"), ExtResource("7_yg80y")]
+}
+
+[sub_resource type="Animation" id="Animation_q601y"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TargetingSprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("4_w523y")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qihtg"]
+_data = {
+&"Move": SubResource("Animation_frk8l"),
+&"RESET": SubResource("Animation_q601y")
+}
+
+[node name="CharacterController" type="CharacterBody2D" unique_id=347922001 node_paths=PackedStringArray("baseSprite", "movementModule")]
+script = ExtResource("1_0x2v8")
+baseSprite = NodePath("TargetingSprite")
+movementModule = NodePath("MovementModule")
+processingFragmentType = 1
+movementSpeed = 100.0
+
+[node name="MovementModule" type="Node" parent="." unique_id=329017991]
+script = ExtResource("2_w523y")
+
+[node name="LinearControlledMovement" type="Node" parent="MovementModule" unique_id=987832098]
+script = ExtResource("3_mlnfj")
+
+[node name="TargetingSprite" type="Sprite2D" parent="." unique_id=707277630]
+texture = ExtResource("4_w523y")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1392956465]
+libraries/ = SubResource("AnimationLibrary_qihtg")

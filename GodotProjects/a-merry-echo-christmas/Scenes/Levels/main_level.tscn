@@ -4,12 +4,14 @@
 [ext_resource type="PackedScene" uid="uid://dhnucipalar0i" path="res://Scenes/Modules/Input/m_input_module.tscn" id="1_s08vq"]
 [ext_resource type="PackedScene" uid="uid://w4fjm1rssb5e" path="res://Scenes/Modules/Spawning/subwoofer_spawner.tscn" id="3_tgb3g"]
 [ext_resource type="PackedScene" uid="uid://b38gi2ogvwps8" path="res://Scenes/Actors/NPCs/npc_actor.tscn" id="4_vl75t"]
+[ext_resource type="PackedScene" uid="uid://ponuxfinut4o" path="res://Scenes/Controllers/character_controller.tscn" id="5_soxo8"]
 
-[node name="MainLevel" type="Node2D" unique_id=43076958 node_paths=PackedStringArray("backgroundParentNode", "inputModule", "actorSpawningModule")]
+[node name="MainLevel" type="Node2D" unique_id=43076958 node_paths=PackedStringArray("backgroundParentNode", "inputModule", "actorSpawningModule", "characterController")]
 script = ExtResource("1_o3eya")
 backgroundParentNode = NodePath("Background")
 inputModule = NodePath("Modules/MInputModule")
 actorSpawningModule = NodePath("Modules/SubwooferSpawner")
+characterController = NodePath("CharacterController")
 
 [node name="Background" type="Node2D" parent="." unique_id=1167599885]
 
@@ -23,3 +25,6 @@ scenes = Array[PackedScene]([ExtResource("4_vl75t"), ExtResource("4_vl75t")])
 IsOneShot = true
 ObjectsPooled = true
 DelayOnSpawn = true
+
+[node name="CharacterController" parent="." unique_id=347922001 instance=ExtResource("5_soxo8")]
+position = Vector2(395, 171)
