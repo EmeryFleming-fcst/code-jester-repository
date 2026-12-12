@@ -4,12 +4,12 @@ using Chimera.Animations;
 using Chimera.Controllers;
 using Chimera.Enums;
 using Chimera.Modules.Input;
-using Chimera.Modules.Pooling;
 using Chimera.Modules.Processing;
 using Chimera.Modules.Spawning;
 
 /// <summary>
 /// The glue class for the MainLevel of AMerryEchoChristmas.
+/// TODO: Maybe remove binding HandleTrackerOnTrackToTargetCompleted
 /// </summary>
 public partial class MainLevel : Node
 {
@@ -48,10 +48,10 @@ public partial class MainLevel : Node
     public override void _Ready()
     {
         LoadBackground();
-        SetupCharacterControllerInputBindings();
         InitializeCharacterController();
         InitializeTrackerController();
-        InitializeUniveralInputs();
+        InitializeUniversalInputs();
+        
         EnableInputModuleProcessing();
 
     } // end method
@@ -84,26 +84,6 @@ public partial class MainLevel : Node
     } // end method
     
     #endregion
-
-    private void TestMethod(object context, EventArgs args)
-    { 
-        FPoolableActorFragment thing =  actorSpawningModule.TryGetActorFragment();
-        GD.Print(thing);
-        
-    }
-
-    private void OnFragmentReadyToSpawn(object sender, EventArgs args)
-    {
-        GD.Print("ReadyToSpawn");
-        //SetPhysicsProcess(false);
-        
-    }
-
-    private void HandleOnSpawnComplete(object sender, EventArgs args)
-    {
-        GD.Print("Spawning Complete");
-        SetPhysicsProcess(false);
-    }
     
     #region PRIVATE METHODS
 
@@ -129,13 +109,23 @@ public partial class MainLevel : Node
     
     #region COMPLETED METHODS
 
-    private void InitializeUniveralInputs()
+    /// <summary>
+    /// Handles the initialization for non-movement inputs.
+    /// </summary>
+    private void InitializeUniversalInputs()
     {
-        
+        inputModule.SubscribeToInputEvent(EInputType.Jump, EInputExecutionType.InputPressed, HandleOnJumpPressed);
+        inputModule.SubscribeToInputEvent(EInputType.Escape, EInputExecutionType.InputPressed, HandleOnEscapePressed);
+
     } // end method
 
-    private void UnitializeUniveralInputs()
+    /// <summary>
+    /// Handles the uninitialization for non-moment inputs.
+    /// </summary>
+    private void UninitializeUniversalInputs()
     {
+        inputModule.SubscribeToInputEvent(EInputType.Jump, EInputExecutionType.InputPressed, HandleOnJumpPressed);
+        inputModule.SubscribeToInputEvent(EInputType.Escape, EInputExecutionType.InputPressed, HandleOnEscapePressed);
         
     } // end method
 
@@ -145,6 +135,7 @@ public partial class MainLevel : Node
     private void InitializeTrackerController()
     {
         trackerController.Initialize(characterController);
+        trackerController.OnTrackToTargetCompleted += HandleTrackerOnTrackToTargetCompleted;
         inputModule.SubscribeToInputEvent(EInputType.Jump, EInputExecutionType.InputPressed,
             trackerController.TrackToTargetWithEvent);
 
@@ -155,6 +146,7 @@ public partial class MainLevel : Node
     /// </summary>
     private void UninitializeTrackerController()
     {
+        trackerController.OnTrackToTargetCompleted += HandleTrackerOnTrackToTargetCompleted;
         inputModule.UnSubscribeToInputEvent(EInputType.Jump, EInputExecutionType.InputPressed,
             trackerController.TrackToTargetWithEvent);
         
@@ -224,6 +216,45 @@ public partial class MainLevel : Node
             characterController.HandleMovementInputReleased);
         inputModule.UnSubscribeToInputEvent(EInputType.MoveDown, EInputExecutionType.InputReleased,
             characterController.HandleMovementInputReleased);
+        
+    } // end method
+
+    /// <summary>
+    /// Handler for jump being pressed.
+    /// </summary>
+    /// <param name="sender">The object that sent the event signal</param>
+    /// <param name="args">The arguments passed by the event signal</param>
+    private void HandleOnJumpPressed(object sender, EventArgs args)
+    {
+        // Pause all inputs besides escape.
+        inputModule.ToggleAllInputProcessing(false);
+        inputModule.ToggleInputProcessing(EInputType.Escape, true);
+        characterController.ToggleMovementEnabled(false);
+
+    } // end method
+
+    /// <summary>
+    /// Handler for escape being pressed.
+    /// </summary>
+    /// <param name="sender">The object that sent the event signal</param>
+    /// <param name="args">The arguments passed by the event signal</param>
+    private void HandleOnEscapePressed(object sender, EventArgs args)
+    {
+        // Pause the game.
+        GD.Print("OnEscapePressed");
+        
+    } // end method
+
+    /// <summary>
+    /// Handler for the tracker on target reached being fired.
+    /// </summary>
+    /// <param name="sender">The object that send the event signal</param>
+    /// <param name="args">The arguments passed by the event signal</param>
+    private void HandleTrackerOnTrackToTargetCompleted(object sender, EventArgs args)
+    {
+        // Re-enable all inputs.
+        inputModule.ToggleAllInputProcessing(true);
+        characterController.ToggleMovementEnabled(true);
         
     } // end method
     

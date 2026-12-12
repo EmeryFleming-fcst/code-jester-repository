@@ -13,6 +13,7 @@ public partial class TrackerController : Node2D, IProcessingFragment
     #region EVENTS
 
     public event EventHandler OnTargetReached;
+    public event EventHandler OnTrackToTargetCompleted;
     
     #endregion
     
@@ -28,8 +29,8 @@ public partial class TrackerController : Node2D, IProcessingFragment
     [Export] private Node2D target;
     [Export] private bool lockXAxis;
     [Export] private bool lockYAxis;
-    [Export] private float XOffset;
-    [Export] private float YOffset;
+    [Export] private float xOffset;
+    [Export] private float yOffset;
     
     [ExportGroup("Tween Settings")]
     [Export] private float tweenToDuration;
@@ -42,6 +43,21 @@ public partial class TrackerController : Node2D, IProcessingFragment
     
     private bool canTrack;
     
+    #endregion
+    
+    #region GODOT METHODS
+
+    /// <inheritdoc/>
+    public override void _ExitTree()
+    {
+        OnTargetReached = null;
+        OnTrackToTargetCompleted = null;
+        animationPlayer.Stop();
+        
+        base._ExitTree();
+        
+    } // end method
+
     #endregion
     
     #region INTERFACE METHODS
@@ -105,8 +121,8 @@ public partial class TrackerController : Node2D, IProcessingFragment
         Vector2 targetPosition = target.Position;
         
         Position = new Vector2(
-            lockXAxis ? Position.X : targetPosition.X + XOffset,
-            lockYAxis ? Position.Y : targetPosition.Y + YOffset
+            lockXAxis ? Position.X : targetPosition.X + xOffset,
+            lockYAxis ? Position.Y : targetPosition.Y + yOffset
             );
         
     } // end method
@@ -126,8 +142,8 @@ public partial class TrackerController : Node2D, IProcessingFragment
             this,
             "position",
             new Vector2(
-                lockXAxis ? target.Position.X + XOffset : Position.X,
-                lockYAxis ? target.Position.Y + YOffset : Position.Y),
+                lockXAxis ? target.Position.X + xOffset : Position.X,
+                lockYAxis ? target.Position.Y + yOffset : Position.Y),
             tweenToDuration
             ).SetEase(Tween.EaseType.Out);
 
@@ -153,6 +169,7 @@ public partial class TrackerController : Node2D, IProcessingFragment
         {
             canTrack = true;
             animationPlayer.Stop();
+            OnTrackToTargetCompleted?.Invoke(this, EventArgs.Empty);
         }));
 
         tween.Play();

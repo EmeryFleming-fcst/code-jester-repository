@@ -68,6 +68,9 @@ public partial class CharacterController : AMovingActor
     public void ToggleMovementEnabled(bool movementEnabled)
     {
         movementModule.ToggleMovementEnabled(movementEnabled);
+        movementDirection = Vector2.Zero;
+        queuedInputs.Clear();
+        activeInputType = null;
         
     } // end method
 
