@@ -11,13 +11,52 @@
 
 [node name="MainLevel" type="Node2D" unique_id=43076958 node_paths=PackedStringArray("backgroundParentNode", "inputModule", "actorSpawningModule", "characterController", "trackerController")]
 script = ExtResource("1_o3eya")
-backgroundParentNode = NodePath("Background")
+backgroundParentNode = NodePath("Level/Background")
 inputModule = NodePath("Modules/MInputModule")
 actorSpawningModule = NodePath("Modules/SubwooferSpawner")
-characterController = NodePath("CharacterController")
-trackerController = NodePath("TrackerController")
+characterController = NodePath("Actors/CharacterController")
+trackerController = NodePath("Actors/TrackerController")
 
-[node name="Background" type="Node2D" parent="." unique_id=1167599885]
+[node name="Level" type="Node2D" parent="." unique_id=974825904]
+
+[node name="Background" type="Node2D" parent="Level" unique_id=1167599885]
+
+[node name="PlayerWorldBoundary" type="StaticBody2D" parent="Level" unique_id=1214275675]
+collision_layer = 4
+
+[node name="LeftEdge" type="CollisionShape2D" parent="Level/PlayerWorldBoundary" unique_id=1026237399]
+position = Vector2(0, 180)
+rotation = 1.5707964
+shape = SubResource("WorldBoundaryShape2D_n1vyy")
+
+[node name="RightEdge" type="CollisionShape2D" parent="Level/PlayerWorldBoundary" unique_id=2078930367]
+position = Vector2(640, 180)
+rotation = -1.5707964
+shape = SubResource("WorldBoundaryShape2D_n1vyy")
+
+[node name="TopEdge" type="CollisionShape2D" parent="Level/PlayerWorldBoundary" unique_id=1828319058]
+position = Vector2(320, 178)
+rotation = 3.1415927
+shape = SubResource("WorldBoundaryShape2D_n1vyy")
+
+[node name="BottomEdge" type="CollisionShape2D" parent="Level/PlayerWorldBoundary" unique_id=1926385095]
+position = Vector2(320, 360)
+shape = SubResource("WorldBoundaryShape2D_n1vyy")
+
+[node name="Actors" type="Node2D" parent="." unique_id=564975748]
+
+[node name="CharacterController" parent="Actors" unique_id=347922001 instance=ExtResource("5_soxo8")]
+position = Vector2(320, 240)
+
+[node name="TrackerController" parent="Actors" unique_id=855480468 node_paths=PackedStringArray("target") instance=ExtResource("6_hmlj4")]
+position = Vector2(320, 49)
+processingFragmentType = 1
+target = NodePath("../CharacterController")
+lockYAxis = true
+yOffset = -100.0
+tweenToDuration = 0.8
+tweenIntervalDelay = 3.0
+tweenFromDuration = 1.5
 
 [node name="Modules" type="Node" parent="." unique_id=1594934699]
 
@@ -29,38 +68,3 @@ scenes = Array[PackedScene]([ExtResource("4_vl75t"), ExtResource("4_vl75t")])
 IsOneShot = true
 ObjectsPooled = true
 DelayOnSpawn = true
-
-[node name="CharacterController" parent="." unique_id=347922001 instance=ExtResource("5_soxo8")]
-position = Vector2(320, 240)
-
-[node name="PlayerWorldBoundary" type="StaticBody2D" parent="." unique_id=1214275675]
-collision_layer = 4
-
-[node name="LeftEdge" type="CollisionShape2D" parent="PlayerWorldBoundary" unique_id=1026237399]
-position = Vector2(0, 180)
-rotation = 1.5707964
-shape = SubResource("WorldBoundaryShape2D_n1vyy")
-
-[node name="RightEdge" type="CollisionShape2D" parent="PlayerWorldBoundary" unique_id=2078930367]
-position = Vector2(640, 180)
-rotation = -1.5707964
-shape = SubResource("WorldBoundaryShape2D_n1vyy")
-
-[node name="TopEdge" type="CollisionShape2D" parent="PlayerWorldBoundary" unique_id=1828319058]
-position = Vector2(320, 135)
-rotation = 3.1415927
-shape = SubResource("WorldBoundaryShape2D_n1vyy")
-
-[node name="BottomEdge" type="CollisionShape2D" parent="PlayerWorldBoundary" unique_id=1926385095]
-position = Vector2(320, 360)
-shape = SubResource("WorldBoundaryShape2D_n1vyy")
-
-[node name="TrackerController" parent="." unique_id=855480468 node_paths=PackedStringArray("target") instance=ExtResource("6_hmlj4")]
-position = Vector2(320, 34)
-processingFragmentType = 1
-target = NodePath("../CharacterController")
-lockYAxis = true
-yOffset = -100.0
-tweenToDuration = 0.8
-tweenIntervalDelay = 3.0
-tweenFromDuration = 1.5
