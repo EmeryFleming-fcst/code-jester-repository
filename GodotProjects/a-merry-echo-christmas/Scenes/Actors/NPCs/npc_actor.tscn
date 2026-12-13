@@ -113,12 +113,14 @@ _data = {
 radius = 64.0
 height = 136.0
 
-[node name="DefaultSubwoofer" type="CharacterBody2D" unique_id=1396837506 node_paths=PackedStringArray("shadowSprite", "baseAnimationPlayer", "shadowAnimationPlayer", "baseSprite", "movementModule")]
+[node name="DefaultSubwoofer" type="CharacterBody2D" unique_id=1396837506 node_paths=PackedStringArray("shadowSprite", "baseAnimationPlayer", "shadowAnimationPlayer", "visibleOnScreenNotifier2D", "baseSprite", "movementModule")]
 collision_layer = 2
+collision_mask = 0
 script = ExtResource("1_qk4o6")
 shadowSprite = NodePath("Shadow")
 baseAnimationPlayer = NodePath("Body/BodyAnimator")
 shadowAnimationPlayer = NodePath("Shadow/ShadowAnimator")
+visibleOnScreenNotifier2D = NodePath("VisibleOnScreenNotifier2D")
 baseSprite = NodePath("Body")
 movementModule = NodePath("MovementModule")
 processingFragmentType = 1
@@ -151,3 +153,6 @@ script = ExtResource("14_dgks4")
 
 [node name="LinearMovement" type="Node" parent="MovementModule" unique_id=1785196200]
 script = ExtResource("15_qk4o6")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1380274379]
+rect = Rect2(-198, -120, 396, 136)

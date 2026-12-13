@@ -34,6 +34,9 @@ public partial class MActorSpawningModule : Marker2D, IProcessingFragment
     [Export] public bool DelayOnSpawn { get; set; }
     [Export] public double MinDelay { get; set; }
     [Export] public double MaxDelay { get; set; }
+    [Export] public Vector2 SpawnPosition { get; set; }
+    [Export] public Vector2 SpawnFacingDirection { get; set; }
+    
 
     #endregion
     
@@ -42,10 +45,9 @@ public partial class MActorSpawningModule : Marker2D, IProcessingFragment
     private Node parentNode;
     private MObjectPoolModule<FPoolableActorFragment> objectPool;
     private List<PackedScene> sceneFragments;
-    private Vector2 spawnPosition;
     private double timeElapsed;
     private double currentDelay;
-    private bool canSpawnActor;
+    private bool isActorReadyToSpawn;
     private bool collectionDepleted;
 
     #endregion
@@ -88,20 +90,22 @@ public partial class MActorSpawningModule : Marker2D, IProcessingFragment
     public void PhysicsProcess(double delta)
     {
         // Lock process for processing.
-        if (canSpawnActor) return;
+        if (isActorReadyToSpawn) return;
         
         // Update time
         timeElapsed += delta;
         
         // Stop execution until time overlaps currentDelay
-        if (!(timeElapsed >= currentDelay)) return;
+        if (timeElapsed < currentDelay) return;
         
         // Invoke the event as long as spawning is not completed.
         if (!CheckSpawnCompletionCondition())
         {
+            isActorReadyToSpawn = true;
             FragmentReadyToSpawn?.Invoke(this, EventArgs.Empty);
-            canSpawnActor = true;
-            timeElapsed = 0.0f;
+            timeElapsed = 0.0;
+            currentDelay = CalculateDelay();
+            
         }
         else
         {
@@ -126,23 +130,25 @@ public partial class MActorSpawningModule : Marker2D, IProcessingFragment
     /// </summary>
     public void Initialize()
     {
-        spawnPosition = GlobalPosition;
         parentNode = this;
 
         if (DelayOnSpawn)
         {
             currentDelay = CalculateDelay();
-            canSpawnActor = true;
+            isActorReadyToSpawn = false;
         }
         else
         {
-            canSpawnActor = false;
+            currentDelay = 0.0f;
+            isActorReadyToSpawn = true;
+            FragmentReadyToSpawn?.Invoke(this, EventArgs.Empty);
         }
 
         if (ObjectsPooled)
         {
             objectPool = new MObjectPoolModule<FPoolableActorFragment>(scenes, parentNode);
             objectPool.OnPoolEmpty += HandleOnPoolEmpty;
+            objectPool.OnObjectReturned += HandleOnObjectReturned;
         }
         else
         {
@@ -150,18 +156,20 @@ public partial class MActorSpawningModule : Marker2D, IProcessingFragment
         }
 
     } // end method
-    
+
     /// <summary>
     /// Initializes the Actor Spawning Module and overrides the inspector set values.
     /// </summary>
     /// <param name="spawnParams">A structure containing parameter options</param>
     /// <param name="minDelay">The minimum delay in-between spawns</param>
     /// <param name="maxDelay">The maximum delay in-between spawns. Used if RandomDelay is set to false</param>
+    /// <param name="spawnFragments">A collection of scenes to spawn</param>
     /// <param name="spawnPoint">The location the fragment should spawn. Defaults to this node</param>
     /// <param name="spawnNode">The node the fragment is added as a child to. Default to this node</param>
-    /// <param name="spawnFragments">A collection of scenes to spawn</param>
+    /// <param name="spawnDirection">The direction the spawned object should be facing</param>
     public void Initialize(PSpawningModuleParams spawnParams, float minDelay = 0.0f, float maxDelay = 0.0f,
-        Vector2 spawnPoint = default, Node spawnNode = null, PackedScene[] spawnFragments = null)
+        PackedScene[] spawnFragments = null, Vector2 spawnDirection = default, Vector2 spawnPoint = default, 
+        Node spawnNode = null)
     {
         // Use SpawningModuleParams to get setting values.
         IsOneShot = spawnParams.IsOneShot;
@@ -174,7 +182,8 @@ public partial class MActorSpawningModule : Marker2D, IProcessingFragment
         MinDelay = minDelay;
         MaxDelay = maxDelay;
         
-        spawnPosition = spawnPoint == default ? GlobalPosition : spawnPoint;
+        SpawnPosition = (spawnPoint == default) ? GlobalPosition : spawnPoint;
+        SpawnFacingDirection = (spawnDirection == default) ? Vector2.Zero : spawnDirection;
         parentNode = spawnNode ?? this;
 
         // If overriden, replace PackedScene array
@@ -188,17 +197,20 @@ public partial class MActorSpawningModule : Marker2D, IProcessingFragment
         {
             // Calculate the current delay to be used
             currentDelay = CalculateDelay();
-            canSpawnActor = false;
+            isActorReadyToSpawn = false;
         }
         else
         {
-            canSpawnActor = true;
+            currentDelay = 0.0f;
+            isActorReadyToSpawn = true;
+            FragmentReadyToSpawn?.Invoke(this, EventArgs.Empty);
         }
 
         if (ObjectsPooled)
         {
             objectPool = new MObjectPoolModule<FPoolableActorFragment>(scenes, parentNode);
             objectPool.OnPoolEmpty += HandleOnPoolEmpty;
+            objectPool.OnObjectReturned += HandleOnObjectReturned;
         }
         else
         {
@@ -214,8 +226,7 @@ public partial class MActorSpawningModule : Marker2D, IProcessingFragment
     /// <returns>The Actor Spawning Fragment. Null if it was invalid or if an actor can not be spawned</returns>
     public FActorSpawningFragment TrySpawnActorFragment(bool getRandomActor = false)
     {
-        if (!canSpawnActor) return null;
-
+        if (!isActorReadyToSpawn) return null;
         return getRandomActor ? SpawnRandomFragment() : SpawnFragment();
         
     } // end method
@@ -227,8 +238,7 @@ public partial class MActorSpawningModule : Marker2D, IProcessingFragment
     /// <returns>The Actor Poolable Fragment. Null if it was invalid or if an actor can not be spawned</returns>
     public FPoolableActorFragment TryGetActorFragment(bool getRandomActor = false)
     {
-        if (!canSpawnActor) return null;
-        
+        if (!isActorReadyToSpawn) return null;
         return getRandomActor ? GetRandomFragment() : GetFragment();
         
     } // end method
@@ -306,7 +316,7 @@ public partial class MActorSpawningModule : Marker2D, IProcessingFragment
             fragment.OnFragmentSpawn();
             parentNode.AddChild(fragment);
             currentDelay = CalculateDelay();
-            canSpawnActor = false;
+            isActorReadyToSpawn = false;
         }
 
         if (IsOneShot)
@@ -328,13 +338,28 @@ public partial class MActorSpawningModule : Marker2D, IProcessingFragment
         if(!ObjectsPooled) return null;
         if (objectPool == null) return null;
 
+        // Try to get the fragment.
         FPoolableActorFragment fragment = objectPool.GetPooledFragment(index);
-        currentDelay = CalculateDelay();
-        canSpawnActor = false;
-        
-        if (IsOneShot && fragment != null)
+
+        if (fragment != null)
         {
-            fragment.IsReadyForDeletion = true;
+            fragment.Initialize(objectPool, SpawnFacingDirection);
+            fragment.GlobalPosition = SpawnPosition;
+
+            if (IsOneShot)
+            {
+                fragment.IsReadyForDeletion = true;
+            }
+
+            isActorReadyToSpawn = false;
+            currentDelay = CalculateDelay();
+        }
+        else
+        {
+            if (CheckSpawnCompletionCondition())
+            {
+                OnSpawnComplete();
+            }
         }
         
         return fragment;
@@ -365,6 +390,18 @@ public partial class MActorSpawningModule : Marker2D, IProcessingFragment
     {
         collectionDepleted = true;
 
+    } // end method
+
+    /// <summary>
+    /// Handles the OnObjectReturned event from the Object Pool module.
+    /// </summary>
+    /// <param name="sender">The object sending the event</param>
+    /// <param name="eventArgs">The argument passed through the event</param>
+    private void HandleOnObjectReturned(object sender, EventArgs eventArgs)
+    {
+        if (!isActorReadyToSpawn) return;
+        FragmentReadyToSpawn?.Invoke(this, EventArgs.Empty);
+        
     } // end method
     
     /// <summary>

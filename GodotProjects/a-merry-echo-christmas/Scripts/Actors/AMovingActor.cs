@@ -1,3 +1,4 @@
+using System;
 using Chimera.Enums;
 using Godot;
 using Chimera.Modules.Movement;
@@ -8,8 +9,15 @@ namespace Chimera.Actors;
 /// <summary>
 /// An implementation of AActor that moves, requiring a movement module and sprite visual.
 /// </summary>
-public abstract partial class AMovingActor : FPoolableActorFragment, IProcessingFragment
+public abstract partial class AMovingActor : AActor, IProcessingFragment
 {
+    #region EVENTS
+
+    public virtual event EventHandler OnReadyToDespawn;
+    public virtual event EventHandler OnReadyToDestroy;
+    
+    #endregion
+    
     #region EXPORT VARIABLES
     
     [ExportCategory("Component References")] 
@@ -26,19 +34,20 @@ public abstract partial class AMovingActor : FPoolableActorFragment, IProcessing
     #endregion 
     
     #region PROTECTED VARIABLES
-
+    
     protected bool lastFacingLeft;
     
     #endregion
     
     #region GODOT METHODS
 
-    /// <summary>
-    /// Called when the object is ready in the scene.
-    /// </summary>
-    public override void _Ready()
+    /// <inheritdoc/>
+    public override void _ExitTree()
     {
-        movementModule.Setup(this, movementSpeed);
+        OnReadyToDestroy = null;
+        OnReadyToDespawn = null;
+
+        base._ExitTree();
         
     } // end method
     
@@ -46,22 +55,13 @@ public abstract partial class AMovingActor : FPoolableActorFragment, IProcessing
     
     #region INTERFACE METHODS
     
-    /// <summary>
-    /// A virtual method for normal processing.
-    /// </summary>
-    /// <param name="delta">The delta time value</param>
+    /// <inheritdoc/>
     public virtual void Process(double delta) {}
 
-    /// <summary>
-    /// A virtual method for physics processing.
-    /// </summary>
-    /// <param name="delta">The delta time value</param>
+    /// <inheritdoc/>
     public virtual void PhysicsProcess(double delta) {}
 
-    /// <summary>
-    /// Returns the type of processing the Processing Fragment uses.
-    /// </summary>
-    /// <returns>An EProcessingFragmentType</returns>
+    /// <inheritdoc/>
     public EProcessingFragmentType GetProcessingFragmentType()
     {
         return processingFragmentType;
@@ -72,6 +72,17 @@ public abstract partial class AMovingActor : FPoolableActorFragment, IProcessing
     
     #region PUBLIC METHODS
 
+    /// <summary>
+    /// Initializes the actor.
+    /// </summary>
+    /// <param name="moveDirection">The direction the actor should move in</param>
+    public virtual void Initialize(Vector2 moveDirection)
+    {
+        movementDirection = moveDirection;
+        movementModule.Initialize(this, movementSpeed);
+        
+    } // end method
+    
     /// <summary>
     /// Handles sprite flipping horizontally based on the movement direction.
     /// </summary>
@@ -108,6 +119,16 @@ public abstract partial class AMovingActor : FPoolableActorFragment, IProcessing
     public void ToggleMovement(bool movementEnabled)
     {
         movementModule.ToggleMovementEnabled(movementEnabled);
+        
+    } // end method
+
+    /// <summary>
+    /// Sets the movement direction of the moving actor.
+    /// </summary>
+    /// <param name="moveDirection">The direction the actor should move in</param>
+    public void SetMovementDirection(Vector2 moveDirection)
+    {
+        movementDirection = moveDirection;
         
     } // end method
     

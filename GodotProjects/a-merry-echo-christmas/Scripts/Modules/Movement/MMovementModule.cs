@@ -1,15 +1,15 @@
 using System;
-using Godot;
 using System.Collections.Generic;
 using System.Linq;
+using Godot;
 using Chimera.Actors;
 using Chimera.Enums;
 namespace Chimera.Modules.Movement;
 
 /// <summary>
 /// A module for handling various methods of movement and allowing swapping between them.
-/// The SetupMovementFragments function must be called before movement can be processed.
 /// </summary>
+/// <remarks>Ensure that initialize is called before running the module</remarks>
 public partial class MMovementModule : Node
 {
     #region EVENTS
@@ -41,7 +41,7 @@ public partial class MMovementModule : Node
     /// </summary>
     public override void _Ready()
     {
-        // Get all the child movement fragment.
+        // Get all the child movement fragments.
         foreach (Node child in GetChildren())
         {
             if (child is IMovementFragment movementContext)
@@ -49,6 +49,8 @@ public partial class MMovementModule : Node
                 movementFragments.Add(movementContext.GetMovementType(), movementContext);
             }
         }
+        
+        canMove = canMoveOnStart;
         
         // Set the starting movement context.
         if (movementFragments.Count == 0) return;
@@ -63,8 +65,8 @@ public partial class MMovementModule : Node
     {
         if (activeMovementFragment != null)
         {
-            activeMovementFragment.UnregisterMovementStarted(HandleOnMovementStarted);
-            activeMovementFragment.UnregisterMovementStopped(HandleOnMovementStopped);
+            activeMovementFragment.UnregisterFromOnMovementStarted(HandleOnMovementStarted);
+            activeMovementFragment.UnregisterFromOnMovementStopped(HandleOnMovementStopped);
         }
         
         OnMovementStarted = null;
@@ -77,15 +79,15 @@ public partial class MMovementModule : Node
     #region PUBLIC METHODS
 
     /// <summary>
-    /// Sets up the fragments with the character body they will be moving, along with a movement speed.
+    /// Initializes the module and it's children with all necessary information. 
     /// </summary>
-    /// <param name="actor">The actor being moved</param>
-    /// <param name="movementSpeed">The movement speed of the character body</param>
-    public void Setup(AMovingActor actor, float movementSpeed = 0.0f)
+    /// <param name="actor">The actor the module is moving</param>
+    /// <param name="movementSpeed">The movement speed applied to the actor</param>
+    public void Initialize(AMovingActor actor, float movementSpeed = 0.0f)
     {
         foreach (IMovementFragment movementContext in movementFragments.Values)
         {
-            movementContext.SetupMovement(actor, movementSpeed);
+            movementContext.Initialize(actor, movementSpeed);
         }
         
         canMove = canMoveOnStart;
@@ -93,11 +95,11 @@ public partial class MMovementModule : Node
     } // end method
     
     /// <summary>
-    /// Moves the active fragment 
+    /// Moves the actor in the provided direction.
     /// </summary>
     /// <param name="direction">The direction the movement should occur</param>
     /// <param name="delta">The delta time value</param>
-    public void MoveActiveFragment(Vector2 direction, double delta = 0.0f)
+    public void Move(Vector2 direction, double delta = 0.0f)
     {
         if (!canMove) return;
         
@@ -141,13 +143,13 @@ public partial class MMovementModule : Node
             // If there is an active movement fragment, unregister from its events.
             if (activeMovementFragment != null)
             {
-                activeMovementFragment.UnregisterMovementStarted(HandleOnMovementStarted);
-                activeMovementFragment.UnregisterMovementStopped(HandleOnMovementStopped);
+                activeMovementFragment.UnregisterFromOnMovementStarted(HandleOnMovementStarted);
+                activeMovementFragment.UnregisterFromOnMovementStopped(HandleOnMovementStopped);
             }
             
             activeMovementFragment = newMovementFragment;
-            activeMovementFragment.RegisterForMovementStarted(HandleOnMovementStarted);
-            activeMovementFragment.RegisterForMovementStopped(HandleOnMovementStopped);
+            activeMovementFragment.RegisterForOnMovementStarted(HandleOnMovementStarted);
+            activeMovementFragment.RegisterForOnMovementStopped(HandleOnMovementStopped);
             
             return true;
         }
@@ -157,9 +159,9 @@ public partial class MMovementModule : Node
     } // end method
 
     /// <summary>
-    /// Sets whether the module can move the fragment.
+    /// Sets whether the module can move the actor.
     /// </summary>
-    /// <param name="movementEnabled">If true, the module can move the fragment. Otherwise false</param>
+    /// <param name="movementEnabled">If true, the module can move the actor. Otherwise false</param>
     public void ToggleMovementEnabled(bool movementEnabled)
     {
         canMove = movementEnabled;

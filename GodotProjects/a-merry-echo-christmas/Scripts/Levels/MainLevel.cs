@@ -1,9 +1,11 @@
 using System;
+using Chimera.Actors;
 using Godot;
 using Chimera.Animations;
 using Chimera.Controllers;
 using Chimera.Enums;
 using Chimera.Modules.Input;
+using Chimera.Modules.Pooling;
 using Chimera.Modules.Processing;
 using Chimera.Modules.Spawning;
 
@@ -13,10 +15,15 @@ using Chimera.Modules.Spawning;
 /// </summary>
 public partial class MainLevel : Node
 {
-    #region PackedScene References
+    #region PACKED SCENES
     
     private static readonly PackedScene Background = 
         GD.Load<PackedScene>("res://Scenes/Levels/level_background.tscn");
+    private static readonly PackedScene[] EnemyActors =
+    [
+        GD.Load<PackedScene>("res://Scenes/Actors/NPCs/npc_actor.tscn"),
+        GD.Load<PackedScene>("res://Scenes/Actors/NPCs/npc_actor.tscn")
+    ];
     
     #endregion
     
@@ -37,6 +44,7 @@ public partial class MainLevel : Node
     [Export] private MActorSpawningModule actorSpawningModule;
     [Export] private CharacterController characterController;
     [Export] private TrackerController trackerController;
+    [Export] private MProcessingModule enemyProcessingModule;
 
     #endregion
     
@@ -51,6 +59,8 @@ public partial class MainLevel : Node
         InitializeCharacterController();
         InitializeTrackerController();
         InitializeUniversalInputs();
+        InitializeEnemySpawners();
+        InitializeEnemyProcessor();
         
         EnableInputModuleProcessing();
 
@@ -60,6 +70,8 @@ public partial class MainLevel : Node
     {
         characterController.PhysicsProcess(delta);
         trackerController.PhysicsProcess(delta);
+        actorSpawningModule.PhysicsProcess(delta);
+        
     }
 
     #endregion
@@ -157,6 +169,7 @@ public partial class MainLevel : Node
     /// </summary>
     private void InitializeCharacterController()
     {
+        characterController.Initialize();
         SetupCharacterControllerInputBindings();
         characterController.EnableController();
         
@@ -168,6 +181,49 @@ public partial class MainLevel : Node
     private void UninitializeCharacterController()
     {
         RemoveCharacterControllerInputBindings();
+        
+    } // end method
+
+    /// <summary>
+    /// Handles the initialization of the enemy spawners.
+    /// </summary>
+    private void InitializeEnemySpawners()
+    {
+        actorSpawningModule.Initialize(
+            PSpawningModuleParams.IndefinitePooled,
+            0.0f, 
+            5.0f,
+            EnemyActors, 
+            Vector2.Left);
+        actorSpawningModule.FragmentReadyToSpawn += HandleOnFragmentReadyToSpawn;
+
+    } // end method
+
+    /// <summary>
+    /// Handles the uninitialization of the enemy spawners.
+    /// </summary>
+    private void UninitializeEnemySpawners()
+    {
+        actorSpawningModule.FragmentReadyToSpawn -= HandleOnFragmentReadyToSpawn;
+
+    } // end methods
+
+    /// <summary>
+    /// Handles the initialization of the enemy processor.
+    /// </summary>
+    private void InitializeEnemyProcessor()
+    {
+        enemyProcessingModule.EnablePhysicsProcessing(true);
+        enemyProcessingModule.SetProcessingMode(EProcessingModuleMode.PausableProcessing);
+        
+    } // end method
+
+    /// <summary>
+    /// Handles the uninitialization of the enemy processor.
+    /// </summary>
+    private void UninitializeEnemyProcessor()
+    {
+        enemyProcessingModule.EnablePhysicsProcessing(false);
         
     } // end method
     
@@ -248,13 +304,44 @@ public partial class MainLevel : Node
     /// <summary>
     /// Handler for the tracker on target reached being fired.
     /// </summary>
-    /// <param name="sender">The object that send the event signal</param>
+    /// <param name="sender">The object that sent the event signal</param>
     /// <param name="args">The arguments passed by the event signal</param>
     private void HandleTrackerOnTrackToTargetCompleted(object sender, EventArgs args)
     {
         // Re-enable all inputs.
         inputModule.ToggleAllInputProcessing(true);
         characterController.ToggleMovementEnabled(true);
+        
+    } // end method
+
+    /// <summary>
+    /// Handler for fragments ready to be spawned.
+    /// </summary>
+    /// <param name="sender">The object that sent the event signal</param>
+    /// <param name="args">The arguments passed by the event signal</param>
+    private void HandleOnFragmentReadyToSpawn(object sender, EventArgs args)
+    {
+        FPoolableActorFragment frag = actorSpawningModule.TryGetActorFragment();
+
+        if (frag == null) return;
+        enemyProcessingModule.RegisterFragment(frag, EProcessingFragmentType.Physics);
+        frag.OnReadyToDespawn += HandleOnReadyToDespawn;
+        frag.ToggleMovement(true);
+
+    } // end method
+
+    /// <summary>
+    /// Handler for On Ready To Despawn being sent from a FPoolableActorFragment.
+    /// </summary>
+    /// <param name="sender">The object that sent the event signal</param>
+    /// <param name="args">The arguments passed by the event signal</param>
+    private void HandleOnReadyToDespawn(object sender, EventArgs args)
+    {
+        FPoolableActorFragment frag = sender as FPoolableActorFragment;
+        if (frag == null) return;
+        frag.ToggleMovement(false);
+        enemyProcessingModule.UnregisterFragment(frag);
+        frag.OnReadyToDespawn -= HandleOnReadyToDespawn;
         
     } // end method
     

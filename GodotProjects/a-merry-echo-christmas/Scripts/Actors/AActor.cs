@@ -3,18 +3,18 @@ using Godot;
 namespace Chimera.Actors;
 
 /// <summary>
-/// An abstract class that all actors inherit from.
+/// An abstract class that all actors should inherit from.
 /// </summary>
 public abstract partial class AActor : CharacterBody2D
 {
-    #region Events
+    #region EVENTS
     
-    public event EventHandler OnActorCreated;
-    public event EventHandler OnActorDestroyed;
+    public virtual event EventHandler OnActorCreated;
+    public virtual event EventHandler OnActorDestroyed;
     
     #endregion
 
-    #region Protected Methods
+    #region GODOT METHODS
     
     /// <summary>
     /// Called when the object exits the scene tree.
@@ -25,6 +25,7 @@ public abstract partial class AActor : CharacterBody2D
         OnActorDestroyed = null;
         
         base._ExitTree();
+        
     } // end method
     
     #endregion

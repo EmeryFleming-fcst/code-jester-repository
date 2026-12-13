@@ -41,6 +41,15 @@ public partial class CharacterController : AMovingActor
     #region PUBLIC METHODS
 
     /// <summary>
+    /// Initializes the character controller.
+    /// </summary>
+    public void Initialize()
+    {
+        base.Initialize(Vector2.Zero);
+        
+    } // end method
+
+    /// <summary>
     /// Enables the controller processes.
     /// </summary>
     public void EnableController()
@@ -57,7 +66,7 @@ public partial class CharacterController : AMovingActor
     /// <inheritdoc/>
     public override void PhysicsProcess(double delta)
     {
-        movementModule.MoveActiveFragment(movementDirection, delta);
+        movementModule.Move(movementDirection, delta);
         
     } // end method
 

@@ -131,6 +131,7 @@ public class MObjectPoolModule<T> : IDisposable where T : Node, IPoolableFragmen
         fragment.DeactivateToPool();
         pooledFragments.Add(fragment);
         OnObjectReturned?.Invoke(this, EventArgs.Empty);
+        
         return true;
 
     } // end method
