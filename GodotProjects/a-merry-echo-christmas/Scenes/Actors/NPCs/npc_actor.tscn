@@ -18,7 +18,8 @@
 
 [sub_resource type="Animation" id="Animation_vudax"]
 resource_name = "Jump"
-length = 0.001
+length = 1.000025
+loop_mode = 1
 step = 0.25
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -88,7 +89,7 @@ tracks/0/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_y2mag"]
-resource_name = "ShadowFade"
+resource_name = "Walk"
 step = 0.25
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -97,16 +98,16 @@ tracks/0/path = NodePath(".:texture")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.25, 0.5, 0.75),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
-"values": [ExtResource("2_10l16"), ExtResource("6_uruh3"), ExtResource("7_op154"), ExtResource("8_tlwek")]
+"values": [ExtResource("2_10l16"), ExtResource("6_uruh3"), ExtResource("7_op154"), ExtResource("8_tlwek"), null]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_hpi41"]
 _data = {
 &"RESET": SubResource("Animation_v0jo5"),
-&"ShadowFade": SubResource("Animation_y2mag")
+&"Walk": SubResource("Animation_y2mag")
 }
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3fygf"]
@@ -114,6 +115,7 @@ radius = 64.0
 height = 136.0
 
 [node name="DefaultSubwoofer" type="CharacterBody2D" unique_id=1396837506 node_paths=PackedStringArray("shadowSprite", "baseAnimationPlayer", "shadowAnimationPlayer", "visibleOnScreenNotifier2D", "baseSprite", "movementModule")]
+z_index = 10
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("1_qk4o6")
@@ -128,7 +130,8 @@ movementDirection = Vector2(1, 0)
 movementSpeed = 75.0
 
 [node name="Body" type="Sprite2D" parent="." unique_id=797575086]
-z_index = 2
+z_index = 7
+z_as_relative = false
 position = Vector2(0, -61)
 texture = ExtResource("1_h0oun")
 
@@ -137,7 +140,8 @@ root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_tlwek")
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=291681455]
-z_index = 1
+z_index = 3
+z_as_relative = false
 position = Vector2(-7, 0)
 texture = ExtResource("2_10l16")
 
@@ -156,3 +160,7 @@ script = ExtResource("15_qk4o6")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1380274379]
 rect = Rect2(-198, -120, 396, 136)
+
+[node name="ReturnToPoolDelay" type="Timer" parent="." unique_id=1206616536]
+wait_time = 2.0
+one_shot = true

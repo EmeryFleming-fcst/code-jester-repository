@@ -124,6 +124,12 @@ public class MObjectPoolModule<T> : IDisposable where T : Node, IPoolableFragmen
         {
             RemoveFragment(fragment);
             fragment.QueueFree();
+            
+            if (allPoolableFragments.Count == 0)
+            {
+                OnPoolEmpty?.Invoke(this, EventArgs.Empty);
+            }
+            
             return true;
         }
         

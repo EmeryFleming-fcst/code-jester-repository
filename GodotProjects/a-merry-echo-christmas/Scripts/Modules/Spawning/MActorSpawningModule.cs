@@ -389,6 +389,7 @@ public partial class MActorSpawningModule : Marker2D, IProcessingFragment
     private void HandleOnPoolEmpty(object sender, EventArgs eventArgs)
     {
         collectionDepleted = true;
+        OnSpawnComplete();
 
     } // end method
 
@@ -411,7 +412,6 @@ public partial class MActorSpawningModule : Marker2D, IProcessingFragment
     private bool CheckSpawnCompletionCondition()
     {
         if (collectionDepleted) return true;
-        if (!IsOneShot) return false;
         
         if (ObjectsPooled)
         {

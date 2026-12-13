@@ -13,6 +13,7 @@ public partial class TrackerController : Node2D, IProcessingFragment
     #region EVENTS
 
     public event EventHandler OnTargetReached;
+    public event EventHandler OnTrackToTargetStartReturning;
     public event EventHandler OnTrackToTargetCompleted;
     
     #endregion
@@ -156,6 +157,12 @@ public partial class TrackerController : Node2D, IProcessingFragment
         
         // Add an interval
         tween.TweenInterval(tweenIntervalDelay);
+        
+        // Fire an event whenever the tween starts returning to it's starting position.
+        tween.TweenCallback(Callable.From(() =>
+        {
+            OnTrackToTargetStartReturning?.Invoke(this, EventArgs.Empty);
+        }));
         
         // Return to the starting position.
         tween.TweenProperty(

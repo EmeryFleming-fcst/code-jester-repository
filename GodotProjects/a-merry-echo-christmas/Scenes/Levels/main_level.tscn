@@ -57,7 +57,7 @@ target = NodePath("../CharacterController")
 lockYAxis = true
 yOffset = -100.0
 tweenToDuration = 0.8
-tweenIntervalDelay = 3.0
+tweenIntervalDelay = 2.0
 tweenFromDuration = 1.5
 
 [node name="Modules" type="Node" parent="." unique_id=1594934699]

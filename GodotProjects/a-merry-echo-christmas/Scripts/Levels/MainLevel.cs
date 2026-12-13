@@ -169,7 +169,7 @@ public partial class MainLevel : Node
     /// </summary>
     private void InitializeCharacterController()
     {
-        characterController.Initialize();
+        characterController.Initialize(trackerController);
         SetupCharacterControllerInputBindings();
         characterController.EnableController();
         
@@ -196,6 +196,7 @@ public partial class MainLevel : Node
             EnemyActors, 
             Vector2.Left);
         actorSpawningModule.FragmentReadyToSpawn += HandleOnFragmentReadyToSpawn;
+        actorSpawningModule.SpawningCompleted += HandleOnSpawningCompleted;
 
     } // end method
 
@@ -248,6 +249,8 @@ public partial class MainLevel : Node
             characterController.HandleMovementInputReleased);
         inputModule.SubscribeToInputEvent(EInputType.MoveDown, EInputExecutionType.InputReleased,
             characterController.HandleMovementInputReleased);
+        inputModule.SubscribeToInputEvent(EInputType.Jump, EInputExecutionType.InputPressed,
+            characterController.HandleOnJumpPressed);
 
     } // end method
 
@@ -272,6 +275,8 @@ public partial class MainLevel : Node
             characterController.HandleMovementInputReleased);
         inputModule.UnSubscribeToInputEvent(EInputType.MoveDown, EInputExecutionType.InputReleased,
             characterController.HandleMovementInputReleased);
+        inputModule.UnSubscribeToInputEvent(EInputType.Jump, EInputExecutionType.InputPressed,
+            characterController.HandleOnJumpPressed);
         
     } // end method
 
@@ -326,6 +331,7 @@ public partial class MainLevel : Node
         if (frag == null) return;
         enemyProcessingModule.RegisterFragment(frag, EProcessingFragmentType.Physics);
         frag.OnReadyToDespawn += HandleOnReadyToDespawn;
+        frag.OnReadyToDestroy += HandleOnReadyToDespawn;
         frag.ToggleMovement(true);
 
     } // end method
@@ -342,6 +348,18 @@ public partial class MainLevel : Node
         frag.ToggleMovement(false);
         enemyProcessingModule.UnregisterFragment(frag);
         frag.OnReadyToDespawn -= HandleOnReadyToDespawn;
+        frag.OnReadyToDestroy -= HandleOnReadyToDespawn;
+        
+    } // end method
+
+    /// <summary>
+    /// Handler for the OnSpawningCompleted event sent by the SpawningModule.
+    /// </summary>
+    /// <param name="sender">The object that sent the event signal</param>
+    /// <param name="args">The arguments passed by the sender</param>
+    private void HandleOnSpawningCompleted(object sender, EventArgs args)
+    {
+        GD.Print("Game Over");
         
     } // end method
     

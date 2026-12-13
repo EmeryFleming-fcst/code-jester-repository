@@ -1,4 +1,5 @@
 ﻿using System;
+using Chimera.Controllers;
 using Godot;
 using Chimera.Modules.Pooling;
 using Chimera.Statics;
@@ -25,6 +26,12 @@ public partial class ASubwoofer : FPoolableActorFragment
 
     #endregion
     
+    #region PRIVATE VARIABLES
+
+    private TrackerController trackerController;
+    
+    #endregion
+    
     #region GODOT METHODS
 
     /// <inheritdoc/>
@@ -38,13 +45,17 @@ public partial class ASubwoofer : FPoolableActorFragment
     /// <inheritdoc/>
     public override void _ExitTree()
     {
-        baseAnimationPlayer.Stop();
-        shadowAnimationPlayer.Stop();
-        OnReadyToDespawn = null;
-        OnReadyToDestroy = null;
-        ownerObjectPool = null;
-        visibleOnScreenNotifier2D.ScreenExited -= HandleOnScreenExited;
-        
+        // Prevent this code block from being called when reparenting the node.
+        if (IsReadyForDeletion)
+        {
+            baseAnimationPlayer.Stop();
+            shadowAnimationPlayer.Stop();
+            OnReadyToDespawn = null;
+            OnReadyToDestroy = null;
+            ownerObjectPool = null;
+            visibleOnScreenNotifier2D.ScreenExited -= HandleOnScreenExited;
+        }
+
         base._ExitTree();
         
     } // end method
@@ -64,11 +75,14 @@ public partial class ASubwoofer : FPoolableActorFragment
     /// <summary>
     /// Called to try to terminate the actor.
     /// </summary>
-    public void TryKillActor()
+    public void TryKillActor(TrackerController parentNode)
     {
-        OnReadyToDestroy?.Invoke(this, EventArgs.Empty);
-        IsReadyForDeletion = true;
-        ownerObjectPool.ReturnPoolableFragment(this);
+        trackerController = parentNode;
+        trackerController.OnTrackToTargetStartReturning += HandleOnTrackToTargetStartReturning;
+        trackerController.OnTrackToTargetCompleted += HandleOnTrackToTargetCompleted;
+        baseAnimationPlayer.Play(AnimationStatics.JUMP);
+        movementModule.ToggleMovementEnabled(false);
+        CallDeferred(Node.MethodName.Reparent, parentNode);
 
     } // end method
 
@@ -123,6 +137,30 @@ public partial class ASubwoofer : FPoolableActorFragment
         OnReadyToDespawn?.Invoke(this, EventArgs.Empty);
         ownerObjectPool.ReturnPoolableFragment(this);
 
+    } // end method
+
+    /// <summary>
+    /// Called when the Return to pool Delay timer fires timeout.
+    /// </summary>
+    private void HandleOnTrackToTargetCompleted(object sender, EventArgs args)
+    {
+        trackerController.OnTrackToTargetStartReturning -= HandleOnTrackToTargetStartReturning;
+        trackerController.OnTrackToTargetCompleted -= HandleOnTrackToTargetCompleted;
+        OnReadyToDestroy?.Invoke(this, EventArgs.Empty);
+        IsReadyForDeletion = true;
+        ownerObjectPool.ReturnPoolableFragment(this);
+        
+    } // end method
+
+    /// <summary>
+    /// Called then the TrackToTargetStartReturning event is fired by the tracker controller.
+    /// </summary>
+    /// <param name="sender">The object firing the event</param>
+    /// <param name="args">The arguments passed by the sender</param>
+    private void HandleOnTrackToTargetStartReturning(object sender, EventArgs args)
+    {
+        shadowAnimationPlayer.Play(AnimationStatics.WALK);
+        
     } // end method
     
     #endregion

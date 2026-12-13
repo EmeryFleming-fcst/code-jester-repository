@@ -7,16 +7,23 @@ using Chimera.Statics;
 using Chimera.Utilities;
 namespace Chimera.Controllers;
 
+/// <summary>
+/// 
+/// </summary>
 public partial class CharacterController : AMovingActor
 {
-    #region Export Variables
+    #region EXPORT VARIABLES
 
     [Export] private AnimationPlayer animator;
+    [Export] private Area2D detectionArea;
+    [Export] private Timer jumpPressedDelayTimer;
+    [Export] private Timer areaDetectionDurationTimer;
     
     #endregion
     
     #region PRIVATE VARIABLES
 
+    private TrackerController hairCounterpart;
     private Dictionary<(EInputType, EInputExecutionType), Action> inputBindings;
     private bool canChangeDirection = true;
     private List<EInputType> queuedInputs;
@@ -32,6 +39,9 @@ public partial class CharacterController : AMovingActor
         UnbindAllInputTypes();
         inputBindings.Clear();
         queuedInputs.Clear();
+        jumpPressedDelayTimer.Timeout -= HandleOnJumpPressedDelayTimerTimeout;
+        areaDetectionDurationTimer.Timeout -= HandleOnAreaDetectionDurationTimerTimeout;
+        detectionArea.BodyShapeEntered -= HandleOnBodyShapeEntered;
         base._ExitTree();
         
     } // end method
@@ -43,8 +53,13 @@ public partial class CharacterController : AMovingActor
     /// <summary>
     /// Initializes the character controller.
     /// </summary>
-    public void Initialize()
+    public void Initialize(TrackerController counterpart)
     {
+        hairCounterpart = counterpart;
+        detectionArea.Monitoring = false;
+        jumpPressedDelayTimer.Timeout += HandleOnJumpPressedDelayTimerTimeout;
+        areaDetectionDurationTimer.Timeout += HandleOnAreaDetectionDurationTimerTimeout;
+        detectionArea.BodyShapeEntered += HandleOnBodyShapeEntered;
         base.Initialize(Vector2.Zero);
         
     } // end method
@@ -138,6 +153,17 @@ public partial class CharacterController : AMovingActor
     } // end method
 
     /// <summary>
+    /// Handler for the OnJumpPressed event fired by the input controller.
+    /// </summary>
+    /// <param name="sender">The object that fired the signal</param>
+    /// <param name="args">The arguments passed by the sender</param>
+    public void HandleOnJumpPressed(object sender, InputTypeEventArgs args)
+    {
+        jumpPressedDelayTimer.Start();
+        
+    } // end method
+    
+    /// <summary>
     /// Binds the passed subscription and unsubscription actions.
     /// </summary>
     /// <param name="subscribe">The subscription action to bind</param>
@@ -212,6 +238,36 @@ public partial class CharacterController : AMovingActor
                 activeInputType = EInputType.MoveDown;
                 break;
         }
+        
+    } // end method
+    
+    /// <summary>
+    /// Handler for the timeout of the OnJumpPressedDelayTimer.
+    /// </summary>
+    private void HandleOnJumpPressedDelayTimerTimeout()
+    {
+        detectionArea.SetDeferred("monitoring", true);
+        areaDetectionDurationTimer.Start();
+        
+    } // end method
+
+    /// <summary>
+    /// Handler for the timeout of AreaDetectionDurationTimer.
+    /// </summary>
+    private void HandleOnAreaDetectionDurationTimerTimeout()
+    {
+        detectionArea.SetDeferred("monitoring", false);
+        
+    } // end method
+
+    
+    private void HandleOnBodyShapeEntered(Rid bodyRid, Node2D body, 
+        long bodyShapeIndex, long localShapeIndex)
+    {
+        ASubwoofer  subwoofer = body as ASubwoofer;
+
+        if (subwoofer == null) return;
+        subwoofer.TryKillActor(hairCounterpart);
         
     } // end method
     

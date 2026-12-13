@@ -50,10 +50,17 @@ _data = {
 radius = 27.0
 height = 74.0
 
-[node name="CharacterController" type="CharacterBody2D" unique_id=347922001 node_paths=PackedStringArray("animator", "baseSprite", "movementModule")]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_c6k4t"]
+radius = 26.0
+height = 62.0
+
+[node name="CharacterController" type="CharacterBody2D" unique_id=347922001 node_paths=PackedStringArray("animator", "detectionArea", "jumpPressedDelayTimer", "areaDetectionDurationTimer", "baseSprite", "movementModule")]
 collision_mask = 4
 script = ExtResource("1_0x2v8")
 animator = NodePath("AnimationPlayer")
+detectionArea = NodePath("Area2D")
+jumpPressedDelayTimer = NodePath("Timers/WaitBeforeActive")
+areaDetectionDurationTimer = NodePath("Timers/TimeActive")
 baseSprite = NodePath("TargetingSprite")
 movementModule = NodePath("MovementModule")
 processingFragmentType = 1
@@ -66,6 +73,8 @@ script = ExtResource("2_w523y")
 script = ExtResource("3_mlnfj")
 
 [node name="TargetingSprite" type="Sprite2D" parent="." unique_id=707277630]
+z_index = 5
+z_as_relative = false
 texture = ExtResource("4_w523y")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1392956465]
@@ -74,3 +83,23 @@ libraries/ = SubResource("AnimationLibrary_qihtg")
 [node name="BoundaryCollider" type="CollisionShape2D" parent="." unique_id=561485593]
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_4sf2g")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1379664570]
+rotation = 1.5707964
+collision_layer = 8
+collision_mask = 2
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1980849278]
+shape = SubResource("CapsuleShape2D_c6k4t")
+
+[node name="Timers" type="Node" parent="." unique_id=619569493]
+
+[node name="WaitBeforeActive" type="Timer" parent="Timers" unique_id=806172749]
+wait_time = 0.8
+one_shot = true
+
+[node name="TimeActive" type="Timer" parent="Timers" unique_id=1520850811]
+wait_time = 0.5
+one_shot = true
