@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://yqt3txldps7d"]
+
+[ext_resource type="Theme" uid="uid://bv0bsem7gwj8r" path="res://Scenes/UI/base_theme.tres" id="1_mkpj3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_24sro"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Theme" id="Theme_7wx5m"]
+Panel/styles/panel = SubResource("StyleBoxFlat_24sro")
+
+[node name="ThemePreview" type="Control" unique_id=1427524685]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_mkpj3")
+
+[node name="Panel" type="Panel" parent="." unique_id=217056862]
+layout_mode = 0
+offset_right = 643.0
+offset_bottom = 360.0
+theme = SubResource("Theme_7wx5m")
+
+[node name="TitleLabel" type="Label" parent="." unique_id=1146491254]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 174.0
+offset_bottom = 60.0
+text = "Text Goes Here"
+
+[node name="Button" type="Button" parent="." unique_id=1650936507]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+action_mode = 0
+text = "Start Game"

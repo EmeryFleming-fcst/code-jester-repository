@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://kgoyupjy0kt3"]
+
+[ext_resource type="Theme" uid="uid://bv0bsem7gwj8r" path="res://Scenes/UI/base_theme.tres" id="1_0b3v3"]
+[ext_resource type="Script" uid="uid://d10qxpad6m558" path="res://Scripts/UI/MainMenu.cs" id="2_c6vtr"]
+
+[node name="MainMenuUI" type="Control" unique_id=1324802174 node_paths=PackedStringArray("startGameBtn", "galleryBtn", "settingsBtn", "exitGameBtn")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_0b3v3")
+script = ExtResource("2_c6vtr")
+startGameBtn = NodePath("MarginContainer/VBoxContainer/Start Game")
+galleryBtn = NodePath("MarginContainer/VBoxContainer/Gallery")
+settingsBtn = NodePath("MarginContainer/VBoxContainer/Settings")
+exitGameBtn = NodePath("MarginContainer/VBoxContainer/Exit Game")
+
+[node name="Backdrop" type="CanvasLayer" parent="." unique_id=1041769745]
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2092104801]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1879658489]
+layout_mode = 2
+alignment = 1
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=284797585]
+layout_mode = 2
+text = "A Very Echo Christmas"
+horizontal_alignment = 1
+
+[node name="Start Game" type="Button" parent="MarginContainer/VBoxContainer" unique_id=323757654]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Start Game"
+
+[node name="Gallery" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1645366605]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Gallery"
+
+[node name="Settings" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1570278169]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Settings"
+
+[node name="Exit Game" type="Button" parent="MarginContainer/VBoxContainer" unique_id=734964958]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Exit Game"
