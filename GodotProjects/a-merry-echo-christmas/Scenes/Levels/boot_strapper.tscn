@@ -1,3 +1,11 @@
 [gd_scene format=3 uid="uid://g61vgkffy0eq"]
 
-[node name="BootStrapper" type="Node" unique_id=1215584575]
+[ext_resource type="Script" uid="uid://cphs6b315pt0o" path="res://Scripts/Levels/Bootstrapper.cs" id="1_w08mh"]
+[ext_resource type="PackedScene" uid="uid://kgoyupjy0kt3" path="res://Scenes/UI/main_menu_ui.tscn" id="2_8lbp4"]
+
+[node name="BootStrapper" type="Node" unique_id=1215584575 node_paths=PackedStringArray("sceneNode")]
+script = ExtResource("1_w08mh")
+mainMenuScene = ExtResource("2_8lbp4")
+sceneNode = NodePath("SceneNode")
+
+[node name="SceneNode" type="Node" parent="." unique_id=2044864030]
