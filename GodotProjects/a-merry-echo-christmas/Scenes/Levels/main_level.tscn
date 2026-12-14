@@ -1,23 +1,35 @@
 [gd_scene format=3 uid="uid://bxui54eohjvhh"]
 
-[ext_resource type="Script" uid="uid://2xddrfylpyuq" path="res://Scripts/Levels/MainLevel.cs" id="1_o3eya"]
+[ext_resource type="Script" uid="uid://2xddrfylpyuq" path="res://Scripts/Levels/LevelLoader.cs" id="1_o3eya"]
 [ext_resource type="PackedScene" uid="uid://dhnucipalar0i" path="res://Scenes/Modules/Input/m_input_module.tscn" id="1_s08vq"]
 [ext_resource type="PackedScene" uid="uid://w4fjm1rssb5e" path="res://Scenes/Modules/Spawning/subwoofer_spawner.tscn" id="3_tgb3g"]
 [ext_resource type="PackedScene" uid="uid://b38gi2ogvwps8" path="res://Scenes/Actors/NPCs/npc_actor.tscn" id="4_vl75t"]
 [ext_resource type="PackedScene" uid="uid://ponuxfinut4o" path="res://Scenes/Controllers/character_controller.tscn" id="5_soxo8"]
 [ext_resource type="PackedScene" uid="uid://dsaymalww8fr6" path="res://Scenes/Controllers/tracker_controller.tscn" id="6_hmlj4"]
 [ext_resource type="Script" uid="uid://btmvfstausisw" path="res://Scripts/Modules/Processing/MProcessingModule.cs" id="7_24ccb"]
+[ext_resource type="PackedScene" uid="uid://dk83msdjgowxr" path="res://Scenes/UI/pause_menu.tscn" id="8_tf6wi"]
+[ext_resource type="PackedScene" uid="uid://cc388e30uiqxc" path="res://Scenes/UI/victory_menu.tscn" id="9_arl3j"]
+[ext_resource type="PackedScene" uid="uid://chxtm5s352ql3" path="res://Scenes/UI/art_menu.tscn" id="10_5iftk"]
+[ext_resource type="Script" uid="uid://b2rglyhfkw2ka" path="res://Scripts/Components/CDepthSorter.cs" id="11_arl3j"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_n1vyy"]
 
-[node name="MainLevel" type="Node2D" unique_id=43076958 node_paths=PackedStringArray("backgroundParentNode", "inputModule", "actorSpawningModule", "characterController", "trackerController", "enemyProcessingModule")]
+[node name="MainLevel" type="Node2D" unique_id=43076958 node_paths=PackedStringArray("backgroundParentNode", "inputModule", "playerProcessingModule", "enemyProcessingModule", "rightActorSpawningModule", "leftActorSpawningModule", "characterController", "trackerController", "depthSorter", "pauseMenu", "victoryMenu", "artMenu")]
 script = ExtResource("1_o3eya")
 backgroundParentNode = NodePath("Level/Background")
+actorSpawnDelay = 5.0
+spawnerCount = 2
 inputModule = NodePath("Modules/MInputModule")
-actorSpawningModule = NodePath("Modules/SubwooferSpawner")
-characterController = NodePath("Actors/CharacterController")
-trackerController = NodePath("Actors/TrackerController")
+playerProcessingModule = NodePath("Modules/PlayerProcessor")
 enemyProcessingModule = NodePath("Modules/EnemyProcessor")
+rightActorSpawningModule = NodePath("Entities/SubwooferActors/SubwooferSpawnerRight")
+leftActorSpawningModule = NodePath("Entities/SubwooferActors/SubwooferSpawnerLeft")
+characterController = NodePath("Entities/Actors/CharacterController")
+trackerController = NodePath("Entities/SubwooferActors/TrackerDepthSorter/TrackerController")
+depthSorter = NodePath("Entities/SubwooferActors/TrackerDepthSorter")
+pauseMenu = NodePath("Menus/PauseMenu")
+victoryMenu = NodePath("Menus/VictoryMenu")
+artMenu = NodePath("Menus/ArtMenu")
 
 [node name="Level" type="Node2D" parent="." unique_id=974825904]
 
@@ -45,28 +57,61 @@ shape = SubResource("WorldBoundaryShape2D_n1vyy")
 position = Vector2(320, 360)
 shape = SubResource("WorldBoundaryShape2D_n1vyy")
 
-[node name="Actors" type="Node2D" parent="." unique_id=564975748]
+[node name="Entities" type="Node2D" parent="." unique_id=428828060]
 
-[node name="CharacterController" parent="Actors" unique_id=347922001 instance=ExtResource("5_soxo8")]
+[node name="Actors" type="Node2D" parent="Entities" unique_id=564975748]
+
+[node name="CharacterController" parent="Entities/Actors" unique_id=347922001 instance=ExtResource("5_soxo8")]
 position = Vector2(320, 240)
 
-[node name="TrackerController" parent="Actors" unique_id=855480468 node_paths=PackedStringArray("target") instance=ExtResource("6_hmlj4")]
-position = Vector2(320, 49)
+[node name="SubwooferActors" type="Node2D" parent="Entities" unique_id=1615124785]
+z_as_relative = false
+y_sort_enabled = true
+
+[node name="SubwooferSpawnerLeft" parent="Entities/SubwooferActors" unique_id=1562585572 instance=ExtResource("3_tgb3g")]
+position = Vector2(715, 235)
+scenes = Array[PackedScene]([ExtResource("4_vl75t"), ExtResource("4_vl75t")])
+
+[node name="TrackerDepthSorter" type="Node2D" parent="Entities/SubwooferActors" unique_id=2036993009]
+position = Vector2(320, 270)
+script = ExtResource("11_arl3j")
+minimumDepth = 235.0
+maximumDepth = 310.0
+startingDepth = 270.0
+order = 1
+
+[node name="TrackerController" parent="Entities/SubwooferActors/TrackerDepthSorter" unique_id=855480468 node_paths=PackedStringArray("target") instance=ExtResource("6_hmlj4")]
+position = Vector2(0, -221)
 processingFragmentType = 1
-target = NodePath("../CharacterController")
+target = NodePath("../../../Actors/CharacterController")
 lockYAxis = true
 yOffset = -100.0
 tweenToDuration = 0.8
 tweenIntervalDelay = 2.0
 tweenFromDuration = 1.5
 
+[node name="SubwooferSpawnerRight" parent="Entities/SubwooferActors" unique_id=740125810 instance=ExtResource("3_tgb3g")]
+position = Vector2(-75, 310)
+scenes = Array[PackedScene]([ExtResource("4_vl75t"), ExtResource("4_vl75t")])
+
 [node name="Modules" type="Node" parent="." unique_id=1594934699]
 
 [node name="MInputModule" parent="Modules" unique_id=1027661462 instance=ExtResource("1_s08vq")]
 
-[node name="SubwooferSpawner" parent="Modules" unique_id=1562585572 instance=ExtResource("3_tgb3g")]
-position = Vector2(565, 237)
-scenes = Array[PackedScene]([ExtResource("4_vl75t"), ExtResource("4_vl75t")])
+[node name="PlayerProcessor" type="Node" parent="Modules" unique_id=2059358003]
+script = ExtResource("7_24ccb")
 
 [node name="EnemyProcessor" type="Node" parent="Modules" unique_id=913305998]
 script = ExtResource("7_24ccb")
+
+[node name="Menus" type="Control" parent="." unique_id=17730147]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PauseMenu" parent="Menus" unique_id=1558052985 instance=ExtResource("8_tf6wi")]
+
+[node name="VictoryMenu" parent="Menus" unique_id=2011111072 instance=ExtResource("9_arl3j")]
+
+[node name="ArtMenu" parent="Menus" unique_id=832747070 instance=ExtResource("10_5iftk")]

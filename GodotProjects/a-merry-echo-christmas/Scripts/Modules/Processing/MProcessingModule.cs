@@ -20,6 +20,16 @@ public partial class MProcessingModule : Node
 	private readonly List<IProcessingFragment> processingFragments = new();
 	private readonly List<IProcessingFragment> physicsProcessingFragments = new();
 	private readonly List<IProcessingFragment> pendingRemovals = new();
+	private readonly List<PendingRegistration> pendingAdditions = new();
+	
+	#endregion
+	
+	#region PRIVATE STRUCTS
+
+	private readonly record struct PendingRegistration(
+		IProcessingFragment Fragment,
+		EProcessingFragmentType ProcessingType
+	);
 	
 	#endregion
 	
@@ -46,6 +56,7 @@ public partial class MProcessingModule : Node
 		}
 		
 		FlushPendingRemovals();
+		FlushPendingAdditions();
 
 	} // end method
 
@@ -61,6 +72,7 @@ public partial class MProcessingModule : Node
 		}
 		
 		FlushPendingRemovals();
+		FlushPendingAdditions();
 		
 	} // end method
 
@@ -87,18 +99,9 @@ public partial class MProcessingModule : Node
 	/// <param name="processingType">The type of processing the fragment should go through</param>
 	public void RegisterFragment(IProcessingFragment processingFragment, EProcessingFragmentType processingType)
 	{
-		switch (processingType)
-		{
-			case EProcessingFragmentType.Normal:
-				processingFragments.Add(processingFragment);
-				break;
-			case EProcessingFragmentType.Physics:
-				physicsProcessingFragments.Add(processingFragment);
-				break;
-			default:
-				processingFragments.Add(processingFragment);
-				break;
-		}
+		pendingAdditions.Add(
+			new PendingRegistration(processingFragment, processingType)
+			);
 		
 	} // end method
 
@@ -193,6 +196,31 @@ public partial class MProcessingModule : Node
 		
 		// Clear the removal list.
 		pendingRemovals.Clear();
+		
+	} // end method
+
+	/// <summary>
+	/// Flushes all the pending additions from the processing lists.
+	/// </summary>
+	private void FlushPendingAdditions()
+	{
+		foreach (PendingRegistration registration in pendingAdditions)
+		{
+			switch (registration.ProcessingType)
+			{
+				case EProcessingFragmentType.Normal:
+					processingFragments.Add(registration.Fragment);
+					break;
+				case EProcessingFragmentType.Physics:
+					physicsProcessingFragments.Add(registration.Fragment);
+					break;
+				default:
+					processingFragments.Add(registration.Fragment);
+					break;
+			}
+		}
+		
+		pendingAdditions.Clear();
 		
 	} // end method
 	

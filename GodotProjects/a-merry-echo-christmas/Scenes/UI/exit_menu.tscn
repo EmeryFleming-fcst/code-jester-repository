@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://dqxuny0vg8b1t"]
+
+[ext_resource type="Script" uid="uid://b0b2yipc3hd3e" path="res://Scripts/UI/ExitMenu.cs" id="1_n7d33"]
+[ext_resource type="Theme" uid="uid://bv0bsem7gwj8r" path="res://Scenes/UI/base_theme.tres" id="2_wu82g"]
+
+[node name="ExitMenu" type="CanvasLayer" unique_id=1558052985 node_paths=PackedStringArray("yesBtn", "noBtn")]
+process_mode = 3
+script = ExtResource("1_n7d33")
+yesBtn = NodePath("InterfaceParent/Panel/VBoxContainer/Button")
+noBtn = NodePath("InterfaceParent/Panel/VBoxContainer/Button2")
+
+[node name="InterfaceParent" type="Control" parent="." unique_id=310425187]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_wu82g")
+
+[node name="Panel" type="Panel" parent="InterfaceParent" unique_id=2023413081]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="InterfaceParent/Panel" unique_id=512177308]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Paused" type="Label" parent="InterfaceParent/Panel/VBoxContainer" unique_id=1699515391]
+layout_mode = 2
+text = "Exiting...
+Are you sure?"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="InterfaceParent/Panel/VBoxContainer" unique_id=994175414]
+layout_mode = 2
+text = "Yes"
+
+[node name="Button2" type="Button" parent="InterfaceParent/Panel/VBoxContainer" unique_id=1203463297]
+layout_mode = 2
+text = "No"

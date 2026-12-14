@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://chxtm5s352ql3"]
+
+[ext_resource type="Script" uid="uid://mbfcc3lckaps" path="res://Scripts/UI/ArtMenu.cs" id="1_wu82g"]
+[ext_resource type="Theme" uid="uid://bv0bsem7gwj8r" path="res://Scenes/UI/base_theme.tres" id="2_wu82g"]
+[ext_resource type="Texture2D" uid="uid://d1iir3tjv75b0" path="res://Assets/DELETELATER/6b1da446804fe_og.jpg" id="3_ahfdf"]
+
+[node name="ArtMenu" type="CanvasLayer" unique_id=1558052985 node_paths=PackedStringArray("artTexture", "commissionerName", "artistName", "closeBtn")]
+process_mode = 3
+visible = false
+script = ExtResource("1_wu82g")
+artTexture = NodePath("ParentNode/VBoxContainer/ImageRectangle")
+commissionerName = NodePath("ParentNode/VBoxContainer/HBoxContainer/Commissioner")
+artistName = NodePath("ParentNode/VBoxContainer/HBoxContainer/Artist")
+closeBtn = NodePath("ParentNode/VBoxContainer/Exit")
+
+[node name="ParentNode" type="Control" parent="." unique_id=310425187]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_wu82g")
+
+[node name="BackgroundPanel" type="Panel" parent="ParentNode" unique_id=2023413081]
+custom_minimum_size = Vector2(600, 320)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ParentNode" unique_id=512177308]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ImageRectangle" type="TextureRect" parent="ParentNode/VBoxContainer" unique_id=1797754254]
+texture_filter = 2
+custom_minimum_size = Vector2(400, 225)
+layout_mode = 2
+texture = ExtResource("3_ahfdf")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ParentNode/VBoxContainer" unique_id=1981087262]
+layout_mode = 2
+theme_override_constants/separation = 140
+
+[node name="Commissioner" type="Label" parent="ParentNode/VBoxContainer/HBoxContainer" unique_id=1197702946]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+offset_transform_enabled = true
+text = "Placeholder"
+
+[node name="Artist" type="Label" parent="ParentNode/VBoxContainer/HBoxContainer" unique_id=886091892]
+layout_mode = 2
+text = "Placeholder"
+
+[node name="Exit" type="Button" parent="ParentNode/VBoxContainer" unique_id=565879785]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Return to Game"

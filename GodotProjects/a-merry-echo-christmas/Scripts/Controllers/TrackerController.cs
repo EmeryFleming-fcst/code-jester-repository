@@ -87,7 +87,7 @@ public partial class TrackerController : Node2D, IProcessingFragment
     #endregion
     
     #region PUBLIC METHODS
-    
+
     /// <summary>
     /// Initializes the 
     /// </summary>

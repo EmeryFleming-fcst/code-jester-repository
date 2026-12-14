@@ -45,10 +45,15 @@ _data = {
 }
 
 [node name="TrackerController" type="Node2D" unique_id=855480468 node_paths=PackedStringArray("animationPlayer")]
+z_index = 5
+z_as_relative = false
+y_sort_enabled = true
 script = ExtResource("1_l2hmk")
 animationPlayer = NodePath("Animator")
 
 [node name="Visual" type="Sprite2D" parent="." unique_id=813900930]
+z_index = 5
+z_as_relative = false
 texture = ExtResource("1_wgrht")
 
 [node name="Animator" type="AnimationPlayer" parent="." unique_id=1450616632]

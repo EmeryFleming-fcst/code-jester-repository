@@ -25,9 +25,10 @@ public partial class CharacterController : AMovingActor
 
     private TrackerController hairCounterpart;
     private Dictionary<(EInputType, EInputExecutionType), Action> inputBindings;
-    private bool canChangeDirection = true;
     private List<EInputType> queuedInputs;
     private EInputType? activeInputType;
+    private bool canChangeDirection = true;
+    private bool hasCaughtActor;
     
     #endregion
     
@@ -257,16 +258,21 @@ public partial class CharacterController : AMovingActor
     private void HandleOnAreaDetectionDurationTimerTimeout()
     {
         detectionArea.SetDeferred("monitoring", false);
-        
+        hasCaughtActor = false;
+
     } // end method
 
     
     private void HandleOnBodyShapeEntered(Rid bodyRid, Node2D body, 
         long bodyShapeIndex, long localShapeIndex)
     {
+        if (hasCaughtActor) return;
+        
         ASubwoofer  subwoofer = body as ASubwoofer;
 
         if (subwoofer == null) return;
+        
+        hasCaughtActor = true;
         subwoofer.TryKillActor(hairCounterpart);
         
     } // end method

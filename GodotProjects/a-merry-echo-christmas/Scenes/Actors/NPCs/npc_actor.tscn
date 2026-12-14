@@ -116,6 +116,8 @@ height = 136.0
 
 [node name="DefaultSubwoofer" type="CharacterBody2D" unique_id=1396837506 node_paths=PackedStringArray("shadowSprite", "baseAnimationPlayer", "shadowAnimationPlayer", "visibleOnScreenNotifier2D", "baseSprite", "movementModule")]
 z_index = 10
+z_as_relative = false
+y_sort_enabled = true
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("1_qk4o6")
