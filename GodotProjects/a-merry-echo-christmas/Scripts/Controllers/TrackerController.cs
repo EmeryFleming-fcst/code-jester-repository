@@ -119,12 +119,12 @@ public partial class TrackerController : Node2D, IProcessingFragment
     /// </summary>
     private void Track()
     {
-        Vector2 targetPosition = target.Position;
+        Vector2 targetPosition = target.GlobalPosition;
         
-        Position = new Vector2(
-            lockXAxis ? Position.X : targetPosition.X + xOffset,
-            lockYAxis ? Position.Y : targetPosition.Y + yOffset
-            );
+        GlobalPosition = new Vector2(
+            lockXAxis ? GlobalPosition.X : targetPosition.X + xOffset,
+            lockYAxis ? GlobalPosition.Y : targetPosition.Y + yOffset
+        );
         
     } // end method
 
@@ -136,15 +136,15 @@ public partial class TrackerController : Node2D, IProcessingFragment
         canTrack = false;
         
         Tween tween = GetTree().CreateTween();
-        Vector2 startingPosition = Position;
+        Vector2 startingPosition = GlobalPosition;
         
         // Tween to the target.
         tween.TweenProperty(
             this,
-            "position",
+            "global_position",
             new Vector2(
-                lockXAxis ? target.Position.X + xOffset : Position.X,
-                lockYAxis ? target.Position.Y + yOffset : Position.Y),
+                lockXAxis ? target.GlobalPosition.X + xOffset : GlobalPosition.X,
+                lockYAxis ? target.GlobalPosition.Y + yOffset : GlobalPosition.Y),
             tweenToDuration
             ).SetEase(Tween.EaseType.Out);
 
@@ -167,7 +167,7 @@ public partial class TrackerController : Node2D, IProcessingFragment
         // Return to the starting position.
         tween.TweenProperty(
             this,
-            "position",
+            "global_position",
             startingPosition,
             tweenFromDuration
             ).SetEase(Tween.EaseType.InOut);

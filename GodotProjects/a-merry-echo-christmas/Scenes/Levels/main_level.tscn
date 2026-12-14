@@ -73,7 +73,7 @@ position = Vector2(715, 235)
 scenes = Array[PackedScene]([ExtResource("4_vl75t"), ExtResource("4_vl75t")])
 
 [node name="TrackerDepthSorter" type="Node2D" parent="Entities/SubwooferActors" unique_id=2036993009]
-position = Vector2(320, 270)
+position = Vector2(0, 270)
 script = ExtResource("11_arl3j")
 minimumDepth = 235.0
 maximumDepth = 310.0
