@@ -117,7 +117,6 @@ height = 136.0
 [node name="DefaultSubwoofer" type="CharacterBody2D" unique_id=1396837506 node_paths=PackedStringArray("shadowSprite", "baseAnimationPlayer", "shadowAnimationPlayer", "visibleOnScreenNotifier2D", "baseSprite", "movementModule")]
 z_index = 10
 z_as_relative = false
-y_sort_enabled = true
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("1_qk4o6")
@@ -132,8 +131,7 @@ movementDirection = Vector2(1, 0)
 movementSpeed = 75.0
 
 [node name="Body" type="Sprite2D" parent="." unique_id=797575086]
-z_index = 7
-z_as_relative = false
+z_index = 4
 position = Vector2(0, -61)
 texture = ExtResource("1_h0oun")
 
@@ -143,7 +141,6 @@ libraries/ = SubResource("AnimationLibrary_tlwek")
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=291681455]
 z_index = 3
-z_as_relative = false
 position = Vector2(-7, 0)
 texture = ExtResource("2_10l16")
 

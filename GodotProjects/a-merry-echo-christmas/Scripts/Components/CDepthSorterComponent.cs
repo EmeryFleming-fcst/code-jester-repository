@@ -1,7 +1,7 @@
 ﻿using Godot;
 namespace Chimera.Components;
 
-public partial class CDepthSorter : Node2D
+public partial class CDepthSorterComponent : Node2D
 {
     #region EXPORT VARIABLES
     

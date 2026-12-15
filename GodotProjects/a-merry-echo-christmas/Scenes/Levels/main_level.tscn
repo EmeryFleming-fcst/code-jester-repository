@@ -10,23 +10,23 @@
 [ext_resource type="PackedScene" uid="uid://dk83msdjgowxr" path="res://Scenes/UI/pause_menu.tscn" id="8_tf6wi"]
 [ext_resource type="PackedScene" uid="uid://cc388e30uiqxc" path="res://Scenes/UI/victory_menu.tscn" id="9_arl3j"]
 [ext_resource type="PackedScene" uid="uid://chxtm5s352ql3" path="res://Scenes/UI/art_menu.tscn" id="10_5iftk"]
-[ext_resource type="Script" uid="uid://b2rglyhfkw2ka" path="res://Scripts/Components/CDepthSorter.cs" id="11_arl3j"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_n1vyy"]
 
-[node name="MainLevel" type="Node2D" unique_id=43076958 node_paths=PackedStringArray("backgroundParentNode", "inputModule", "playerProcessingModule", "enemyProcessingModule", "rightActorSpawningModule", "leftActorSpawningModule", "characterController", "trackerController", "depthSorter", "pauseMenu", "victoryMenu", "artMenu")]
+[node name="MainLevel" type="Node2D" unique_id=43076958 node_paths=PackedStringArray("backgroundParentNode", "inputModule", "playerProcessingModule", "enemyProcessingModule", "rightActorSpawningModule", "leftActorSpawningModule", "characterController", "trackerController", "pauseMenu", "victoryMenu", "artMenu")]
 script = ExtResource("1_o3eya")
 backgroundParentNode = NodePath("Level/Background")
 actorSpawnDelay = 5.0
 spawnerCount = 2
+backRowZIndex = 10
+frontRowZIndex = 15
 inputModule = NodePath("Modules/MInputModule")
 playerProcessingModule = NodePath("Modules/PlayerProcessor")
 enemyProcessingModule = NodePath("Modules/EnemyProcessor")
 rightActorSpawningModule = NodePath("Entities/SubwooferActors/SubwooferSpawnerRight")
 leftActorSpawningModule = NodePath("Entities/SubwooferActors/SubwooferSpawnerLeft")
 characterController = NodePath("Entities/Actors/CharacterController")
-trackerController = NodePath("Entities/SubwooferActors/TrackerDepthSorter/TrackerController")
-depthSorter = NodePath("Entities/SubwooferActors/TrackerDepthSorter")
+trackerController = NodePath("Entities/SubwooferActors/TrackerController")
 pauseMenu = NodePath("Menus/PauseMenu")
 victoryMenu = NodePath("Menus/VictoryMenu")
 artMenu = NodePath("Menus/ArtMenu")
@@ -66,24 +66,18 @@ position = Vector2(320, 240)
 
 [node name="SubwooferActors" type="Node2D" parent="Entities" unique_id=1615124785]
 z_as_relative = false
-y_sort_enabled = true
 
 [node name="SubwooferSpawnerLeft" parent="Entities/SubwooferActors" unique_id=1562585572 instance=ExtResource("3_tgb3g")]
+z_as_relative = false
 position = Vector2(715, 235)
 scenes = Array[PackedScene]([ExtResource("4_vl75t"), ExtResource("4_vl75t")])
 
-[node name="TrackerDepthSorter" type="Node2D" parent="Entities/SubwooferActors" unique_id=2036993009]
-position = Vector2(0, 270)
-script = ExtResource("11_arl3j")
-minimumDepth = 235.0
-maximumDepth = 310.0
-startingDepth = 270.0
-order = 1
-
-[node name="TrackerController" parent="Entities/SubwooferActors/TrackerDepthSorter" unique_id=855480468 node_paths=PackedStringArray("target") instance=ExtResource("6_hmlj4")]
-position = Vector2(0, -221)
+[node name="TrackerController" parent="Entities/SubwooferActors" unique_id=855480468 node_paths=PackedStringArray("target") instance=ExtResource("6_hmlj4")]
+z_index = 12
+y_sort_enabled = false
+position = Vector2(0, 49)
 processingFragmentType = 1
-target = NodePath("../../../Actors/CharacterController")
+target = NodePath("../../Actors/CharacterController")
 lockYAxis = true
 yOffset = -100.0
 tweenToDuration = 0.8
@@ -91,6 +85,7 @@ tweenIntervalDelay = 2.0
 tweenFromDuration = 1.5
 
 [node name="SubwooferSpawnerRight" parent="Entities/SubwooferActors" unique_id=740125810 instance=ExtResource("3_tgb3g")]
+z_as_relative = false
 position = Vector2(-75, 310)
 scenes = Array[PackedScene]([ExtResource("4_vl75t"), ExtResource("4_vl75t")])
 

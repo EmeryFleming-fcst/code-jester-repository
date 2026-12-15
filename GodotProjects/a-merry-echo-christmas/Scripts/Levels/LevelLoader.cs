@@ -1,7 +1,6 @@
 using System;
 using Godot;
 using Chimera.Animations;
-using Chimera.Components;
 using Chimera.Controllers;
 using Chimera.Enums;
 using Chimera.Modules.Input;
@@ -32,8 +31,9 @@ public partial class LevelLoader : Node
     [ExportCategory("Data")]
     [Export] private Node2D backgroundParentNode;
     [Export] private float actorSpawnDelay;
-    [Export] private int clawYOffset;
     [Export] private int spawnerCount;
+    [Export] private int backRowZIndex;
+    [Export] private int frontRowZIndex;
 
     [ExportCategory("Scene Modules")] 
     [Export] private MInputModule inputModule;
@@ -43,7 +43,6 @@ public partial class LevelLoader : Node
     [Export] private MActorSpawningModule leftActorSpawningModule;
     [Export] private CharacterController characterController;
     [Export] private TrackerController trackerController;
-    [Export] private CDepthSorter depthSorter;
 
     [ExportCategory("UI Nodes")] 
     [Export] private CanvasLayer pauseMenu;
@@ -54,7 +53,8 @@ public partial class LevelLoader : Node
     
     #region PRIVATE VARIABLES
 
-    private CAnimatorComponent _backgroundAnimatorComponent;
+    private CAnimatorComponent backgroundAnimatorComponent;
+    private float halfWayPointOfScreen;
     
     #endregion
     
@@ -65,6 +65,9 @@ public partial class LevelLoader : Node
     /// </summary>
     public override void _Ready()
     {
+        halfWayPointOfScreen = GetViewport().GetVisibleRect().Size.Y;
+        halfWayPointOfScreen -= halfWayPointOfScreen / 4;
+        
         // Initialize the Background
         InitializeBackground();
         
@@ -114,11 +117,11 @@ public partial class LevelLoader : Node
         Node node = Background.Instantiate();
         
         // Get a stored reference to it.
-        _backgroundAnimatorComponent = node as CAnimatorComponent;
+        backgroundAnimatorComponent = node as CAnimatorComponent;
         
         // Add it to the scene.
         backgroundParentNode.AddChild(node);
-        _backgroundAnimatorComponent?.PlayAnimation();
+        backgroundAnimatorComponent?.PlayAnimation();
 
     } // end method
     
@@ -131,7 +134,8 @@ public partial class LevelLoader : Node
         SetupCharacterControllerInputBindings();
         characterController.EnableController();
         playerProcessingModule.RegisterFragment(characterController, EProcessingFragmentType.Physics);
-        
+        characterController.OnEnemyCaptured += HandleOnEnemyCaptured;
+
     } // end method
     
     /// <summary>
@@ -202,6 +206,7 @@ public partial class LevelLoader : Node
     {
         RemoveCharacterControllerInputBindings();
         playerProcessingModule.UnregisterFragment(characterController);
+        characterController.OnEnemyCaptured -= HandleOnEnemyCaptured;
         
     } // end method
     
@@ -320,6 +325,16 @@ public partial class LevelLoader : Node
         inputModule.ToggleAllInputProcessing(false);
         inputModule.ToggleInputProcessing(EInputType.Escape, true);
         characterController.ToggleMovementEnabled(false);
+        
+        // Do a quick calculation to guess the tracker controller's Z-Index order based on character controller target.
+        if ((GetViewport().GetCanvasTransform() * characterController.GlobalPosition).Y >= halfWayPointOfScreen)
+        {
+            trackerController.ZIndex = frontRowZIndex - 1;
+        }
+        else
+        {
+            trackerController.ZIndex = backRowZIndex - 1;
+        }
 
     } // end method
 
@@ -362,6 +377,7 @@ public partial class LevelLoader : Node
         enemyProcessingModule.RegisterFragment(frag, EProcessingFragmentType.Physics);
         frag.OnReadyToDespawn += HandleOnReadyToDespawn;
         frag.OnReadyToDestroy += HandleOnReadyToDespawn;
+        frag.ZIndex = backRowZIndex;
         frag.ToggleMovement(true);
 
     } // end method
@@ -379,6 +395,7 @@ public partial class LevelLoader : Node
         enemyProcessingModule.RegisterFragment(frag, EProcessingFragmentType.Physics);
         frag.OnReadyToDespawn += HandleOnReadyToDespawn;
         frag.OnReadyToDestroy += HandleOnReadyToDespawn;
+        frag.ZIndex = frontRowZIndex;
         frag.ToggleMovement(true);
 
     } // end method
@@ -414,6 +431,24 @@ public partial class LevelLoader : Node
             GD.Print("Victory");
         }
 
+    } // end method
+
+    /// <summary>
+    /// Handles the OnEnemyCaptured event sent by the character controller.
+    /// </summary>
+    /// <param name="sender">The object that sent the event signal</param>
+    /// <param name="enemyZIndex">The Z Index of the object to be captured</param>
+    private void HandleOnEnemyCaptured(object sender, int enemyZIndex)
+    {
+        if (enemyZIndex == backRowZIndex)
+        {
+            trackerController.ZIndex = backRowZIndex - 1;
+        }
+        else
+        {
+            trackerController.ZIndex = frontRowZIndex - 1;
+        }
+        
     } // end method
     
     #endregion

@@ -4,7 +4,7 @@
 /// And enumerator used to define how depth sorting order should work for the
 /// Depth Sorter Component.
 /// </summary>
-/// <see cref="CDepthSorter"/>
+/// <see cref="CDepthSorterComponent"/>
 public enum EDepthSortingOrder
 {
     BehindAll,

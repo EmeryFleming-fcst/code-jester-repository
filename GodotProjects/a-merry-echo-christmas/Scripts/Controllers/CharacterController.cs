@@ -12,6 +12,12 @@ namespace Chimera.Controllers;
 /// </summary>
 public partial class CharacterController : AMovingActor
 {
+    #region EVENTS
+
+    public event EventHandler<int> OnEnemyCaptured; 
+    
+    #endregion
+    
     #region EXPORT VARIABLES
 
     [Export] private AnimationPlayer animator;
@@ -43,6 +49,7 @@ public partial class CharacterController : AMovingActor
         jumpPressedDelayTimer.Timeout -= HandleOnJumpPressedDelayTimerTimeout;
         areaDetectionDurationTimer.Timeout -= HandleOnAreaDetectionDurationTimerTimeout;
         detectionArea.BodyShapeEntered -= HandleOnBodyShapeEntered;
+        OnEnemyCaptured = null;
         base._ExitTree();
         
     } // end method
@@ -273,6 +280,7 @@ public partial class CharacterController : AMovingActor
         if (subwoofer == null) return;
         
         hasCaughtActor = true;
+        OnEnemyCaptured?.Invoke(this, subwoofer.ZIndex);
         subwoofer.TryKillActor(hairCounterpart);
         
     } // end method

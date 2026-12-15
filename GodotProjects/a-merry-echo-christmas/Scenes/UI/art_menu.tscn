@@ -2,11 +2,9 @@
 
 [ext_resource type="Script" uid="uid://mbfcc3lckaps" path="res://Scripts/UI/ArtMenu.cs" id="1_wu82g"]
 [ext_resource type="Theme" uid="uid://bv0bsem7gwj8r" path="res://Scenes/UI/base_theme.tres" id="2_wu82g"]
-[ext_resource type="Texture2D" uid="uid://d1iir3tjv75b0" path="res://Assets/DELETELATER/6b1da446804fe_og.jpg" id="3_ahfdf"]
 
 [node name="ArtMenu" type="CanvasLayer" unique_id=1558052985 node_paths=PackedStringArray("artTexture", "commissionerName", "artistName", "closeBtn")]
 process_mode = 3
-visible = false
 script = ExtResource("1_wu82g")
 artTexture = NodePath("ParentNode/VBoxContainer/ImageRectangle")
 commissionerName = NodePath("ParentNode/VBoxContainer/HBoxContainer/Commissioner")
@@ -61,7 +59,6 @@ grow_vertical = 2
 texture_filter = 2
 custom_minimum_size = Vector2(400, 225)
 layout_mode = 2
-texture = ExtResource("3_ahfdf")
 expand_mode = 1
 stretch_mode = 5
 
