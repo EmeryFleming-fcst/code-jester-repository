@@ -27,7 +27,7 @@ public partial class ArtMenu : CanvasLayer
     [Export] private TextureRect artTexture;
     [Export] private Label commissionerName;
     [Export] private Label artistName;
-    [Export] private Button closeBtn;
+    [Export] private TextureButton returnBtn;
 
     #endregion
     
@@ -36,7 +36,7 @@ public partial class ArtMenu : CanvasLayer
     /// <inheritdoc/>
     public override void _Ready()
     {
-        closeBtn.Pressed += HandleOnCloseButtonPressed;
+        returnBtn.Pressed += HandleOnReturnButtonPressed;
         SetArtworkInformation("Narukane");
         
         base._Ready();
@@ -46,7 +46,7 @@ public partial class ArtMenu : CanvasLayer
     /// <inheritdoc/>
     public override void _ExitTree()
     {
-        closeBtn.Pressed -= HandleOnCloseButtonPressed;
+        returnBtn.Pressed -= HandleOnReturnButtonPressed;
         OnReadyToClose = null;
         
         base._ExitTree();
@@ -81,7 +81,7 @@ public partial class ArtMenu : CanvasLayer
     /// <summary>
     /// Handler for when the button pressed event is fired by close button.
     /// </summary>
-    private void HandleOnCloseButtonPressed()
+    private void HandleOnReturnButtonPressed()
     {
         OnReadyToClose?.Invoke(this, EventArgs.Empty);
         

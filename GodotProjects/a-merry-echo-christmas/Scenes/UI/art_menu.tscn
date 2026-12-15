@@ -2,81 +2,115 @@
 
 [ext_resource type="Script" uid="uid://mbfcc3lckaps" path="res://Scripts/UI/ArtMenu.cs" id="1_wu82g"]
 [ext_resource type="Theme" uid="uid://bv0bsem7gwj8r" path="res://Scenes/UI/base_theme.tres" id="2_wu82g"]
+[ext_resource type="Texture2D" uid="uid://birly1ckq0fkl" path="res://Assets/User Interface/Gallery/box.png" id="3_ahfdf"]
+[ext_resource type="Texture2D" uid="uid://d1iir3tjv75b0" path="res://Assets/DELETELATER/6b1da446804fe_og.jpg" id="3_wu82g"]
+[ext_resource type="Texture2D" uid="uid://bgd141ureggud" path="res://Assets/User Interface/Return.png" id="5_mgijk"]
 
-[node name="ArtMenu" type="CanvasLayer" unique_id=1558052985 node_paths=PackedStringArray("artTexture", "commissionerName", "artistName", "closeBtn")]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n1vyy"]
+texture = ExtResource("3_ahfdf")
+
+[sub_resource type="LabelSettings" id="LabelSettings_n1vyy"]
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_4sf2g"]
+font_size = 20
+
+[node name="ArtMenu" type="CanvasLayer" unique_id=1558052985 node_paths=PackedStringArray("artTexture", "commissionerName", "artistName", "returnBtn")]
 process_mode = 3
 script = ExtResource("1_wu82g")
-artTexture = NodePath("ParentNode/VBoxContainer/ImageRectangle")
-commissionerName = NodePath("ParentNode/VBoxContainer/HBoxContainer/Commissioner")
-artistName = NodePath("ParentNode/VBoxContainer/HBoxContainer/Artist")
-closeBtn = NodePath("ParentNode/VBoxContainer/Exit")
+artTexture = NodePath("ParentNode/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/ImageRectangle")
+commissionerName = NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainerComm/Commissioner Label")
+artistName = NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainerArt/Artist Label")
+returnBtn = NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainerReturn/Return Button")
 
 [node name="ParentNode" type="Control" parent="." unique_id=310425187]
 layout_mode = 3
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_wu82g")
 
 [node name="BackgroundPanel" type="Panel" parent="ParentNode" unique_id=2023413081]
-custom_minimum_size = Vector2(600, 320)
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="ParentNode" unique_id=512177308]
+[node name="MarginContainer" type="MarginContainer" parent="ParentNode" unique_id=1630768253]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -6.5
+offset_bottom = 6.5
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
 
-[node name="ImageRectangle" type="TextureRect" parent="ParentNode/VBoxContainer" unique_id=1797754254]
+[node name="VBoxContainer" type="VBoxContainer" parent="ParentNode/MarginContainer" unique_id=512177308]
+custom_maximum_size = Vector2(-1, 340)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PanelContainer" type="PanelContainer" parent="ParentNode/MarginContainer/VBoxContainer" unique_id=1122546497]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxTexture_n1vyy")
+
+[node name="MarginContainer" type="MarginContainer" parent="ParentNode/MarginContainer/VBoxContainer/PanelContainer" unique_id=1573604100]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="ImageRectangle" type="TextureRect" parent="ParentNode/MarginContainer/VBoxContainer/PanelContainer/MarginContainer" unique_id=1797754254]
 texture_filter = 2
 custom_minimum_size = Vector2(400, 225)
 layout_mode = 2
+texture = ExtResource("3_wu82g")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="HBoxContainer" type="HBoxContainer" parent="ParentNode/VBoxContainer" unique_id=1981087262]
+[node name="HBoxContainerComm" type="HBoxContainer" parent="ParentNode/MarginContainer/VBoxContainer" unique_id=1981087262]
+propagate_maximum_size = false
 layout_mode = 2
 theme_override_constants/separation = 140
 
-[node name="Commissioner" type="Label" parent="ParentNode/VBoxContainer/HBoxContainer" unique_id=1197702946]
-custom_minimum_size = Vector2(100, 0)
+[node name="Commissioner Label" type="Label" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainerComm" unique_id=953972995]
 layout_mode = 2
-offset_transform_enabled = true
-text = "Placeholder"
+text = "Commissioner: "
+label_settings = SubResource("LabelSettings_n1vyy")
 
-[node name="Artist" type="Label" parent="ParentNode/VBoxContainer/HBoxContainer" unique_id=886091892]
+[node name="HBoxContainerArt" type="HBoxContainer" parent="ParentNode/MarginContainer/VBoxContainer" unique_id=1252454350]
+propagate_maximum_size = false
 layout_mode = 2
-text = "Placeholder"
+theme_override_constants/separation = 140
 
-[node name="Exit" type="Button" parent="ParentNode/VBoxContainer" unique_id=565879785]
+[node name="Artist Label" type="Label" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainerArt" unique_id=1440698853]
 layout_mode = 2
-size_flags_horizontal = 0
-text = "Return to Game"
+text = "Artist: "
+label_settings = SubResource("LabelSettings_4sf2g")
+
+[node name="HBoxContainerReturn" type="HBoxContainer" parent="ParentNode/MarginContainer/VBoxContainer" unique_id=898364277]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+theme_override_constants/separation = 140
+alignment = 2
+
+[node name="Return Button" type="TextureButton" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainerReturn" unique_id=294273173]
+custom_maximum_size = Vector2(150, 48)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+texture_normal = ExtResource("5_mgijk")
+stretch_mode = 5
