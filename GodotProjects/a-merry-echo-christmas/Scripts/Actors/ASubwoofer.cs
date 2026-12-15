@@ -23,6 +23,7 @@ public partial class ASubwoofer : FPoolableActorFragment
     [Export] private AnimationPlayer baseAnimationPlayer;
     [Export] private AnimationPlayer shadowAnimationPlayer;
     [Export] private VisibleOnScreenNotifier2D visibleOnScreenNotifier2D;
+    [Export] private string giftCode;
 
     #endregion
     
@@ -95,6 +96,16 @@ public partial class ASubwoofer : FPoolableActorFragment
         movementModule.Move(movementDirection, delta);
         
     } // end method
+
+    /// <summary>
+    /// Gets a unique identifier associated with this actor.
+    /// </summary>
+    /// <returns>A string identifier associated with the actor</returns>
+    public string GetIdenitifer()
+    {
+        return giftCode;
+        
+    } // end method
     
     #endregion
     
@@ -146,8 +157,8 @@ public partial class ASubwoofer : FPoolableActorFragment
     {
         trackerController.OnTrackToTargetStartReturning -= HandleOnTrackToTargetStartReturning;
         trackerController.OnTrackToTargetCompleted -= HandleOnTrackToTargetCompleted;
-        OnReadyToDestroy?.Invoke(this, EventArgs.Empty);
         IsReadyForDeletion = true;
+        OnReadyToDestroy?.Invoke(this, EventArgs.Empty);
         ownerObjectPool.ReturnPoolableFragment(this);
         
     } // end method

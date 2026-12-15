@@ -131,6 +131,16 @@ public abstract partial class AMovingActor : AActor, IProcessingFragment
         movementDirection = moveDirection;
         
     } // end method
+
+    /// <summary>
+    /// Sets the movement speed of the moving actor.
+    /// </summary>
+    /// <param name="moveSpeed">The new movement speed of the actor</param>
+    public void SetMovementSpeed(float moveSpeed)
+    {
+        movementModule.SetMovementSpeedOfAllFragments(moveSpeed);
+        
+    } // end method
     
     #endregion
     

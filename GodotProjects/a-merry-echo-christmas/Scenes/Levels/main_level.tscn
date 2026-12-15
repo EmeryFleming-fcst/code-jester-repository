@@ -8,14 +8,19 @@
 [ext_resource type="PackedScene" uid="uid://dsaymalww8fr6" path="res://Scenes/Controllers/tracker_controller.tscn" id="6_hmlj4"]
 [ext_resource type="Script" uid="uid://btmvfstausisw" path="res://Scripts/Modules/Processing/MProcessingModule.cs" id="7_24ccb"]
 [ext_resource type="PackedScene" uid="uid://dk83msdjgowxr" path="res://Scenes/UI/pause_menu.tscn" id="8_tf6wi"]
+[ext_resource type="PackedScene" uid="uid://chxtm5s352ql3" path="res://Scenes/UI/art_menu.tscn" id="9_5bh32"]
+[ext_resource type="PackedScene" uid="uid://cc388e30uiqxc" path="res://Scenes/UI/victory_menu.tscn" id="10_tf6wi"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_n1vyy"]
 
-[node name="MainLevel" type="Node2D" unique_id=43076958 node_paths=PackedStringArray("backgroundParentNode", "inputModule", "playerProcessingModule", "enemyProcessingModule", "rightActorSpawningModule", "leftActorSpawningModule", "characterController", "trackerController", "pauseMenu")]
+[node name="MainLevel" type="Node2D" unique_id=43076958 node_paths=PackedStringArray("backgroundParentNode", "inputModule", "playerProcessingModule", "enemyProcessingModule", "rightActorSpawningModule", "leftActorSpawningModule", "characterController", "trackerController", "pauseMenu", "artMenu", "victoryMenu")]
 script = ExtResource("1_o3eya")
 backgroundParentNode = NodePath("Level/Background")
 actorSpawnDelay = 5.0
 spawnerCount = 2
+backRowZIndex = 10
+frontRowZIndex = 15
+movementSpeed = 100.0
 inputModule = NodePath("Modules/MInputModule")
 playerProcessingModule = NodePath("Modules/PlayerProcessor")
 enemyProcessingModule = NodePath("Modules/EnemyProcessor")
@@ -24,6 +29,8 @@ leftActorSpawningModule = NodePath("Entities/SubwooferActors/SubwooferSpawnerLef
 characterController = NodePath("Entities/Actors/CharacterController")
 trackerController = NodePath("Entities/SubwooferActors/TrackerController")
 pauseMenu = NodePath("Menus/PauseMenu")
+artMenu = NodePath("Menus/ArtMenu")
+victoryMenu = NodePath("Menus/VictoryMenu")
 
 [node name="Level" type="Node2D" parent="." unique_id=974825904]
 
@@ -102,3 +109,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="PauseMenu" parent="Menus" unique_id=1558052985 instance=ExtResource("8_tf6wi")]
+
+[node name="ArtMenu" parent="Menus" unique_id=540155030 instance=ExtResource("9_5bh32")]
+
+[node name="VictoryMenu" parent="Menus" unique_id=356227898 instance=ExtResource("10_tf6wi")]

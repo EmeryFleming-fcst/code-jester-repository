@@ -28,6 +28,9 @@ public partial class ArtMenu : CanvasLayer
     [Export] private Label commissionerName;
     [Export] private Label artistName;
     [Export] private TextureButton returnBtn;
+    [Export] private AnimationPlayer presentAnimationPlayer;
+    [Export] private AnimationPlayer artworkAnimationPlayer;
+    [Export] private AnimationPlayer buttonAnimationPlayer;
 
     #endregion
     
@@ -37,7 +40,11 @@ public partial class ArtMenu : CanvasLayer
     public override void _Ready()
     {
         returnBtn.Pressed += HandleOnReturnButtonPressed;
-        SetArtworkInformation("Narukane");
+        presentAnimationPlayer.AnimationFinished += HandleOnAnimationFinished;
+        buttonAnimationPlayer.AnimationFinished += HandleOnReturnButtonAnimationFinished;
+        
+        SetArtworkInformation("Jem");
+        LoadArtworkDisplay();
         
         base._Ready();
         
@@ -47,6 +54,8 @@ public partial class ArtMenu : CanvasLayer
     public override void _ExitTree()
     {
         returnBtn.Pressed -= HandleOnReturnButtonPressed;
+        presentAnimationPlayer.AnimationFinished -= HandleOnAnimationFinished;
+        buttonAnimationPlayer.AnimationFinished -= HandleOnReturnButtonAnimationFinished;
         OnReadyToClose = null;
         
         base._ExitTree();
@@ -73,6 +82,17 @@ public partial class ArtMenu : CanvasLayer
         artistName.Text = ArtistSuffix + data.ArtistName;
 
     } // end method
+
+    /// <summary>
+    /// Handles the loading of the artwork display.
+    /// </summary>
+    public void LoadArtworkDisplay()
+    {
+        presentAnimationPlayer.Stop();
+        artworkAnimationPlayer.Stop();
+        presentAnimationPlayer.Play(AnimationStatics.CLOSE_GIFT);
+        
+    } // end method
     
     #endregion
     
@@ -83,7 +103,32 @@ public partial class ArtMenu : CanvasLayer
     /// </summary>
     private void HandleOnReturnButtonPressed()
     {
+        buttonAnimationPlayer.Play(AnimationStatics.BUTTONPRESSED);
+        
+    } // end method
+    
+    /// <summary>
+    /// Handles the OnAnimationFinished event sent by the animation player. This is meant to chain
+    /// animations together.
+    /// </summary>
+    /// <param name="animationName">The name of the previous animation</param>
+    private void HandleOnAnimationFinished(StringName animationName)
+    {
+        if (!animationName.Equals(AnimationStatics.CLOSE_GIFT)) return;
+
+        presentAnimationPlayer.Play(AnimationStatics.OPEN_GIFT);
+        artworkAnimationPlayer.Play(AnimationStatics.FADE_IN);
+        
+    } // end method
+
+    /// <summary>
+    /// Handles the OnAnimationFinished event sent by the animation player.
+    /// </summary>
+    /// <param name="animationName">The name of the previous animation</param>
+    private void HandleOnReturnButtonAnimationFinished(StringName animationName)
+    {
         OnReadyToClose?.Invoke(this, EventArgs.Empty);
+        buttonAnimationPlayer.Stop();
         
     } // end method
     

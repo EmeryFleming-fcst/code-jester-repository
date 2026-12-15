@@ -13,14 +13,95 @@ public static class ArtworkStatics
     private static readonly Dictionary<string, ArtworkData> ArtworkDatabase = new()
     {
         {
-            "Narukane",
+            "Cheetah",
+            new ArtworkData // TODO
+            {
+                ArtWorkTexture = GD.Load<Texture2D>("res://Assets/DELETELATER/6b1da446804fe_og.jpg"),
+                CommissionerName = "CheetahDude",
+                ArtistName = "Pipi"
+            }
+        },
+        {
+            "Cixia",
+            new ArtworkData
+            {
+                ArtWorkTexture = GD.Load<Texture2D>("res://Assets/Gifts/cixevyn_volts_gift_by_genie.jpg"),
+                CommissionerName = "Cixia",
+                ArtistName = "Genie"
+            }
+        },
+        {
+            "Doom",
+            new ArtworkData // TODO
+            {
+                ArtWorkTexture = GD.Load<Texture2D>("res://Assets/DELETELATER/6b1da446804fe_og.jpg"),
+                CommissionerName = "Doomturkey",
+                ArtistName = "Pipi"
+            }
+        },
+        {
+            "Hunter",
+            new ArtworkData
+            {
+                ArtWorkTexture = GD.Load<Texture2D>("res://Assets/Gifts/WeaponHunterX.jpg"),
+                CommissionerName = "WeaponHunterX",
+                ArtistName = "WeaponHunterX"
+            }
+        },
+        {
+            "Jem",
+            new ArtworkData
+            {
+                ArtWorkTexture = GD.Load<Texture2D>("res://Assets/Gifts/44jem44_AND_NushiSushi_gift_by_Haniriko.png"),
+                CommissionerName = "44jem44 and NushiSushi",
+                ArtistName = "Haniriko"
+            }
+        },
+        {
+            "Nushi",
+            new ArtworkData
+            {
+                ArtWorkTexture = GD.Load<Texture2D>("res://Assets/Gifts/44jem44_AND_NushiSushi_gift_by_Haniriko.png"),
+                CommissionerName = "NushiSushi and 44jem44",
+                ArtistName = "Haniriko"
+            }
+        },
+        {
+            "Orange", // TODO
             new ArtworkData
             {
                 ArtWorkTexture = GD.Load<Texture2D>("res://Assets/DELETELATER/6b1da446804fe_og.jpg"),
-                CommissionerName = "Narukane",
+                CommissionerName = "Orange",
                 ArtistName = "Pipi"
             }
-        }
+        },
+        {
+            "Perpetual", // TODO
+            new ArtworkData
+            {
+                ArtWorkTexture = GD.Load<Texture2D>("res://Assets/DELETELATER/6b1da446804fe_og.jpg"),
+                CommissionerName = "PerpetualFlaw",
+                ArtistName = "Pipi"
+            }
+        },
+        {
+            "Ryzen",
+            new ArtworkData
+            {
+                ArtWorkTexture = GD.Load<Texture2D>("res://Assets/Gifts/ryzen_gift_by_ZinniaFloof.png"),
+                CommissionerName = "Ryzen",
+                ArtistName = "ZinniaFloof"
+            }
+        },
+        {
+            "Platy",
+            new ArtworkData
+            {
+                ArtWorkTexture = GD.Load<Texture2D>("res://Assets/Gifts/platypustom_gift_by_mame.jpg"),
+                CommissionerName = "Platyplustom",
+                ArtistName = "Mame"
+            }
+        },
     };
     
     #endregion

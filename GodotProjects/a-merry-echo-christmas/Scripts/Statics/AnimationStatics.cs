@@ -12,4 +12,9 @@ public static class AnimationStatics
     /* UI Animation Statics */
     public const string BUTTONPRESSED = "ButtonPressed";
     
+    /* ArtMenu Animation Statics */
+    public const string FADE_IN = "FadeIn";
+    public const string OPEN_GIFT = "OpenGift";
+    public const string CLOSE_GIFT = "ClosedGift";
+
 } // end class

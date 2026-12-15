@@ -1,4 +1,5 @@
 using System;
+using Chimera.Actors;
 using Godot;
 using Chimera.Animations;
 using Chimera.Controllers;
@@ -10,7 +11,6 @@ using Chimera.Modules.Spawning;
 
 /// <summary>
 /// The glue class for the MainLevel of AMerryEchoChristmas.
-/// TODO: Maybe remove binding HandleTrackerOnTrackToTargetCompleted
 /// </summary>
 public partial class LevelLoader : Node
 {
@@ -18,8 +18,16 @@ public partial class LevelLoader : Node
     
     private static readonly PackedScene[] EnemyActors =
     [
-        GD.Load<PackedScene>("res://Scenes/Actors/NPCs/npc_actor.tscn"),
-        GD.Load<PackedScene>("res://Scenes/Actors/NPCs/npc_actor.tscn")
+        GD.Load<PackedScene>("res://Scenes/Actors/NPCs/cheetah.tscn"),
+        GD.Load<PackedScene>("res://Scenes/Actors/NPCs/cixia.tscn"),
+        GD.Load<PackedScene>("res://Scenes/Actors/NPCs/doom.tscn"),
+        GD.Load<PackedScene>("res://Scenes/Actors/NPCs/hunter.tscn"),
+        GD.Load<PackedScene>("res://Scenes/Actors/NPCs/jem.tscn"),
+        GD.Load<PackedScene>("res://Scenes/Actors/NPCs/nushi.tscn"),
+        GD.Load<PackedScene>("res://Scenes/Actors/NPCs/orange.tscn"),
+        GD.Load<PackedScene>("res://Scenes/Actors/NPCs/perpetual.tscn"),
+        GD.Load<PackedScene>("res://Scenes/Actors/NPCs/platypustom.tscn"),
+        GD.Load<PackedScene>("res://Scenes/Actors/NPCs/ryzen.tscn"),
     ];
     
     #endregion
@@ -38,6 +46,7 @@ public partial class LevelLoader : Node
     [Export] private int spawnerCount;
     [Export] private int backRowZIndex;
     [Export] private int frontRowZIndex;
+    [Export] private float movementSpeed;
 
     [ExportCategory("Scene Modules")] 
     [Export] private MInputModule inputModule;
@@ -50,6 +59,13 @@ public partial class LevelLoader : Node
 
     [ExportCategory("UI Nodes")] 
     [Export] private PauseMenu pauseMenu;
+    [Export] private ArtMenu artMenu;
+    [Export] private VictoryMenu victoryMenu;
+    
+    /// <summary>
+    /// TODO: Add Long Part of Hair
+    /// TODO: Get Gallery Unlock set up
+    /// </summary>
 
     #endregion
     
@@ -57,6 +73,8 @@ public partial class LevelLoader : Node
 
     private CAnimatorComponent backgroundAnimatorComponent;
     private float halfWayPointOfScreen;
+    private bool isInArtMenu;
+    private bool isVictory;
     
     #endregion
     
@@ -73,6 +91,8 @@ public partial class LevelLoader : Node
         
         // Initialize menus.
         InitializePauseMenu();
+        InitializeArtMenu();
+        InitializeVictoryMenu();
         
         // Initialize the different controllers.
         InitializeCharacterController();
@@ -97,6 +117,8 @@ public partial class LevelLoader : Node
         DisablePlayerProcessor();
         
         UninitializePauseMenu();
+        UninitializeArtMenu();
+        UninitializeVictoryMenu();
         UninitializeTrackerController();
         UninitializeCharacterController();
         UninitializeUniversalInputs();
@@ -189,6 +211,27 @@ public partial class LevelLoader : Node
     {
         pauseMenu.OnYesPressed += HandleOnPauseMenuYesPressed;
         pauseMenu.OnNoPressed += HandleOnPauseMenuNoPressed;
+        pauseMenu.SetVisible(false);
+
+    } // end method
+
+    /// <summary>
+    /// Initializes that art menu. Subscribes to the events. Sets visibility.
+    /// </summary>
+    private void InitializeArtMenu()
+    {
+        artMenu.OnReadyToClose += HandleArtMenuOnReadyToClose;
+        artMenu.SetVisible(false);
+
+    } // end method
+
+    /// <summary>
+    /// Initializes the victory menu. Subscribes to the events. Sets visibility.
+    /// </summary>
+    private void InitializeVictoryMenu()
+    {
+        victoryMenu.OnReadyToReturnToMainMenu += HandleOnReadyToReturnToMainMenu;
+        victoryMenu.SetVisible(false);
 
     } // end method
     
@@ -253,6 +296,23 @@ public partial class LevelLoader : Node
 
     } // end method
 
+    /// <summary>
+    /// Uninitializes the art menu. Unsubscribes to the events.
+    /// </summary>
+    private void UninitializeArtMenu()
+    {
+        artMenu.OnReadyToClose -= HandleArtMenuOnReadyToClose;
+        
+    } // end method
+
+    /// <summary>
+    /// Uninitializes the victory menu. Unsubscribes from the events.
+    /// </summary>
+    private void UninitializeVictoryMenu()
+    {
+        victoryMenu.OnReadyToReturnToMainMenu -= HandleOnReadyToReturnToMainMenu;
+
+    } // end method
     
     #endregion
     
@@ -286,6 +346,27 @@ public partial class LevelLoader : Node
         enemyProcessingModule.SetProcessingMode(EProcessingModuleMode.PausableProcessing);
         
     } // end method
+
+    /// <summary>
+    /// Enables the art menu.
+    /// </summary>
+    /// <param name="identifier">The identifier of the art to be loaded</param>
+    private void EnableArtMenu(string identifier)
+    {
+        // Pausing
+        GetTree().SetPause(true);
+        DisableEnemyProcessor();
+        DisablePlayerProcessor();
+        inputModule.ToggleAllInputProcessing(false);
+        inputModule.ToggleInputProcessing(EInputType.Escape, true);
+        
+        // Art menu configuration
+        isInArtMenu = true;
+        artMenu.SetArtworkInformation(identifier);
+        artMenu.SetVisible(true);
+        artMenu.LoadArtworkDisplay();
+
+    } // end method
     
     #endregion
     
@@ -316,6 +397,34 @@ public partial class LevelLoader : Node
     {
         playerProcessingModule.EnablePhysicsProcessing(false);
          
+    } // end method
+
+    /// <summary>
+    /// Disables the art menu.
+    /// </summary>
+    private void DisableArtMenu()
+    {
+        isInArtMenu = false;
+        
+        artMenu.SetVisible(false);
+
+        if (spawnerCount == 0)
+        {
+            isVictory = true;
+            HandleVictory();
+            
+            // Return to avoid unpausing.
+            return;
+        }
+        
+        // Unpause
+        pauseMenu.SetVisible(false);
+        GetTree().SetPause(false);
+        EnableEnemyProcessor();
+        EnablePlayerProcessor();
+        inputModule.ToggleAllInputProcessing(true);
+
+        
     } // end method
     
     #endregion
@@ -348,12 +457,20 @@ public partial class LevelLoader : Node
 
     /// <summary>
     /// Handler for escape being pressed.
-    /// TODO
     /// </summary>
     /// <param name="sender">The object that sent the event signal</param>
     /// <param name="args">The arguments passed by the event signal</param>
     private void HandleOnEscapePressed(object sender, EventArgs args)
     {
+        // Ignore escape attempts when the game is won to prevent unwanted menu closing actions.
+        if (isVictory) return;
+        
+        if (isInArtMenu)
+        {
+            DisableArtMenu();
+            return;
+        }
+        
         if (GetTree().Paused)
         {
             pauseMenu.SetVisible(false);
@@ -400,8 +517,9 @@ public partial class LevelLoader : Node
         if (frag == null) return;
         enemyProcessingModule.RegisterFragment(frag, EProcessingFragmentType.Physics);
         frag.OnReadyToDespawn += HandleOnReadyToDespawn;
-        frag.OnReadyToDestroy += HandleOnReadyToDespawn;
+        frag.OnReadyToDestroy += HandleOnReadyToDestroy;
         frag.ZIndex = backRowZIndex;
+        frag.SetMovementSpeed(movementSpeed);
         frag.ToggleMovement(true);
 
     } // end method
@@ -418,8 +536,9 @@ public partial class LevelLoader : Node
         if (frag == null) return;
         enemyProcessingModule.RegisterFragment(frag, EProcessingFragmentType.Physics);
         frag.OnReadyToDespawn += HandleOnReadyToDespawn;
-        frag.OnReadyToDestroy += HandleOnReadyToDespawn;
+        frag.OnReadyToDestroy += HandleOnReadyToDestroy;
         frag.ZIndex = frontRowZIndex;
+        frag.SetMovementSpeed(movementSpeed);
         frag.ToggleMovement(true);
 
     } // end method
@@ -441,20 +560,37 @@ public partial class LevelLoader : Node
     } // end method
 
     /// <summary>
+    /// Handler for OnReadyToDestroy being sent from a FPoolableActorFragment.
+    /// </summary>
+    /// <param name="sender">The object that fired the event signal</param>
+    /// <param name="args">The arguments passed by the sender</param>
+    private void HandleOnReadyToDestroy(object sender, EventArgs args)
+    {
+        FPoolableActorFragment frag = sender as FPoolableActorFragment;
+        if (frag == null) return;
+        frag.ToggleMovement(false);
+        enemyProcessingModule.UnregisterFragment(frag);
+        frag.OnReadyToDespawn -= HandleOnReadyToDespawn;
+        frag.OnReadyToDestroy -= HandleOnReadyToDespawn;
+        
+        GD.Print("Called here");
+        // Handle Destruction
+        if (frag.IsReadyForDeletion)
+        {
+            EnableArtMenu((frag as ASubwoofer)?.GetIdenitifer());
+        }
+        
+    } // end method
+
+    /// <summary>
     /// Handler for the OnSpawningCompleted event sent by the SpawningModule.
-    /// TODO
     /// </summary>
     /// <param name="sender">The object that sent the event signal</param>
     /// <param name="args">The arguments passed by the sender</param>
     private void HandleOnSpawningCompleted(object sender, EventArgs args)
     {
         spawnerCount--;
-
-        if (spawnerCount == 0)
-        {
-            GD.Print("Victory");
-        }
-
+        
     } // end method
 
     /// <summary>
@@ -494,6 +630,28 @@ public partial class LevelLoader : Node
     private void HandleOnPauseMenuNoPressed(object sender, EventArgs args)
     {
         HandleOnEscapePressed(sender, args);
+        
+    } // end method
+
+    /// <summary>
+    /// Handler for the OnReadyToClose event sent by the art menu.
+    /// </summary>
+    /// <param name="sender">The object that sent the event signal</param>
+    /// <param name="args">The arguments passed by the sender</param>
+    private void HandleArtMenuOnReadyToClose(object sender, EventArgs args)
+    {
+        DisableArtMenu();
+        
+    } // end method
+
+    /// <summary>
+    /// Handler for the OnReadyToReturnToMainMenu event sent by the victory menu.
+    /// </summary>
+    /// <param name="sender">The object that sent the vent signal</param>
+    /// <param name="args">The arguments passed by the sender</param>
+    private void HandleOnReadyToReturnToMainMenu(object sender, EventArgs args)
+    {
+        OnReadyToReturnToMainMenu?.Invoke(this, EventArgs.Empty);
         
     } // end method
     
@@ -550,6 +708,16 @@ public partial class LevelLoader : Node
             characterController.HandleMovementInputReleased);
         inputModule.UnSubscribeToInputEvent(EInputType.Jump, EInputExecutionType.InputPressed,
             characterController.HandleOnJumpPressed);
+        
+    } // end method
+
+    /// <summary>
+    /// Handles the cleanup after victory has been met.
+    /// </summary>
+    private void HandleVictory()
+    {
+        victoryMenu.SetVisible(true);
+        inputModule.ToggleInputProcessing(EInputType.Escape, false);
         
     } // end method
     

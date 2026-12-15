@@ -64,7 +64,7 @@ areaDetectionDurationTimer = NodePath("Timers/TimeActive")
 baseSprite = NodePath("TargetingSprite")
 movementModule = NodePath("MovementModule")
 processingFragmentType = 1
-movementSpeed = 100.0
+movementSpeed = 75.0
 
 [node name="MovementModule" type="Node" parent="." unique_id=329017991]
 script = ExtResource("2_w523y")

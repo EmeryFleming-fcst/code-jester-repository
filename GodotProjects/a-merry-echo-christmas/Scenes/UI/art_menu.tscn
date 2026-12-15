@@ -4,24 +4,221 @@
 [ext_resource type="Theme" uid="uid://bv0bsem7gwj8r" path="res://Scenes/UI/base_theme.tres" id="2_wu82g"]
 [ext_resource type="Texture2D" uid="uid://birly1ckq0fkl" path="res://Assets/User Interface/Gallery/box.png" id="3_ahfdf"]
 [ext_resource type="Texture2D" uid="uid://d1iir3tjv75b0" path="res://Assets/DELETELATER/6b1da446804fe_og.jpg" id="3_wu82g"]
+[ext_resource type="Texture2D" uid="uid://t3drj8en0tnq" path="res://Assets/Gift Animation/Closed/GifClosed2.png" id="4_sq1k3"]
 [ext_resource type="Texture2D" uid="uid://bgd141ureggud" path="res://Assets/User Interface/Return.png" id="5_mgijk"]
+[ext_resource type="Texture2D" uid="uid://bt5kgv2yknp61" path="res://Assets/Gift Animation/Closed/GifClosed3.png" id="5_yifgi"]
+[ext_resource type="Texture2D" uid="uid://bo6pbekaurjas" path="res://Assets/Gift Animation/Closed/GifClosed4.png" id="6_a4q5u"]
+[ext_resource type="Texture2D" uid="uid://c58mc41qmrdgh" path="res://Assets/Gift Animation/Open/GifOpen1.png" id="7_cidu4"]
+[ext_resource type="Texture2D" uid="uid://1tsocjvvtpv6" path="res://Assets/Gift Animation/Closed/GifClosed1.png" id="7_tkg0a"]
+[ext_resource type="Texture2D" uid="uid://d32un035oxv1j" path="res://Assets/Gift Animation/Open/GifOpen2.png" id="8_njggw"]
+[ext_resource type="Texture2D" uid="uid://t76atcp8lhnv" path="res://Assets/Gift Animation/Open/GifOpen3.png" id="9_ahutx"]
+[ext_resource type="Texture2D" uid="uid://ch0xyyp34oi37" path="res://Assets/Gift Animation/Open/GifOpen4.png" id="10_obt5h"]
+[ext_resource type="Texture2D" uid="uid://xavscg1kygxc" path="res://Assets/User Interface/Return2.png" id="14_njggw"]
+[ext_resource type="Texture2D" uid="uid://bwdobysdet4jb" path="res://Assets/User Interface/Return3.png" id="15_ahutx"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ahutx"]
+
+[sub_resource type="Animation" id="Animation_5q3cb"]
+resource_name = "ClosedGift"
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("7_tkg0a"), ExtResource("4_sq1k3"), ExtResource("5_yifgi"), ExtResource("6_a4q5u")]
+}
+
+[sub_resource type="Animation" id="Animation_2cbgy"]
+resource_name = "OpenGift"
+loop_mode = 1
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("7_cidu4"), ExtResource("8_njggw"), ExtResource("9_ahutx"), ExtResource("10_obt5h")]
+}
+
+[sub_resource type="Animation" id="Animation_4s6cj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("7_tkg0a")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_njggw"]
+_data = {
+&"ClosedGift": SubResource("Animation_5q3cb"),
+&"OpenGift": SubResource("Animation_2cbgy"),
+&"RESET": SubResource("Animation_4s6cj")
+}
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n1vyy"]
 texture = ExtResource("3_ahfdf")
 
 [sub_resource type="LabelSettings" id="LabelSettings_n1vyy"]
-font_size = 20
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 3
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(2, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_4sf2g"]
-font_size = 20
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 3
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(2, 1)
 
-[node name="ArtMenu" type="CanvasLayer" unique_id=1558052985 node_paths=PackedStringArray("artTexture", "commissionerName", "artistName", "returnBtn")]
+[sub_resource type="Animation" id="Animation_tkg0a"]
+resource_name = "FadeIn"
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(4, 3.8637438),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_cidu4"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate:r")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate:g")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:modulate:b")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ahutx"]
+_data = {
+&"FadeIn": SubResource("Animation_tkg0a"),
+&"RESET": SubResource("Animation_cidu4")
+}
+
+[sub_resource type="Animation" id="Animation_obt5h"]
+resource_name = "ButtonPressed"
+step = 0.33333334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer/HBoxContainerReturn/Return Button:texture_normal")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.33333334, 0.6666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("5_mgijk"), ExtResource("14_njggw"), ExtResource("15_ahutx")]
+}
+
+[sub_resource type="Animation" id="Animation_bvnj2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer/HBoxContainerReturn/Return Button:texture_normal")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("5_mgijk")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6xopa"]
+_data = {
+&"ButtonPressed": SubResource("Animation_obt5h"),
+&"RESET": SubResource("Animation_bvnj2")
+}
+
+[node name="ArtMenu" type="CanvasLayer" unique_id=1558052985 node_paths=PackedStringArray("artTexture", "commissionerName", "artistName", "returnBtn", "presentAnimationPlayer", "artworkAnimationPlayer", "buttonAnimationPlayer")]
 process_mode = 3
+visible = false
 script = ExtResource("1_wu82g")
 artTexture = NodePath("ParentNode/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/ImageRectangle")
 commissionerName = NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainerComm/Commissioner Label")
 artistName = NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainerArt/Artist Label")
 returnBtn = NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainerReturn/Return Button")
+presentAnimationPlayer = NodePath("ParentNode/TextureRect/TextureRectAnimationPlayer")
+artworkAnimationPlayer = NodePath("ParentNode/MarginContainerAnimationPlayer")
+buttonAnimationPlayer = NodePath("ParentNode/ButtonAnimator")
 
 [node name="ParentNode" type="Control" parent="." unique_id=310425187]
 layout_mode = 3
@@ -40,7 +237,21 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="TextureRect" type="TextureRect" parent="ParentNode" unique_id=1247043896]
+material = SubResource("CanvasItemMaterial_ahutx")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_tkg0a")
+
+[node name="TextureRectAnimationPlayer" type="AnimationPlayer" parent="ParentNode/TextureRect" unique_id=695821834]
+libraries/ = SubResource("AnimationLibrary_njggw")
+
 [node name="MarginContainer" type="MarginContainer" parent="ParentNode" unique_id=1630768253]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -49,15 +260,15 @@ offset_top = -6.5
 offset_bottom = 6.5
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 25
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ParentNode/MarginContainer" unique_id=512177308]
 custom_maximum_size = Vector2(-1, 340)
 layout_mode = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 4
 
 [node name="PanelContainer" type="PanelContainer" parent="ParentNode/MarginContainer/VBoxContainer" unique_id=1122546497]
 layout_mode = 2
@@ -73,8 +284,8 @@ theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
 [node name="ImageRectangle" type="TextureRect" parent="ParentNode/MarginContainer/VBoxContainer/PanelContainer/MarginContainer" unique_id=1797754254]
-texture_filter = 2
-custom_minimum_size = Vector2(400, 225)
+texture_filter = 4
+custom_minimum_size = Vector2(400, 220)
 layout_mode = 2
 texture = ExtResource("3_wu82g")
 expand_mode = 1
@@ -114,3 +325,11 @@ size_flags_horizontal = 8
 size_flags_vertical = 4
 texture_normal = ExtResource("5_mgijk")
 stretch_mode = 5
+
+[node name="MarginContainerAnimationPlayer" type="AnimationPlayer" parent="ParentNode" unique_id=314039716]
+root_node = NodePath("../MarginContainer")
+libraries/ = SubResource("AnimationLibrary_ahutx")
+
+[node name="ButtonAnimator" type="AnimationPlayer" parent="ParentNode" unique_id=784091455]
+root_node = NodePath("../MarginContainer")
+libraries/ = SubResource("AnimationLibrary_6xopa")

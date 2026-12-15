@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using Chimera.Statics;
 
 /// <summary>
 /// A class used for a victory menu containing a return to menu button.
@@ -14,7 +15,8 @@ public partial class VictoryMenu : CanvasLayer
     
     #region EXPORT VARIABLES
 
-    [Export] private Button mainMenuBtn;
+    [Export] private TextureButton mainMenuBtn;
+    [Export] private AnimationPlayer animationPlayer;
 
     #endregion
 
@@ -24,6 +26,7 @@ public partial class VictoryMenu : CanvasLayer
     public override void _Ready()
     {
         mainMenuBtn.Pressed += HandleMainMenuBtnPressed;
+        animationPlayer.AnimationFinished += HandleOnAnimationFinished;
         
         base._Ready();
         
@@ -32,7 +35,8 @@ public partial class VictoryMenu : CanvasLayer
     /// <inheritdoc/>
     public override void _ExitTree()
     {
-        mainMenuBtn.Pressed += HandleMainMenuBtnPressed;
+        mainMenuBtn.Pressed -= HandleMainMenuBtnPressed;
+        animationPlayer.AnimationFinished -= HandleOnAnimationFinished;
         OnReadyToReturnToMainMenu = null;
         base._ExitTree();
         
@@ -48,7 +52,18 @@ public partial class VictoryMenu : CanvasLayer
     /// </summary>
     private void HandleMainMenuBtnPressed()
     {
+        animationPlayer.Play(AnimationStatics.BUTTONPRESSED);
+        
+    } // end method
+
+    /// <summary>
+    /// Handler for the AnimationFinished event fired by the animation player.
+    /// </summary>
+    /// <param name="animationName">The name of the animation</param>
+    private void HandleOnAnimationFinished(StringName animationName)
+    {
         OnReadyToReturnToMainMenu?.Invoke(this, EventArgs.Empty);
+        animationPlayer.Stop();
         
     } // end method
     
