@@ -9,4 +9,7 @@ public static class AnimationStatics
     public const string WALK = "Walk";
     public const string JUMP = "Jump";
     
+    /* UI Animation Statics */
+    public const string BUTTONPRESSED = "ButtonPressed";
+    
 } // end class

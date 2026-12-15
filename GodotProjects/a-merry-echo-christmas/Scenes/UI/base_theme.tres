@@ -1,22 +1,15 @@
 [gd_resource type="Theme" format=3 uid="uid://bv0bsem7gwj8r"]
 
+[ext_resource type="Texture2D" uid="uid://dxbl2fu1kwbvu" path="res://Assets/User Interface/Quit/y.png" id="1_245he"]
 [ext_resource type="FontFile" uid="uid://crh6xbema6grh" path="res://Assets/Fonts/Silkscreen-Regular.ttf" id="1_chxq1"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3fygf"]
-content_margin_left = 28.0
-content_margin_top = 12.0
-content_margin_right = 28.0
-content_margin_bottom = 12.0
-bg_color = Color(0.55711085, 0.5529356, 0.54158074, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_chxq1"]
+texture = ExtResource("1_245he")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fqhoe"]
+bg_color = Color(1, 1, 1, 0.03137255)
 
 [resource]
 default_font = ExtResource("1_chxq1")
-Button/styles/normal = SubResource("StyleBoxFlat_3fygf")
+Button/styles/normal = SubResource("StyleBoxTexture_chxq1")
+Panel/styles/panel = SubResource("StyleBoxFlat_fqhoe")

@@ -2,13 +2,96 @@
 
 [ext_resource type="Script" uid="uid://dygryvx8aa0wv" path="res://Scripts/UI/PauseMenu.cs" id="1_8rf44"]
 [ext_resource type="Theme" uid="uid://bv0bsem7gwj8r" path="res://Scenes/UI/base_theme.tres" id="1_rrvs5"]
+[ext_resource type="Texture2D" uid="uid://c187qehln8nee" path="res://Assets/User Interface/Quit/ask.png" id="3_r2i2h"]
+[ext_resource type="Texture2D" uid="uid://dxbl2fu1kwbvu" path="res://Assets/User Interface/Quit/y.png" id="4_kdnb7"]
+[ext_resource type="Texture2D" uid="uid://qhgqqjle28bl" path="res://Assets/User Interface/Quit/n.png" id="5_702e2"]
+[ext_resource type="Texture2D" uid="uid://dys2quk20qrcc" path="res://Assets/User Interface/Quit/y2.png" id="5_qyryt"]
+[ext_resource type="Texture2D" uid="uid://dxawdpb6hgwj" path="res://Assets/User Interface/Quit/y3.png" id="6_23me3"]
+[ext_resource type="Texture2D" uid="uid://mllpvqyxtses" path="res://Assets/User Interface/Quit/n2.png" id="8_deree"]
+[ext_resource type="Texture2D" uid="uid://tuxtmu2gb1uc" path="res://Assets/User Interface/Quit/n3.png" id="9_yq7um"]
 
-[node name="PauseMenu" type="CanvasLayer" unique_id=1558052985 node_paths=PackedStringArray("resumeBtn", "exitBtn")]
+[sub_resource type="Animation" id="Animation_deree"]
+resource_name = "ButtonPressed"
+step = 0.33333334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture_normal")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.33333334, 0.6666667, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("4_kdnb7"), ExtResource("5_qyryt"), ExtResource("6_23me3"), ExtResource("4_kdnb7")]
+}
+
+[sub_resource type="Animation" id="Animation_yq7um"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture_normal")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("4_kdnb7")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nqqw2"]
+_data = {
+&"ButtonPressed": SubResource("Animation_deree"),
+&"RESET": SubResource("Animation_yq7um")
+}
+
+[sub_resource type="Animation" id="Animation_nqqw2"]
+resource_name = "ButtonPressed"
+step = 0.33333334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture_normal")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.33333334, 0.6666667, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("5_702e2"), ExtResource("8_deree"), ExtResource("9_yq7um"), ExtResource("5_702e2")]
+}
+
+[sub_resource type="Animation" id="Animation_hanoc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture_normal")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("5_702e2")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kxh81"]
+_data = {
+&"ButtonPressed": SubResource("Animation_nqqw2"),
+&"RESET": SubResource("Animation_hanoc")
+}
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1558052985 node_paths=PackedStringArray("yesBtn", "noBtn", "yesButtonAnimationPlayer", "noButtonAnimationPlayer")]
 process_mode = 3
 visible = false
 script = ExtResource("1_8rf44")
-resumeBtn = NodePath("InterfaceParent/Panel/VBoxContainer/Resume")
-exitBtn = NodePath("InterfaceParent/Panel/VBoxContainer/Button")
+yesBtn = NodePath("InterfaceParent/Panel/VBoxContainer/HBoxContainer/YesButton")
+noBtn = NodePath("InterfaceParent/Panel/VBoxContainer/HBoxContainer/NoButton")
+yesButtonAnimationPlayer = NodePath("InterfaceParent/Panel/VBoxContainer/HBoxContainer/YesButton/YesButtonPressed")
+noButtonAnimationPlayer = NodePath("InterfaceParent/Panel/VBoxContainer/HBoxContainer/NoButton/NoButtonPressed")
 
 [node name="InterfaceParent" type="Control" parent="." unique_id=310425187]
 layout_mode = 3
@@ -26,21 +109,23 @@ grow_vertical = 2
 theme = ExtResource("1_rrvs5")
 
 [node name="Panel" type="Panel" parent="InterfaceParent" unique_id=2023413081]
-custom_minimum_size = Vector2(200, 200)
+custom_minimum_size = Vector2(400, 300)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
+offset_left = -320.0
+offset_top = -179.0
+offset_right = 320.0
+offset_bottom = 181.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_rrvs5")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="InterfaceParent/Panel" unique_id=512177308]
+custom_maximum_size = Vector2(400, 200)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -53,16 +138,40 @@ offset_right = 20.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 40
+alignment = 1
 
-[node name="Paused" type="Label" parent="InterfaceParent/Panel/VBoxContainer" unique_id=1699515391]
+[node name="AreYouSureLabel" type="TextureRect" parent="InterfaceParent/Panel/VBoxContainer" unique_id=732365829]
+custom_maximum_size = Vector2(350, 100)
 layout_mode = 2
-text = "Paused"
-horizontal_alignment = 1
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("3_r2i2h")
+stretch_mode = 5
 
-[node name="Resume" type="Button" parent="InterfaceParent/Panel/VBoxContainer" unique_id=609123573]
+[node name="HBoxContainer" type="HBoxContainer" parent="InterfaceParent/Panel/VBoxContainer" unique_id=891863451]
 layout_mode = 2
-text = "Resume"
+theme_override_constants/separation = 125
+alignment = 1
 
-[node name="Button" type="Button" parent="InterfaceParent/Panel/VBoxContainer" unique_id=994175414]
+[node name="YesButton" type="TextureButton" parent="InterfaceParent/Panel/VBoxContainer/HBoxContainer" unique_id=27477231]
 layout_mode = 2
-text = "Main Menu"
+size_flags_horizontal = 4
+action_mode = 0
+texture_normal = ExtResource("4_kdnb7")
+texture_pressed = ExtResource("4_kdnb7")
+stretch_mode = 5
+
+[node name="YesButtonPressed" type="AnimationPlayer" parent="InterfaceParent/Panel/VBoxContainer/HBoxContainer/YesButton" unique_id=2068009110]
+libraries/ = SubResource("AnimationLibrary_nqqw2")
+
+[node name="NoButton" type="TextureButton" parent="InterfaceParent/Panel/VBoxContainer/HBoxContainer" unique_id=493404791]
+layout_mode = 2
+size_flags_horizontal = 4
+action_mode = 0
+texture_normal = ExtResource("5_702e2")
+texture_pressed = ExtResource("5_702e2")
+stretch_mode = 5
+
+[node name="NoButtonPressed" type="AnimationPlayer" parent="InterfaceParent/Panel/VBoxContainer/HBoxContainer/NoButton" unique_id=1025303901]
+libraries/ = SubResource("AnimationLibrary_kxh81")

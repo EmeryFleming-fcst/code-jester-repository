@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using Chimera.Statics;
 
 /// <summary>
 /// A class used by a Pause Menu with a continue button and a return to menu button.
@@ -8,15 +9,24 @@ public partial class PauseMenu : CanvasLayer
 {
     #region EVENTS
 
-    public event EventHandler OnReadyToReturnToMainMenu;
+    public event EventHandler OnYesPressed;
+    public event EventHandler OnNoPressed;
     
     #endregion
     
     #region EXPORT VARIABLES
 
-    [Export] private Button resumeBtn;
-    [Export] private Button exitBtn;
+    [Export] private TextureButton yesBtn;
+    [Export] private TextureButton noBtn;
+    [Export] private AnimationPlayer yesButtonAnimationPlayer;
+    [Export] private AnimationPlayer noButtonAnimationPlayer;
 
+    #endregion
+    
+    #region PRIVATE VARIABLES
+
+    private bool isButtonPressed;
+    
     #endregion
 
     #region GODOT METHODS
@@ -24,9 +34,11 @@ public partial class PauseMenu : CanvasLayer
     /// <inheritdoc/>
     public override void _Ready()
     {
-        resumeBtn.Pressed += Resume;
-        exitBtn.Pressed += Exit;
-        
+        yesBtn.Pressed += Yes;
+        noBtn.Pressed += No;
+        yesButtonAnimationPlayer.AnimationFinished += HandleOnYesAnimationFinished;
+        noButtonAnimationPlayer.AnimationFinished += HandleOnNoAnimationFinished;
+
         base._Ready();
         
     } // end method
@@ -34,9 +46,14 @@ public partial class PauseMenu : CanvasLayer
     /// <inheritdoc/>
     public override void _ExitTree()
     {
-        resumeBtn.Pressed -= Resume;
-        exitBtn.Pressed -= Exit;
-        OnReadyToReturnToMainMenu = null;
+        yesBtn.Pressed -= Yes;
+        noBtn.Pressed -= No;
+        OnYesPressed = null;
+        OnNoPressed = null;
+        yesButtonAnimationPlayer.AnimationFinished -= HandleOnYesAnimationFinished;
+        noButtonAnimationPlayer.AnimationFinished -= HandleOnNoAnimationFinished;
+        yesButtonAnimationPlayer.Stop();
+        noButtonAnimationPlayer.Stop();
         
         base._ExitTree();
         
@@ -45,31 +62,50 @@ public partial class PauseMenu : CanvasLayer
     #endregion
     
     #region PUBLIC METHODS
+    
+    /// <summary>
+    /// Exits the game
+    /// </summary>
+    private void Yes()
+    {
+        if (isButtonPressed) return;
+        
+        yesButtonAnimationPlayer.Play(AnimationStatics.BUTTONPRESSED);
+        isButtonPressed = true;
+        
+    } // end method
 
     /// <summary>
-    /// Pauses the scene.
+    /// Unpauses the game
     /// </summary>
-    public void Pause()
+    private void No()
     {
-        GetTree().Paused = true;
+        if(isButtonPressed) return;
         
+        noButtonAnimationPlayer.Play(AnimationStatics.BUTTONPRESSED);
+        isButtonPressed = false;
+        
+    } // end method
+
+    /// <summary>
+    /// Handler for the On Animation Finished event fired by the yes animation player.
+    /// </summary>
+    /// <param name="animationName">The name of the animation</param>
+    private void HandleOnYesAnimationFinished(StringName animationName)
+    {
+        OnYesPressed?.Invoke(this, EventArgs.Empty);
+        isButtonPressed = false;
+
     } // end method
     
     /// <summary>
-    /// Resumes the game.
+    /// Handles for the On Animation Finished event fired by the no animation player.
     /// </summary>
-    public void Resume()
+    /// <param name="animationName">The name of the animation</param>
+    private void HandleOnNoAnimationFinished(StringName animationName)
     {
-        GetTree().Paused = false;
-        
-    } // end method
-
-    /// <summary>
-    /// Returns the game to the main menu.
-    /// </summary>
-    public void Exit()
-    {
-        OnReadyToReturnToMainMenu?.Invoke(this, EventArgs.Empty);
+        OnNoPressed?.Invoke(this, EventArgs.Empty);
+        isButtonPressed = false;
         
     } // end method
     

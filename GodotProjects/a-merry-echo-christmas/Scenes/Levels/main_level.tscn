@@ -8,18 +8,14 @@
 [ext_resource type="PackedScene" uid="uid://dsaymalww8fr6" path="res://Scenes/Controllers/tracker_controller.tscn" id="6_hmlj4"]
 [ext_resource type="Script" uid="uid://btmvfstausisw" path="res://Scripts/Modules/Processing/MProcessingModule.cs" id="7_24ccb"]
 [ext_resource type="PackedScene" uid="uid://dk83msdjgowxr" path="res://Scenes/UI/pause_menu.tscn" id="8_tf6wi"]
-[ext_resource type="PackedScene" uid="uid://cc388e30uiqxc" path="res://Scenes/UI/victory_menu.tscn" id="9_arl3j"]
-[ext_resource type="PackedScene" uid="uid://chxtm5s352ql3" path="res://Scenes/UI/art_menu.tscn" id="10_5iftk"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_n1vyy"]
 
-[node name="MainLevel" type="Node2D" unique_id=43076958 node_paths=PackedStringArray("backgroundParentNode", "inputModule", "playerProcessingModule", "enemyProcessingModule", "rightActorSpawningModule", "leftActorSpawningModule", "characterController", "trackerController", "pauseMenu", "victoryMenu", "artMenu")]
+[node name="MainLevel" type="Node2D" unique_id=43076958 node_paths=PackedStringArray("backgroundParentNode", "inputModule", "playerProcessingModule", "enemyProcessingModule", "rightActorSpawningModule", "leftActorSpawningModule", "characterController", "trackerController", "pauseMenu")]
 script = ExtResource("1_o3eya")
 backgroundParentNode = NodePath("Level/Background")
 actorSpawnDelay = 5.0
 spawnerCount = 2
-backRowZIndex = 10
-frontRowZIndex = 15
 inputModule = NodePath("Modules/MInputModule")
 playerProcessingModule = NodePath("Modules/PlayerProcessor")
 enemyProcessingModule = NodePath("Modules/EnemyProcessor")
@@ -28,8 +24,6 @@ leftActorSpawningModule = NodePath("Entities/SubwooferActors/SubwooferSpawnerLef
 characterController = NodePath("Entities/Actors/CharacterController")
 trackerController = NodePath("Entities/SubwooferActors/TrackerController")
 pauseMenu = NodePath("Menus/PauseMenu")
-victoryMenu = NodePath("Menus/VictoryMenu")
-artMenu = NodePath("Menus/ArtMenu")
 
 [node name="Level" type="Node2D" parent="." unique_id=974825904]
 
@@ -58,6 +52,7 @@ position = Vector2(320, 360)
 shape = SubResource("WorldBoundaryShape2D_n1vyy")
 
 [node name="Entities" type="Node2D" parent="." unique_id=428828060]
+z_as_relative = false
 
 [node name="Actors" type="Node2D" parent="Entities" unique_id=564975748]
 
@@ -92,6 +87,7 @@ scenes = Array[PackedScene]([ExtResource("4_vl75t"), ExtResource("4_vl75t")])
 [node name="Modules" type="Node" parent="." unique_id=1594934699]
 
 [node name="MInputModule" parent="Modules" unique_id=1027661462 instance=ExtResource("1_s08vq")]
+process_mode = 3
 
 [node name="PlayerProcessor" type="Node" parent="Modules" unique_id=2059358003]
 script = ExtResource("7_24ccb")
@@ -106,7 +102,3 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="PauseMenu" parent="Menus" unique_id=1558052985 instance=ExtResource("8_tf6wi")]
-
-[node name="VictoryMenu" parent="Menus" unique_id=2011111072 instance=ExtResource("9_arl3j")]
-
-[node name="ArtMenu" parent="Menus" unique_id=832747070 instance=ExtResource("10_5iftk")]

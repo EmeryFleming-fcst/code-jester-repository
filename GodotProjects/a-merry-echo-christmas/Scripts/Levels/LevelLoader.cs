@@ -16,8 +16,6 @@ public partial class LevelLoader : Node
 {
     #region PACKED SCENES
     
-    private static readonly PackedScene Background = 
-        GD.Load<PackedScene>("res://Scenes/Levels/level_background.tscn");
     private static readonly PackedScene[] EnemyActors =
     [
         GD.Load<PackedScene>("res://Scenes/Actors/NPCs/npc_actor.tscn"),
@@ -26,7 +24,13 @@ public partial class LevelLoader : Node
     
     #endregion
     
-    #region Export Variables
+    #region EVENTS
+
+    public event EventHandler OnReadyToReturnToMainMenu;
+    
+    #endregion
+    
+    #region EXPORT VARIABLES
     
     [ExportCategory("Data")]
     [Export] private Node2D backgroundParentNode;
@@ -45,9 +49,7 @@ public partial class LevelLoader : Node
     [Export] private TrackerController trackerController;
 
     [ExportCategory("UI Nodes")] 
-    [Export] private CanvasLayer pauseMenu;
-    [Export] private CanvasLayer victoryMenu;
-    [Export] private CanvasLayer artMenu;
+    [Export] private PauseMenu pauseMenu;
 
     #endregion
     
@@ -67,9 +69,10 @@ public partial class LevelLoader : Node
     {
         halfWayPointOfScreen = GetViewport().GetVisibleRect().Size.Y;
         halfWayPointOfScreen -= halfWayPointOfScreen / 4;
+        pauseMenu.SetVisible(false);
         
-        // Initialize the Background
-        InitializeBackground();
+        // Initialize menus.
+        InitializePauseMenu();
         
         // Initialize the different controllers.
         InitializeCharacterController();
@@ -93,8 +96,9 @@ public partial class LevelLoader : Node
         DisableEnemyProcessor();
         DisablePlayerProcessor();
         
-        UninitializeCharacterController();
+        UninitializePauseMenu();
         UninitializeTrackerController();
+        UninitializeCharacterController();
         UninitializeUniversalInputs();
         UninitializeEnemySpawners();
         
@@ -107,23 +111,6 @@ public partial class LevelLoader : Node
     #region PRIVATE METHODS
     
     #region INITIALIZER METHODS
-    
-    /// <summary>
-    /// Initializes the background and starts the animation
-    /// </summary>
-    private void InitializeBackground()
-    {
-        // Instantiate the node.
-        Node node = Background.Instantiate();
-        
-        // Get a stored reference to it.
-        backgroundAnimatorComponent = node as CAnimatorComponent;
-        
-        // Add it to the scene.
-        backgroundParentNode.AddChild(node);
-        backgroundAnimatorComponent?.PlayAnimation();
-
-    } // end method
     
     /// <summary>
     /// Initializes the character controller. Sets up the bindings and enables it.
@@ -194,6 +181,16 @@ public partial class LevelLoader : Node
         enemyProcessingModule.RegisterFragment(rightActorSpawningModule, EProcessingFragmentType.Physics);
 
     } // end method
+
+    /// <summary>
+    /// Initializes the pause menu. Subscribes to the events.
+    /// </summary>
+    private void InitializePauseMenu()
+    {
+        pauseMenu.OnYesPressed += HandleOnPauseMenuYesPressed;
+        pauseMenu.OnNoPressed += HandleOnPauseMenuNoPressed;
+
+    } // end method
     
     #endregion
     
@@ -245,6 +242,17 @@ public partial class LevelLoader : Node
         enemyProcessingModule.UnregisterFragment(rightActorSpawningModule);
 
     } // end methods
+    
+    /// <summary>
+    /// Uninitializes the pause menu. Unsubscribes to the events.
+    /// </summary>
+    private void UninitializePauseMenu()
+    {
+        pauseMenu.OnYesPressed -= HandleOnPauseMenuYesPressed;
+        pauseMenu.OnNoPressed -= HandleOnPauseMenuNoPressed;
+
+    } // end method
+
     
     #endregion
     
@@ -346,9 +354,25 @@ public partial class LevelLoader : Node
     /// <param name="args">The arguments passed by the event signal</param>
     private void HandleOnEscapePressed(object sender, EventArgs args)
     {
-        // Pause the game.
-        GD.Print("OnEscapePressed");
-        
+        if (GetTree().Paused)
+        {
+            pauseMenu.SetVisible(false);
+            GetTree().SetPause(false);
+            EnableEnemyProcessor();
+            EnablePlayerProcessor();
+            inputModule.ToggleAllInputProcessing(true);
+            
+        }
+        else
+        {
+            pauseMenu.SetVisible(true);
+            GetTree().SetPause(true);
+            DisableEnemyProcessor();
+            DisablePlayerProcessor();
+            inputModule.ToggleAllInputProcessing(false);
+            inputModule.ToggleInputProcessing(EInputType.Escape, true);
+        }
+
     } // end method
 
     /// <summary>
@@ -448,6 +472,28 @@ public partial class LevelLoader : Node
         {
             trackerController.ZIndex = frontRowZIndex - 1;
         }
+        
+    } // end method
+
+    /// <summary>
+    /// Handler for the OnYesPressed event sent by the pause menu.
+    /// </summary>
+    /// <param name="sender">The object that sent the event signal</param>
+    /// <param name="args">The arguments passed by the sender</param>
+    private void HandleOnPauseMenuYesPressed(object sender, EventArgs args)
+    {
+        OnReadyToReturnToMainMenu?.Invoke(this, EventArgs.Empty);
+        
+    } // end method
+
+    /// <summary>
+    /// Handler for the OnNoPressed event sent by the pause menu.
+    /// </summary>
+    /// <param name="sender">The object that sent the event signal</param>
+    /// <param name="args">The arguments passed by the sender</param>
+    private void HandleOnPauseMenuNoPressed(object sender, EventArgs args)
+    {
+        HandleOnEscapePressed(sender, args);
         
     } // end method
     

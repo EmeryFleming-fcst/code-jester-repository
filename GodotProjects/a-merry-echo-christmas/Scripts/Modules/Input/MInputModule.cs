@@ -100,7 +100,7 @@ public partial class MInputModule : Node
     /// <returns>True if successfully unsubscribed, otherwise false</returns>
     public bool UnSubscribeToInputEvent(EInputType inputType, EInputExecutionType executionType, EventHandler<InputTypeEventArgs> handler)
     {
-        if (!inputFragments.TryGetValue(inputType, out var context)) return false;
+        if (inputFragments == null || !inputFragments.TryGetValue(inputType, out var context)) return false;
         switch (executionType)
         {
             case EInputExecutionType.InputPressed:
@@ -121,6 +121,8 @@ public partial class MInputModule : Node
     /// <param name="processingEnabled">True if the processing is enabled, false if it's disabled</param>
     public void ToggleAllInputProcessing(bool processingEnabled)
     {
+        if (inputFragments == null) return;
+        
         foreach (FActionInputFragment fragment in inputFragments.Values)
         {
             fragment.ToggleInputListening(processingEnabled);
