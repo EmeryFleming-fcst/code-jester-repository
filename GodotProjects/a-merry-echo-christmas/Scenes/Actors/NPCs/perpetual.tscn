@@ -111,7 +111,7 @@ _data = {
 }
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3fygf"]
-radius = 64.0
+radius = 19.0
 height = 136.0
 
 [node name="Perpetual" type="CharacterBody2D" unique_id=1396837506 node_paths=PackedStringArray("shadowSprite", "baseAnimationPlayer", "shadowAnimationPlayer", "visibleOnScreenNotifier2D", "baseSprite", "movementModule")]

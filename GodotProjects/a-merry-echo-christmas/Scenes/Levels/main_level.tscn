@@ -16,7 +16,7 @@
 [node name="MainLevel" type="Node2D" unique_id=43076958 node_paths=PackedStringArray("backgroundParentNode", "inputModule", "playerProcessingModule", "enemyProcessingModule", "rightActorSpawningModule", "leftActorSpawningModule", "characterController", "trackerController", "pauseMenu", "artMenu", "victoryMenu")]
 script = ExtResource("1_o3eya")
 backgroundParentNode = NodePath("Level/Background")
-actorSpawnDelay = 5.0
+actorSpawnDelay = 3.0
 spawnerCount = 2
 backRowZIndex = 10
 frontRowZIndex = 15

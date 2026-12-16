@@ -28,6 +28,10 @@ public partial class LevelLoader : Node
         GD.Load<PackedScene>("res://Scenes/Actors/NPCs/perpetual.tscn"),
         GD.Load<PackedScene>("res://Scenes/Actors/NPCs/platypustom.tscn"),
         GD.Load<PackedScene>("res://Scenes/Actors/NPCs/ryzen.tscn"),
+        GD.Load<PackedScene>("res://Scenes/Actors/NPCs/ace.tscn"),
+        GD.Load<PackedScene>("res://Scenes/Actors/NPCs/actualSatan.tscn"),
+        GD.Load<PackedScene>("res://Scenes/Actors/NPCs/gilcongane.tscn"),
+        GD.Load<PackedScene>("res://Scenes/Actors/NPCs/promi_sing.tscn")
     ];
     
     #endregion

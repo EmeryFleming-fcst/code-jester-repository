@@ -102,6 +102,42 @@ public static class ArtworkStatics
                 ArtistName = "Mame"
             }
         },
+        {
+            "Gilcongane", // TODO
+            new ArtworkData
+            {
+                ArtWorkTexture = GD.Load<Texture2D>("res://Assets/DELETELATER/6b1da446804fe_og.jpg"),
+                CommissionerName = "Gilcongane",
+                ArtistName = "Pipi"
+            }
+        },
+        {
+            "ActualSatan", // TODO
+            new ArtworkData
+            {
+                ArtWorkTexture = GD.Load<Texture2D>("res://Assets/DELETELATER/6b1da446804fe_og.jpg"),
+                CommissionerName = "ActualSatan",
+                ArtistName = "Pipi"
+            }
+        },
+        {
+            "Ace", // TODO
+            new ArtworkData
+            {
+                ArtWorkTexture = GD.Load<Texture2D>("res://Assets/DELETELATER/6b1da446804fe_og.jpg"),
+                CommissionerName = "Ace",
+                ArtistName = "Pipi"
+            }
+        },
+        {
+            "Promising", // TODO
+            new ArtworkData
+            {
+                ArtWorkTexture = GD.Load<Texture2D>("res://Assets/DELETELATER/6b1da446804fe_og.jpg"),
+                CommissionerName = "Promi-sing",
+                ArtistName = "Pipi"
+            }
+        },
     };
     
     #endregion
