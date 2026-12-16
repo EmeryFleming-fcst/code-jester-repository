@@ -67,7 +67,6 @@ public partial class LevelLoader : Node
     [Export] private VictoryMenu victoryMenu;
     
     /// <summary>
-    /// TODO: Add Long Part of Hair
     /// TODO: Get Gallery Unlock set up
     /// </summary>
 
