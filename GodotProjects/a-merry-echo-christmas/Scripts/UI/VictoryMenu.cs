@@ -52,7 +52,7 @@ public partial class VictoryMenu : CanvasLayer
     /// </summary>
     private void HandleMainMenuBtnPressed()
     {
-        animationPlayer.Play(AnimationStatics.BUTTONPRESSED);
+        animationPlayer.Play(AnimationStatics.BUTTON_PRESSED);
         
     } // end method
 

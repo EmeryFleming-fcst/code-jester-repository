@@ -1,0 +1,314 @@
+[gd_scene format=3 uid="uid://bvdsrlas1ehy1"]
+
+[ext_resource type="FontFile" uid="uid://yy8jdmmb5ir7" path="res://Assets/Fonts/Silkscreen-Bold.ttf" id="1_kfh4b"]
+[ext_resource type="Theme" uid="uid://bv0bsem7gwj8r" path="res://Scenes/UI/base_theme.tres" id="1_oadur"]
+[ext_resource type="Texture2D" uid="uid://q2ctrrv3nccd" path="res://Assets/User Interface/Settings/slider marker.png" id="2_lqryc"]
+[ext_resource type="Texture2D" uid="uid://dlfytcpowh25t" path="res://Assets/User Interface/Settings/slider.png" id="3_vrd41"]
+[ext_resource type="Texture2D" uid="uid://cot0yi4pcawfl" path="res://Assets/User Interface/Settings/Cm.png" id="4_ynxh7"]
+[ext_resource type="Texture2D" uid="uid://cyd5dt44y8xjs" path="res://Assets/User Interface/Settings/Cm2.png" id="5_n6o6n"]
+[ext_resource type="Texture2D" uid="uid://bsw7gisj0l1s3" path="res://Assets/User Interface/Settings/Cm3.png" id="6_n6o6n"]
+[ext_resource type="Texture2D" uid="uid://bgd141ureggud" path="res://Assets/User Interface/Return.png" id="7_cs2gm"]
+[ext_resource type="FontFile" uid="uid://crh6xbema6grh" path="res://Assets/Fonts/Silkscreen-Regular.ttf" id="8_sv08j"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4sf2g"]
+bg_color = Color(1, 1, 1, 0.03529412)
+
+[sub_resource type="LabelSettings" id="LabelSettings_n1vyy"]
+font = ExtResource("1_kfh4b")
+font_size = 40
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 4
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(3, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_gus5t"]
+font = ExtResource("1_kfh4b")
+font_size = 15
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 4
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(3, 2)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ynxh7"]
+texture = ExtResource("3_vrd41")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gqlue"]
+texture = ExtResource("3_vrd41")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7vbwh"]
+texture = ExtResource("3_vrd41")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ulty1"]
+texture = ExtResource("3_vrd41")
+
+[sub_resource type="LabelSettings" id="LabelSettings_4sf2g"]
+font = ExtResource("1_kfh4b")
+font_size = 15
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 4
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(3, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5feq2"]
+font = ExtResource("1_kfh4b")
+font_size = 15
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 4
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(3, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_m10m4"]
+font = ExtResource("1_kfh4b")
+font_size = 15
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 4
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(3, 2)
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_sv08j"]
+
+[sub_resource type="Theme" id="Theme_245he"]
+default_font = ExtResource("8_sv08j")
+PopupMenu/constants/outline_size = 8
+PopupMenu/fonts/font = ExtResource("8_sv08j")
+
+[node name="SettingsMenu" type="CanvasLayer" unique_id=1096745901]
+visible = false
+
+[node name="Control" type="Control" parent="." unique_id=346222542]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="Control" unique_id=1873050153]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_oadur")
+theme_override_styles/panel = SubResource("StyleBoxFlat_4sf2g")
+
+[node name="MarginContainer" type="MarginContainer" parent="Control" unique_id=235462537]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer" unique_id=988558834]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="LabelHBoxContainer" type="HBoxContainer" parent="Control/MarginContainer/VBoxContainer" unique_id=1837239241]
+layout_mode = 2
+theme_override_constants/separation = 100
+alignment = 1
+
+[node name="SoundLabel" type="Label" parent="Control/MarginContainer/VBoxContainer/LabelHBoxContainer" unique_id=481542204]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "SOUND"
+label_settings = SubResource("LabelSettings_n1vyy")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GraphicsLabel" type="Label" parent="Control/MarginContainer/VBoxContainer/LabelHBoxContainer" unique_id=726927608]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Graphic"
+label_settings = SubResource("LabelSettings_n1vyy")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SettingsHBox" type="HBoxContainer" parent="Control/MarginContainer/VBoxContainer" unique_id=461777570]
+layout_mode = 2
+theme_override_constants/separation = 100
+alignment = 1
+
+[node name="SoundSettingsHBox" type="HBoxContainer" parent="Control/MarginContainer/VBoxContainer/SettingsHBox" unique_id=1087150384]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 0
+theme_override_constants/separation = 15
+
+[node name="SoundSettingsLabelsVBox" type="VBoxContainer" parent="Control/MarginContainer/VBoxContainer/SettingsHBox/SoundSettingsHBox" unique_id=1181680351]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="MasterVolumeLabel" type="Label" parent="Control/MarginContainer/VBoxContainer/SettingsHBox/SoundSettingsHBox/SoundSettingsLabelsVBox" unique_id=1935137982]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Master Volume"
+label_settings = SubResource("LabelSettings_gus5t")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="MusicLabel" type="Label" parent="Control/MarginContainer/VBoxContainer/SettingsHBox/SoundSettingsHBox/SoundSettingsLabelsVBox" unique_id=405410372]
+layout_mode = 2
+text = "Music Volume"
+label_settings = SubResource("LabelSettings_gus5t")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="SFXLabel" type="Label" parent="Control/MarginContainer/VBoxContainer/SettingsHBox/SoundSettingsHBox/SoundSettingsLabelsVBox" unique_id=1474741185]
+layout_mode = 2
+text = "SFX Volume"
+label_settings = SubResource("LabelSettings_gus5t")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="SoundSettingsSlidersVBox" type="VBoxContainer" parent="Control/MarginContainer/VBoxContainer/SettingsHBox/SoundSettingsHBox" unique_id=1401470561]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="MasterVolumeSlider" type="HSlider" parent="Control/MarginContainer/VBoxContainer/SettingsHBox/SoundSettingsHBox/SoundSettingsSlidersVBox" unique_id=1060040898]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_icons/grabber = ExtResource("2_lqryc")
+theme_override_icons/grabber_highlight = ExtResource("2_lqryc")
+theme_override_icons/grabber_disabled = ExtResource("2_lqryc")
+theme_override_styles/grabber_area = SubResource("StyleBoxTexture_ynxh7")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxTexture_gqlue")
+value = 75.0
+
+[node name="MusicVolumeSlider" type="HSlider" parent="Control/MarginContainer/VBoxContainer/SettingsHBox/SoundSettingsHBox/SoundSettingsSlidersVBox" unique_id=115290368]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_icons/grabber = ExtResource("2_lqryc")
+theme_override_icons/grabber_highlight = ExtResource("2_lqryc")
+theme_override_icons/grabber_disabled = ExtResource("2_lqryc")
+theme_override_styles/grabber_area = SubResource("StyleBoxTexture_ynxh7")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxTexture_7vbwh")
+value = 75.0
+
+[node name="SFXVolumeSlider" type="HSlider" parent="Control/MarginContainer/VBoxContainer/SettingsHBox/SoundSettingsHBox/SoundSettingsSlidersVBox" unique_id=1559711940]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_icons/grabber = ExtResource("2_lqryc")
+theme_override_icons/grabber_highlight = ExtResource("2_lqryc")
+theme_override_icons/grabber_disabled = ExtResource("2_lqryc")
+theme_override_styles/grabber_area = SubResource("StyleBoxTexture_ynxh7")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxTexture_ulty1")
+value = 75.0
+
+[node name="GraphicsSettingsHBox" type="HBoxContainer" parent="Control/MarginContainer/VBoxContainer/SettingsHBox" unique_id=1008702813]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="GraphicSettingsLabelVBox" type="VBoxContainer" parent="Control/MarginContainer/VBoxContainer/SettingsHBox/GraphicsSettingsHBox" unique_id=1884250976]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 9
+alignment = 2
+
+[node name="GraphicsSettingsFullscreenLabel" type="Label" parent="Control/MarginContainer/VBoxContainer/SettingsHBox/GraphicsSettingsHBox/GraphicSettingsLabelVBox" unique_id=1300643469]
+layout_mode = 2
+text = "Full Screen"
+label_settings = SubResource("LabelSettings_4sf2g")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="GraphicsSettingsWindowedLabel" type="Label" parent="Control/MarginContainer/VBoxContainer/SettingsHBox/GraphicsSettingsHBox/GraphicSettingsLabelVBox" unique_id=619566049]
+layout_mode = 2
+text = "Windowed"
+label_settings = SubResource("LabelSettings_5feq2")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="GraphicsSettingsBWindowedLabel" type="Label" parent="Control/MarginContainer/VBoxContainer/SettingsHBox/GraphicsSettingsHBox/GraphicSettingsLabelVBox" unique_id=960131661]
+layout_mode = 2
+text = "Borderless
+Windowed"
+label_settings = SubResource("LabelSettings_m10m4")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="GraphicSettingsButtonVBox" type="VBoxContainer" parent="Control/MarginContainer/VBoxContainer/SettingsHBox/GraphicsSettingsHBox" unique_id=286109729]
+layout_mode = 2
+
+[node name="FullscreenRadioButton" type="CheckBox" parent="Control/MarginContainer/VBoxContainer/SettingsHBox/GraphicsSettingsHBox/GraphicSettingsButtonVBox" unique_id=11519358]
+layout_mode = 2
+theme_override_icons/radio_checked = ExtResource("5_n6o6n")
+theme_override_icons/radio_unchecked = ExtResource("4_ynxh7")
+theme_override_icons/checked_disabled = ExtResource("6_n6o6n")
+button_pressed = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_sv08j")
+
+[node name="WindowedRadioButton" type="CheckBox" parent="Control/MarginContainer/VBoxContainer/SettingsHBox/GraphicsSettingsHBox/GraphicSettingsButtonVBox" unique_id=183479320]
+layout_mode = 2
+theme_override_icons/radio_checked = ExtResource("5_n6o6n")
+theme_override_icons/radio_unchecked = ExtResource("4_ynxh7")
+theme_override_icons/checked_disabled = ExtResource("6_n6o6n")
+action_mode = 0
+button_group = SubResource("ButtonGroup_sv08j")
+
+[node name="BorderlessWindowedRadioButton" type="CheckBox" parent="Control/MarginContainer/VBoxContainer/SettingsHBox/GraphicsSettingsHBox/GraphicSettingsButtonVBox" unique_id=1002620973]
+layout_mode = 2
+theme_override_icons/radio_checked = ExtResource("5_n6o6n")
+theme_override_icons/radio_unchecked = ExtResource("4_ynxh7")
+theme_override_icons/radio_checked_disabled = ExtResource("6_n6o6n")
+action_mode = 0
+button_group = SubResource("ButtonGroup_sv08j")
+alignment = 2
+
+[node name="ResolutionHBox" type="HBoxContainer" parent="Control/MarginContainer/VBoxContainer" unique_id=2115720115]
+custom_minimum_size = Vector2(540, 0)
+custom_maximum_size = Vector2(540, -1)
+layout_mode = 2
+alignment = 2
+
+[node name="OptionButton" type="OptionButton" parent="Control/MarginContainer/VBoxContainer/ResolutionHBox" unique_id=1259806595]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme = SubResource("Theme_245he")
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("1_kfh4b")
+theme_override_font_sizes/font_size = 16
+selected = 1
+item_count = 4
+popup/item_0/text = "2560 x 1440"
+popup/item_0/id = 3
+popup/item_1/text = "1920 x 1080"
+popup/item_1/id = 0
+popup/item_2/text = "1280 x 720"
+popup/item_2/id = 1
+popup/item_3/text = "640 x 360"
+popup/item_3/id = 4
+
+[node name="FooterHBox" type="HBoxContainer" parent="Control/MarginContainer/VBoxContainer" unique_id=451838950]
+custom_minimum_size = Vector2(0, 80)
+custom_maximum_size = Vector2(-1, 80)
+layout_mode = 2
+
+[node name="ReturnButton" type="TextureButton" parent="Control/MarginContainer/VBoxContainer/FooterHBox" unique_id=258574990]
+layout_mode = 2
+size_flags_vertical = 8
+texture_normal = ExtResource("7_cs2gm")

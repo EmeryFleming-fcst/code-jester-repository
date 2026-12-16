@@ -103,7 +103,7 @@ public partial class ArtMenu : CanvasLayer
     /// </summary>
     private void HandleOnReturnButtonPressed()
     {
-        buttonAnimationPlayer.Play(AnimationStatics.BUTTONPRESSED);
+        buttonAnimationPlayer.Play(AnimationStatics.BUTTON_PRESSED);
         
     } // end method
     

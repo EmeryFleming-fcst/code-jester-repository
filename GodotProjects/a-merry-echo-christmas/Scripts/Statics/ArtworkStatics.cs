@@ -67,12 +67,12 @@ public static class ArtworkStatics
             }
         },
         {
-            "Orange", // TODO
+            "Orange",
             new ArtworkData
             {
-                ArtWorkTexture = GD.Load<Texture2D>("res://Assets/DELETELATER/6b1da446804fe_og.jpg"),
+                ArtWorkTexture = GD.Load<Texture2D>("res://Assets/Gifts/Orange_gift_by_himeyamayuri.png"),
                 CommissionerName = "Orange",
-                ArtistName = "Pipi"
+                ArtistName = "Himeyamayuri"
             }
         },
         {

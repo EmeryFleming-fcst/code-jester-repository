@@ -70,7 +70,7 @@ public partial class PauseMenu : CanvasLayer
     {
         if (isButtonPressed) return;
         
-        yesButtonAnimationPlayer.Play(AnimationStatics.BUTTONPRESSED);
+        yesButtonAnimationPlayer.Play(AnimationStatics.BUTTON_PRESSED);
         isButtonPressed = true;
         
     } // end method
@@ -82,7 +82,7 @@ public partial class PauseMenu : CanvasLayer
     {
         if(isButtonPressed) return;
         
-        noButtonAnimationPlayer.Play(AnimationStatics.BUTTONPRESSED);
+        noButtonAnimationPlayer.Play(AnimationStatics.BUTTON_PRESSED);
         isButtonPressed = false;
         
     } // end method

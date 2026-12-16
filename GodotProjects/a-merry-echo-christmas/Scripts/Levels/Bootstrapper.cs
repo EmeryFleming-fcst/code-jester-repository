@@ -28,6 +28,8 @@ public partial class Bootstrapper : Node
     private LevelLoader mainLevel;
     private MainMenu mainMenu;
     
+    
+    
     #endregion
     
     #region GODOT METHODS
@@ -36,7 +38,7 @@ public partial class Bootstrapper : Node
     public override void _Ready()
     {
         InitializeBackgroundScene();
-        InitializeMainLevelScene();
+        InitializeMainMenuScene();
         base._Ready();
         
     } // end method
@@ -60,10 +62,14 @@ public partial class Bootstrapper : Node
     /// </summary>
     private void InitializeMainLevelScene()
     {
+        ulong start = Time.GetTicksUsec();
+        
         Node node = mainLevelScene.Instantiate();
+        GD.Print($"Instantiate: {(Time.GetTicksUsec() - start) / 1000.0} ms");
         mainLevel = (LevelLoader)node;
         mainLevel.OnReadyToReturnToMainMenu += HandleOnReadyToReturnToMainMenu;
         sceneNode.AddChild(mainLevel);
+        GD.Print($"AddChild: {(Time.GetTicksUsec() - start) / 1000.0} ms");
 
     } // end method
 
@@ -74,10 +80,11 @@ public partial class Bootstrapper : Node
     {
         Node node = mainMenuScene.Instantiate();
         mainMenu = (MainMenu)node;
+        mainMenu.OnStartGameBtnPressed += HandleOnStartGameBtnPressed;
         sceneNode.AddChild(mainMenu);
         
     } // end method
-
+    
     /// <summary>
     /// Uninitializes the main level scene.
     /// </summary>
@@ -94,6 +101,7 @@ public partial class Bootstrapper : Node
     /// </summary>
     private void UninitializeMainMenuScene()
     {
+        mainMenu.OnStartGameBtnPressed -= HandleOnStartGameBtnPressed;
         mainMenu?.QueueFree();
         mainMenu = null;
         
@@ -136,6 +144,19 @@ public partial class Bootstrapper : Node
     {
         UninitializeMainLevelScene();
         InitializeMainMenuScene();
+        GetTree().Paused = false;
+        
+    } // end method
+    
+    /// <summary>
+    /// Handler for the On Start Game Button Pressed event fired by the main menu.
+    /// </summary>
+    /// <param name="sender">The object that fired the event</param>
+    /// <param name="args">The arguments passed by the sender</param>
+    private void HandleOnStartGameBtnPressed(object sender, EventArgs args)
+    {
+        UninitializeMainMenuScene();
+        InitializeMainLevelScene();
         
     } // end method
     

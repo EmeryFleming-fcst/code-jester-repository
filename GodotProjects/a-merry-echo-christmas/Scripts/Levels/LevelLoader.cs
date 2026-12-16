@@ -99,7 +99,7 @@ public partial class LevelLoader : Node
         
         // Initialize the different controllers.
         InitializeCharacterController();
-        InitializeTrackerController();
+        InitializeTrackerController(); ;
         InitializeUniversalInputs();
         InitializeEnemySpawners();
         

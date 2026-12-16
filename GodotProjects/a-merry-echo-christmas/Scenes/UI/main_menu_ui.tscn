@@ -2,8 +2,177 @@
 
 [ext_resource type="Theme" uid="uid://bv0bsem7gwj8r" path="res://Scenes/UI/base_theme.tres" id="1_0b3v3"]
 [ext_resource type="Script" uid="uid://d10qxpad6m558" path="res://Scripts/UI/MainMenu.cs" id="2_c6vtr"]
+[ext_resource type="Texture2D" uid="uid://b7giqv2brb40a" path="res://Assets/User Interface/MainMenu/Start.png" id="3_t4txf"]
+[ext_resource type="Texture2D" uid="uid://04hylalntcg2" path="res://Assets/User Interface/MainMenu/Settings.png" id="4_3empu"]
+[ext_resource type="Script" uid="uid://b3im6epufcmy" path="res://Scripts/Components/CAnimatedTextureButton.cs" id="4_juowy"]
+[ext_resource type="Texture2D" uid="uid://bfam4ncrj0ckj" path="res://Assets/User Interface/MainMenu/Start2.png" id="5_4l5nk"]
+[ext_resource type="Texture2D" uid="uid://c4iruy0jhdylc" path="res://Assets/User Interface/MainMenu/Gallery.png" id="5_w08h0"]
+[ext_resource type="Texture2D" uid="uid://dnw7nchldd1dl" path="res://Assets/User Interface/MainMenu/Start3.png" id="6_hnqv4"]
+[ext_resource type="Texture2D" uid="uid://b2hggsop1vfbw" path="res://Assets/User Interface/MainMenu/Quit.png" id="6_rqs10"]
+[ext_resource type="Texture2D" uid="uid://kqmkpqlhvix3" path="res://Assets/User Interface/Title.png" id="7_q255y"]
+[ext_resource type="Texture2D" uid="uid://bla11wiv5rsr0" path="res://Assets/User Interface/MainMenu/Settings2.png" id="8_hnqv4"]
+[ext_resource type="PackedScene" uid="uid://bvdsrlas1ehy1" path="res://Scenes/UI/settings_menu.tscn" id="8_w08h0"]
+[ext_resource type="Texture2D" uid="uid://dbalb85qg2wb6" path="res://Assets/User Interface/MainMenu/Settings3.png" id="9_5f03w"]
+[ext_resource type="PackedScene" uid="uid://dk83msdjgowxr" path="res://Scenes/UI/pause_menu.tscn" id="9_rqs10"]
+[ext_resource type="Texture2D" uid="uid://dotjm2rk47cyf" path="res://Assets/User Interface/MainMenu/Gallery2.png" id="11_38sdb"]
+[ext_resource type="Texture2D" uid="uid://cjyhicmfv0and" path="res://Assets/User Interface/MainMenu/Gallery3.png" id="12_7bu0s"]
+[ext_resource type="Texture2D" uid="uid://c1jxjfhepqgle" path="res://Assets/User Interface/MainMenu/Quit2.png" id="14_qnk8d"]
+[ext_resource type="Texture2D" uid="uid://dfl6le5lws113" path="res://Assets/User Interface/MainMenu/Quit3.png" id="15_uciib"]
 
-[node name="MainMenuUI" type="Control" unique_id=1324802174 node_paths=PackedStringArray("startGameBtn", "galleryBtn", "settingsBtn", "exitGameBtn")]
+[sub_resource type="Animation" id="Animation_5f03w"]
+resource_name = "ButtonPressed"
+length = 0.3000100044704974
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture_normal")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.19999999),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("3_t4txf"), ExtResource("5_4l5nk"), ExtResource("6_hnqv4")]
+}
+
+[sub_resource type="Animation" id="Animation_iu8iv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture_normal")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_t4txf")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_j2g7l"]
+_data = {
+&"ButtonPressed": SubResource("Animation_5f03w"),
+&"RESET": SubResource("Animation_iu8iv")
+}
+
+[sub_resource type="Animation" id="Animation_j2g7l"]
+resource_name = "ButtonPressed"
+length = 0.3000100044704974
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture_normal")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.19999999),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("4_3empu"), ExtResource("8_hnqv4"), ExtResource("9_5f03w")]
+}
+
+[sub_resource type="Animation" id="Animation_38sdb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture_normal")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("4_3empu")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7bu0s"]
+_data = {
+&"ButtonPressed": SubResource("Animation_j2g7l"),
+&"RESET": SubResource("Animation_38sdb")
+}
+
+[sub_resource type="Animation" id="Animation_nlww1"]
+resource_name = "ButtonPressed"
+length = 0.3000100044704974
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture_normal")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.19999999),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("5_w08h0"), ExtResource("11_38sdb"), ExtResource("12_7bu0s")]
+}
+
+[sub_resource type="Animation" id="Animation_bt6j0"]
+length = 0.001
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture_normal")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("5_w08h0")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2rvg2"]
+_data = {
+&"ButtonPressed": SubResource("Animation_nlww1"),
+&"RESET": SubResource("Animation_bt6j0")
+}
+
+[sub_resource type="Animation" id="Animation_py8ax"]
+resource_name = "ButtonPressed"
+length = 0.3000100044704974
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture_normal")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.19999999),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("6_rqs10"), ExtResource("14_qnk8d"), ExtResource("15_uciib")]
+}
+
+[sub_resource type="Animation" id="Animation_45nvs"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture_normal")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("6_rqs10")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_w3qru"]
+_data = {
+&"ButtonPressed": SubResource("Animation_py8ax"),
+&"RESET": SubResource("Animation_45nvs")
+}
+
+[node name="MainMenuUI" type="Control" unique_id=1324802174 node_paths=PackedStringArray("startGameBtn", "galleryBtn", "settingsBtn", "exitGameBtn", "mainMenu", "settingsMenu", "pauseMenu")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,50 +181,88 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_0b3v3")
 script = ExtResource("2_c6vtr")
-startGameBtn = NodePath("MarginContainer/VBoxContainer/Start Game")
-galleryBtn = NodePath("MarginContainer/VBoxContainer/Gallery")
-settingsBtn = NodePath("MarginContainer/VBoxContainer/Settings")
-exitGameBtn = NodePath("MarginContainer/VBoxContainer/Exit Game")
+startGameBtn = NodePath("MainMenu/HBoxContainer/VBoxContainer/StartButton")
+galleryBtn = NodePath("MainMenu/HBoxContainer/VBoxContainer/GalleryButton")
+settingsBtn = NodePath("MainMenu/HBoxContainer/VBoxContainer/SettingsButton")
+exitGameBtn = NodePath("MainMenu/HBoxContainer/VBoxContainer/QuitButton")
+mainMenu = NodePath("MainMenu")
+settingsMenu = NodePath("SettingsMenu")
+pauseMenu = NodePath("PauseMenu")
 
-[node name="Backdrop" type="CanvasLayer" parent="." unique_id=1041769745]
-
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2092104801]
+[node name="MainMenu" type="MarginContainer" parent="." unique_id=2092104801]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1879658489]
+[node name="HBoxContainer" type="HBoxContainer" parent="MainMenu" unique_id=1500958851]
 layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMenu/HBoxContainer" unique_id=1879658489]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 12
 alignment = 1
 
-[node name="Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=284797585]
-layout_mode = 2
-text = "A Very Echo Christmas"
-horizontal_alignment = 1
-
-[node name="Start Game" type="Button" parent="MarginContainer/VBoxContainer" unique_id=323757654]
-custom_minimum_size = Vector2(240, 0)
+[node name="StartButton" type="TextureButton" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=213634081 node_paths=PackedStringArray("animationPlayer")]
 layout_mode = 2
 size_flags_horizontal = 4
-text = "Start Game"
+texture_normal = ExtResource("3_t4txf")
+stretch_mode = 4
+script = ExtResource("4_juowy")
+animationPlayer = NodePath("StartButtonAnimation")
 
-[node name="Gallery" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1645366605]
-custom_minimum_size = Vector2(240, 0)
+[node name="StartButtonAnimation" type="AnimationPlayer" parent="MainMenu/HBoxContainer/VBoxContainer/StartButton" unique_id=29640416]
+libraries/ = SubResource("AnimationLibrary_j2g7l")
+
+[node name="SettingsButton" type="TextureButton" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=1265623152 node_paths=PackedStringArray("animationPlayer")]
+layout_mode = 2
+size_flags_horizontal = 8
+texture_normal = ExtResource("4_3empu")
+stretch_mode = 4
+script = ExtResource("4_juowy")
+animationPlayer = NodePath("SettingsButtonAnimationPlayer")
+
+[node name="SettingsButtonAnimationPlayer" type="AnimationPlayer" parent="MainMenu/HBoxContainer/VBoxContainer/SettingsButton" unique_id=1022191503]
+libraries/ = SubResource("AnimationLibrary_7bu0s")
+
+[node name="GalleryButton" type="TextureButton" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=1450289218 node_paths=PackedStringArray("animationPlayer")]
+layout_mode = 2
+size_flags_horizontal = 8
+texture_normal = ExtResource("5_w08h0")
+stretch_mode = 4
+script = ExtResource("4_juowy")
+animationPlayer = NodePath("GalleryButtonAnimationPlayer")
+
+[node name="GalleryButtonAnimationPlayer" type="AnimationPlayer" parent="MainMenu/HBoxContainer/VBoxContainer/GalleryButton" unique_id=400685768]
+libraries/ = SubResource("AnimationLibrary_2rvg2")
+
+[node name="QuitButton" type="TextureButton" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=835179618 node_paths=PackedStringArray("animationPlayer")]
+layout_mode = 2
+size_flags_horizontal = 8
+texture_normal = ExtResource("6_rqs10")
+stretch_mode = 4
+script = ExtResource("4_juowy")
+animationPlayer = NodePath("QuitButtonAnimationPlayer")
+
+[node name="QuitButtonAnimationPlayer" type="AnimationPlayer" parent="MainMenu/HBoxContainer/VBoxContainer/QuitButton" unique_id=1541850782]
+libraries/ = SubResource("AnimationLibrary_w3qru")
+
+[node name="TextureRect" type="TextureRect" parent="MainMenu/HBoxContainer" unique_id=1092675240]
 layout_mode = 2
 size_flags_horizontal = 4
-text = "Gallery"
+size_flags_vertical = 4
+texture = ExtResource("7_q255y")
+stretch_mode = 5
 
-[node name="Settings" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1570278169]
-custom_minimum_size = Vector2(240, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-text = "Settings"
+[node name="SettingsMenu" parent="." unique_id=1096745901 instance=ExtResource("8_w08h0")]
 
-[node name="Exit Game" type="Button" parent="MarginContainer/VBoxContainer" unique_id=734964958]
-custom_minimum_size = Vector2(240, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-text = "Exit Game"
+[node name="PauseMenu" parent="." unique_id=1558052985 instance=ExtResource("9_rqs10")]

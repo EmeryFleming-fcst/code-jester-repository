@@ -10,7 +10,7 @@ public static class AnimationStatics
     public const string JUMP = "Jump";
     
     /* UI Animation Statics */
-    public const string BUTTONPRESSED = "ButtonPressed";
+    public const string BUTTON_PRESSED = "ButtonPressed";
     
     /* ArtMenu Animation Statics */
     public const string FADE_IN = "FadeIn";
