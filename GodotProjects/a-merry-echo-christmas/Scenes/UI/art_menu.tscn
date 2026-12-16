@@ -20,7 +20,8 @@
 
 [sub_resource type="Animation" id="Animation_5q3cb"]
 resource_name = "ClosedGift"
-step = 0.25
+length = 0.4000100059606135
+step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -28,7 +29,7 @@ tracks/0/path = NodePath(".:texture")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.25, 0.5, 0.75),
+"times": PackedFloat32Array(0, 0.099999994, 0.19999999, 0.3),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
 "values": [ExtResource("7_tkg0a"), ExtResource("4_sq1k3"), ExtResource("5_yifgi"), ExtResource("6_a4q5u")]
@@ -36,8 +37,9 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_2cbgy"]
 resource_name = "OpenGift"
+length = 0.4000100059606135
 loop_mode = 1
-step = 0.25
+step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -45,7 +47,7 @@ tracks/0/path = NodePath(".:texture")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.25, 0.5, 0.75),
+"times": PackedFloat32Array(0, 0.099999994, 0.19999999, 0.3),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
 "values": [ExtResource("7_cidu4"), ExtResource("8_njggw"), ExtResource("9_ahutx"), ExtResource("10_obt5h")]
@@ -92,7 +94,8 @@ shadow_offset = Vector2(2, 1)
 
 [sub_resource type="Animation" id="Animation_tkg0a"]
 resource_name = "FadeIn"
-step = 0.25
+length = 0.4000100059606135
+step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -100,7 +103,7 @@ tracks/0/path = NodePath(".:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
+"times": PackedFloat32Array(0, 0.39999998),
 "transitions": PackedFloat32Array(4, 3.8637438),
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
@@ -173,7 +176,8 @@ _data = {
 
 [sub_resource type="Animation" id="Animation_obt5h"]
 resource_name = "ButtonPressed"
-step = 0.33333334
+length = 0.4000100059606135
+step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -181,10 +185,10 @@ tracks/0/path = NodePath("VBoxContainer/HBoxContainerReturn/Return Button:textur
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.33333334, 0.6666667),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.099999994, 0.19999999, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [ExtResource("5_mgijk"), ExtResource("14_njggw"), ExtResource("15_ahutx")]
+"values": [ExtResource("5_mgijk"), ExtResource("14_njggw"), ExtResource("15_ahutx"), ExtResource("5_mgijk")]
 }
 
 [sub_resource type="Animation" id="Animation_bvnj2"]
@@ -210,7 +214,6 @@ _data = {
 
 [node name="ArtMenu" type="CanvasLayer" unique_id=1558052985 node_paths=PackedStringArray("artTexture", "commissionerName", "artistName", "returnBtn", "presentAnimationPlayer", "artworkAnimationPlayer", "buttonAnimationPlayer")]
 process_mode = 3
-visible = false
 script = ExtResource("1_wu82g")
 artTexture = NodePath("ParentNode/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/ImageRectangle")
 commissionerName = NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainerComm/Commissioner Label")

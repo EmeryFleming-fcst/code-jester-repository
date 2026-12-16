@@ -12,7 +12,8 @@
 
 [sub_resource type="Animation" id="Animation_deree"]
 resource_name = "ButtonPressed"
-step = 0.33333334
+length = 0.4000100059606135
+step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -20,7 +21,7 @@ tracks/0/path = NodePath(".:texture_normal")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.33333334, 0.6666667, 1),
+"times": PackedFloat32Array(0, 0.099999994, 0.19999999, 0.3),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
 "values": [ExtResource("4_kdnb7"), ExtResource("5_qyryt"), ExtResource("6_23me3"), ExtResource("4_kdnb7")]
@@ -49,7 +50,8 @@ _data = {
 
 [sub_resource type="Animation" id="Animation_nqqw2"]
 resource_name = "ButtonPressed"
-step = 0.33333334
+length = 0.4000100059606135
+step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -57,7 +59,7 @@ tracks/0/path = NodePath(".:texture_normal")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.33333334, 0.6666667, 1),
+"times": PackedFloat32Array(0, 0.099999994, 0.19999999, 0.3),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
 "values": [ExtResource("5_702e2"), ExtResource("8_deree"), ExtResource("9_yq7um"), ExtResource("5_702e2")]
