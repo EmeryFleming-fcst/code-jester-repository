@@ -15,7 +15,14 @@ public class MObjectPoolModule<T> : IDisposable where T : Node, IPoolableFragmen
     public event EventHandler OnObjectReturned;
     public event EventHandler OnObjectRemoved;
     public event EventHandler OnPoolEmpty;
+    public event EventHandler InitializationCompleted;
     
+    #endregion
+    
+    #region PUBLIC VARIABLES
+
+    public bool IsInitialized { get; private set; }
+
     #endregion
     
     #region PRIVATE VARIABLES
@@ -24,7 +31,9 @@ public class MObjectPoolModule<T> : IDisposable where T : Node, IPoolableFragmen
     private readonly Node rootNode;
     private readonly List<T> allPoolableFragments;
     private readonly List<T> pooledFragments;
+    private readonly List<string> pendingScenePaths = new();
     private readonly bool poolCanExpand;
+    private bool isInitializing;
 
     #endregion
     
@@ -64,20 +73,29 @@ public class MObjectPoolModule<T> : IDisposable where T : Node, IPoolableFragmen
     /// </summary>
     /// <param name="scenes">The packed scenes to pool</param>
     /// <param name="rootNode">The root node where they are to be spawned</param>
-    public MObjectPoolModule(PackedScene[] scenes, Node rootNode)
+    public MObjectPoolModule(string[] scenes, Node rootNode)
     {
         this.rootNode = rootNode;
         poolCanExpand = false;
 
         pooledFragments = new();
         allPoolableFragments = new();
+        pendingScenePaths.AddRange(scenes);
         
-        foreach (PackedScene sceneFragment in scenes)
+        foreach (string scenePath in scenes)
         {
-            T fragment = InstantiateSceneToFragment(sceneFragment);
-            pooledFragments.Add(fragment);
-            allPoolableFragments.Add(fragment);
+            Error error = ResourceLoader.LoadThreadedRequest(
+                scenePath,
+                "PackedScene"
+            );
+
+            if (error != Error.Ok)
+            {
+                GD.PushWarning($"Failed to request scene: {scenePath}");
+            }
         }
+        
+        isInitializing = true;
 
     } // end method
 
@@ -178,11 +196,59 @@ public class MObjectPoolModule<T> : IDisposable where T : Node, IPoolableFragmen
     public void Dispose()
     {
         ClearPool();
+        pendingScenePaths.Clear();
         OnObjectGet = null;
         OnObjectReturned = null;
         OnPoolEmpty = null;
         OnObjectRemoved = null;
-        
+        InitializationCompleted = null;
+
+    } // end method
+    
+    /// <summary>
+    /// Processes the initialization of the scenes.
+    /// </summary>
+    public void ProcessInitialization()
+    {
+        if (!isInitializing) return;
+
+        for (int i = pendingScenePaths.Count - 1; i >= 0; i--)
+        {
+            string scenePath = pendingScenePaths[i];
+            
+            ResourceLoader.ThreadLoadStatus status = ResourceLoader.LoadThreadedGetStatus(scenePath);
+
+            if (status == ResourceLoader.ThreadLoadStatus.Loaded)
+            {
+                PackedScene packedScene = ResourceLoader.LoadThreadedGet(scenePath) as PackedScene;
+
+                if (packedScene != null)
+                {
+                    T fragment = InstantiateSceneToFragment(packedScene);
+                    pooledFragments.Add(fragment);
+                    allPoolableFragments.Add(fragment);
+                }
+                
+                pendingScenePaths.RemoveAt(i);
+                break;
+            }
+
+            if (status == ResourceLoader.ThreadLoadStatus.Failed ||
+                status == ResourceLoader.ThreadLoadStatus.InvalidResource)
+            {
+                GD.PushWarning($"Failed to load scene: {scenePath}");
+                pendingScenePaths.RemoveAt(i);
+            }
+        }
+
+        if (pendingScenePaths.Count == 0)
+        {
+            isInitializing = false;
+            IsInitialized = true;
+            
+            InitializationCompleted?.Invoke(this, EventArgs.Empty);
+        }
+
     } // end method
     
     #endregion

@@ -24,7 +24,7 @@ public partial class MActorSpawningModule : Marker2D, IProcessingFragment
     #region EXPORT VARIABLES
 
     [ExportGroup("Scenes")] 
-    [Export] private PackedScene[] scenes;
+    [Export] private string[] scenes;
     
     [ExportGroup("Settings")] 
     [Export] public bool IsOneShot { get; set; }
@@ -44,7 +44,7 @@ public partial class MActorSpawningModule : Marker2D, IProcessingFragment
 
     private Node parentNode;
     private MObjectPoolModule<FPoolableActorFragment> objectPool;
-    private List<PackedScene> sceneFragments;
+    private List<string> sceneFragments;
     private double timeElapsed;
     private double currentDelay;
     private bool isActorReadyToSpawn;
@@ -89,6 +89,12 @@ public partial class MActorSpawningModule : Marker2D, IProcessingFragment
     /// <inheritdoc/>
     public void PhysicsProcess(double delta)
     {
+        if (!objectPool.IsInitialized)
+        {
+            objectPool.ProcessInitialization();
+            return;
+        }
+        
         // Lock process for processing.
         if (isActorReadyToSpawn) return;
         
@@ -168,7 +174,7 @@ public partial class MActorSpawningModule : Marker2D, IProcessingFragment
     /// <param name="spawnNode">The node the fragment is added as a child to. Default to this node</param>
     /// <param name="spawnDirection">The direction the spawned object should be facing</param>
     public void Initialize(PSpawningModuleParams spawnParams, float minDelay = 0.0f, float maxDelay = 0.0f,
-        PackedScene[] spawnFragments = null, Vector2 spawnDirection = default, Vector2 spawnPoint = default, 
+        string[] spawnFragments = null, Vector2 spawnDirection = default, Vector2 spawnPoint = default, 
         Node spawnNode = null)
     {
         // Use SpawningModuleParams to get setting values.
@@ -308,8 +314,8 @@ public partial class MActorSpawningModule : Marker2D, IProcessingFragment
         if (ObjectsPooled) return null;
         
         if(sceneFragments == null || sceneFragments.Count == 0) return null;
-        
-        FActorSpawningFragment fragment = sceneFragments[index].InstantiateOrNull<FActorSpawningFragment>();
+
+        FActorSpawningFragment fragment = GD.Load<FActorSpawningFragment>(sceneFragments[index]);
 
         if (fragment != null)
         {

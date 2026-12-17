@@ -17,23 +17,23 @@ public partial class LevelLoader : Node
 {
     #region PACKED SCENES
     
-    private static readonly PackedScene[] EnemyActors =
+    private static readonly string[] EnemyActors =
     [
-        GD.Load<PackedScene>("res://Scenes/Actors/NPCs/cheetah.tscn"),
-        GD.Load<PackedScene>("res://Scenes/Actors/NPCs/cixia.tscn"),
-        GD.Load<PackedScene>("res://Scenes/Actors/NPCs/doom.tscn"),
-        GD.Load<PackedScene>("res://Scenes/Actors/NPCs/hunter.tscn"),
-        GD.Load<PackedScene>("res://Scenes/Actors/NPCs/jem.tscn"),
-        GD.Load<PackedScene>("res://Scenes/Actors/NPCs/nushi.tscn"),
-        GD.Load<PackedScene>("res://Scenes/Actors/NPCs/orange.tscn"),
-        GD.Load<PackedScene>("res://Scenes/Actors/NPCs/perpetual.tscn"),
-        GD.Load<PackedScene>("res://Scenes/Actors/NPCs/platypustom.tscn"),
-        GD.Load<PackedScene>("res://Scenes/Actors/NPCs/ryzen.tscn"),
-        GD.Load<PackedScene>("res://Scenes/Actors/NPCs/ace.tscn"),
-        GD.Load<PackedScene>("res://Scenes/Actors/NPCs/actualSatan.tscn"),
-        GD.Load<PackedScene>("res://Scenes/Actors/NPCs/gilcongane.tscn"),
-        GD.Load<PackedScene>("res://Scenes/Actors/NPCs/promi_sing.tscn"),
-        GD.Load<PackedScene>("res://Scenes/Actors/NPCs/konzu.tscn")
+        "res://Scenes/Actors/NPCs/cheetah.tscn",
+        "res://Scenes/Actors/NPCs/cixia.tscn",
+        "res://Scenes/Actors/NPCs/doom.tscn",
+        "res://Scenes/Actors/NPCs/hunter.tscn",
+        "res://Scenes/Actors/NPCs/jem.tscn",
+        "res://Scenes/Actors/NPCs/nushi.tscn",
+        "res://Scenes/Actors/NPCs/orange.tscn",
+        "res://Scenes/Actors/NPCs/perpetual.tscn",
+        "res://Scenes/Actors/NPCs/platypustom.tscn",
+        "res://Scenes/Actors/NPCs/ryzen.tscn",
+        "res://Scenes/Actors/NPCs/ace.tscn",
+        "res://Scenes/Actors/NPCs/actualSatan.tscn",
+        "res://Scenes/Actors/NPCs/gilcongane.tscn",
+        "res://Scenes/Actors/NPCs/promi_sing.tscn",
+        "res://Scenes/Actors/NPCs/konzu.tscn"
     ];
     
     #endregion
@@ -67,10 +67,6 @@ public partial class LevelLoader : Node
     [Export] private PauseMenu pauseMenu;
     [Export] private ArtMenu artMenu;
     [Export] private VictoryMenu victoryMenu;
-    
-    /// <summary>
-    /// TODO: Get Gallery Unlock set up
-    /// </summary>
 
     #endregion
     
@@ -184,8 +180,8 @@ public partial class LevelLoader : Node
     {
         Random.Shared.Shuffle(EnemyActors);
         int midPoint = EnemyActors.Length / 2;
-        PackedScene[] firstHalf = EnemyActors[..midPoint];
-        PackedScene[] secondHalf = EnemyActors[midPoint..];
+        string[] firstHalf = EnemyActors[..midPoint];
+        string[] secondHalf = EnemyActors[midPoint..];
         
         leftActorSpawningModule.Initialize(
             PSpawningModuleParams.IndefinitePooled,
