@@ -201,8 +201,15 @@ public partial class MainMenu : Control
         }
         else if (galleryMenu.Visible)
         {
-            galleryMenu.SetVisible(false);
-            mainMenu.SetVisible(true);
+            if (galleryMenu.IsCloseUpMenuEnabled)
+            {
+                galleryMenu.ExitGalleryMenuPopup();
+            }
+            else
+            {
+                galleryMenu.SetVisible(false);
+                mainMenu.SetVisible(true);
+            }
         }
         else
         {

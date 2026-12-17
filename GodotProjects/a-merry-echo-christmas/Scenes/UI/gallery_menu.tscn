@@ -97,7 +97,10 @@ _data = {
 &"RESET": SubResource("Animation_5b1dk")
 }
 
-[node name="GalleryMenu" type="CanvasLayer" unique_id=1558052985 node_paths=PackedStringArray("galleryButtons", "galleryImage", "returnButton", "commissionerLabel", "artistLabel")]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n1vyy"]
+bg_color = Color(0, 0, 0, 0.84313726)
+
+[node name="GalleryMenu" type="CanvasLayer" unique_id=1558052985 node_paths=PackedStringArray("galleryButtons", "galleryImage", "returnButton", "commissionerLabel", "artistLabel", "closeUpMenu", "closeUpGalleryImage")]
 process_mode = 3
 visible = false
 script = ExtResource("1_k2ed6")
@@ -106,6 +109,8 @@ galleryImage = NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/
 returnButton = NodePath("ParentNode/MarginContainer/VBoxContainer/ReturnButton")
 commissionerLabel = NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainerComm/Commissioner Label")
 artistLabel = NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainerArt/Artist Label")
+closeUpMenu = NodePath("CloseUpMenu")
+closeUpGalleryImage = NodePath("CloseUpMenu/MarginContainer/TextureRect")
 
 [node name="ParentNode" type="Control" parent="." unique_id=310425187]
 layout_mode = 3
@@ -169,7 +174,7 @@ theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
 [node name="ImageRectangle" type="TextureRect" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/PanelContainer/MarginContainer" unique_id=1797754254]
-texture_filter = 4
+texture_filter = 2
 custom_minimum_size = Vector2(300, 220)
 layout_mode = 2
 texture = ExtResource("12_67c54")
@@ -691,3 +696,39 @@ modulationAlphaValue = 0.8
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="ParentNode/MarginContainer/VBoxContainer/ReturnButton" unique_id=1795506357]
 libraries/ = SubResource("AnimationLibrary_bcn4o")
+
+[node name="CloseUpMenu" type="Control" parent="." unique_id=862259041]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="CloseUpMenu" unique_id=229324392]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_n1vyy")
+
+[node name="MarginContainer" type="MarginContainer" parent="CloseUpMenu" unique_id=1151211574]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="TextureRect" type="TextureRect" parent="CloseUpMenu/MarginContainer" unique_id=1737572644]
+texture_filter = 2
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5

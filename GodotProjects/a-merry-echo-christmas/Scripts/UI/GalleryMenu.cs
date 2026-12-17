@@ -29,6 +29,14 @@ public partial class GalleryMenu : CanvasLayer
     [Export] private CAnimatedTextureButton returnButton;
     [Export] private Label commissionerLabel;
     [Export] private Label artistLabel;
+    [Export] private Control closeUpMenu;
+    [Export] private TextureRect closeUpGalleryImage;
+
+    #endregion
+    
+    #region PROPERTIES
+
+    public bool IsCloseUpMenuEnabled { get; private set; }
 
     #endregion
     
@@ -49,6 +57,15 @@ public partial class GalleryMenu : CanvasLayer
         {
             button.OnButtonPressed += HandleOnGalleryButtonPressed;
         }
+
+        // Add mouse signals to the image.
+        galleryImage.MouseFilter = Control.MouseFilterEnum.Stop;
+        galleryImage.GuiInput += HandleOnGalleryImageMouseInput;
+        closeUpMenu.SetVisible(false);
+        
+        // Add mouse signal to the panel.
+        closeUpGalleryImage.MouseFilter = Control.MouseFilterEnum.Stop;
+        closeUpGalleryImage.GuiInput += HandleOnGalleryImageMouseInput;
         
         base._Ready();
         
@@ -65,6 +82,8 @@ public partial class GalleryMenu : CanvasLayer
         }
 
         OnReadyToReturnToMainMenu = null;
+        galleryImage.GuiInput -= HandleOnGalleryImageMouseInput;
+        closeUpGalleryImage.GuiInput -= HandleOnGalleryImageMouseInput;
         
         base._ExitTree();
         
@@ -82,6 +101,26 @@ public partial class GalleryMenu : CanvasLayer
         activeKey = galleryButtons[0].GiftTag;
         LoadGalleryImageData(activeKey);
         SetVisible(true);
+        IsCloseUpMenuEnabled = false;
+        
+    } // end method
+
+    /// <summary>
+    /// Exits the gallery menu.
+    /// </summary>
+    public void ExitGalleryMenu()
+    {
+        SetVisible(false);
+        
+    } // end method
+
+    /// <summary>
+    /// Exits the gallery menu popup.
+    /// </summary>
+    public void ExitGalleryMenuPopup()
+    {
+        IsCloseUpMenuEnabled = false;
+        closeUpMenu.SetVisible(false);
         
     } // end method
     
@@ -128,6 +167,33 @@ public partial class GalleryMenu : CanvasLayer
         commissionerLabel.Text = COMMISSIONER_PREFIX + newData.CommissionerName;
         artistLabel.Text = ARTIST_PREFIX + newData.ArtistName;
 
+    } // end method
+
+    /// <summary>
+    /// Handler for a mouse input event fired by the texture rect.
+    /// </summary>
+    /// <param name="event">The type of event that was fired</param>
+    private void HandleOnGalleryImageMouseInput(InputEvent @event)
+    {
+        if (@event is InputEventMouseButton mouseButton)
+        {
+            // Ensure the left mouse button was pressed.
+            if (mouseButton.ButtonIndex == MouseButton.Left && mouseButton.Pressed)
+            {
+                if (!IsCloseUpMenuEnabled)
+                {
+                    IsCloseUpMenuEnabled = true;
+                    closeUpGalleryImage.Texture = galleryImage.Texture;
+                    closeUpMenu.SetVisible(true);
+                }
+                else
+                {
+                    IsCloseUpMenuEnabled = false;
+                    closeUpMenu.SetVisible(false);
+                }
+            }
+        }
+        
     } // end method
     
     #endregion

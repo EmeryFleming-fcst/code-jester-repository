@@ -287,7 +287,7 @@ theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
 [node name="ImageRectangle" type="TextureRect" parent="ParentNode/MarginContainer/VBoxContainer/PanelContainer/MarginContainer" unique_id=1797754254]
-texture_filter = 4
+texture_filter = 2
 custom_minimum_size = Vector2(400, 220)
 layout_mode = 2
 texture = ExtResource("3_wu82g")
