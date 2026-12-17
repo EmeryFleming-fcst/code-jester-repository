@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://cjyhicmfv0and" path="res://Assets/User Interface/MainMenu/Gallery3.png" id="12_7bu0s"]
 [ext_resource type="Texture2D" uid="uid://c1jxjfhepqgle" path="res://Assets/User Interface/MainMenu/Quit2.png" id="14_qnk8d"]
 [ext_resource type="Texture2D" uid="uid://dfl6le5lws113" path="res://Assets/User Interface/MainMenu/Quit3.png" id="15_uciib"]
+[ext_resource type="PackedScene" uid="uid://o7fe5cvi8ugt" path="res://Scenes/UI/gallery_menu.tscn" id="19_7bu0s"]
 
 [sub_resource type="Animation" id="Animation_5f03w"]
 resource_name = "ButtonPressed"
@@ -172,7 +173,7 @@ _data = {
 &"RESET": SubResource("Animation_45nvs")
 }
 
-[node name="MainMenuUI" type="Control" unique_id=1324802174 node_paths=PackedStringArray("startGameBtn", "galleryBtn", "settingsBtn", "exitGameBtn", "mainMenu", "settingsMenu", "pauseMenu")]
+[node name="MainMenuUI" type="Control" unique_id=1324802174 node_paths=PackedStringArray("startGameBtn", "galleryBtn", "settingsBtn", "exitGameBtn", "mainMenu", "settingsMenu", "pauseMenu", "galleryMenu")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -188,6 +189,7 @@ exitGameBtn = NodePath("MainMenu/HBoxContainer/VBoxContainer/QuitButton")
 mainMenu = NodePath("MainMenu")
 settingsMenu = NodePath("SettingsMenu")
 pauseMenu = NodePath("PauseMenu")
+galleryMenu = NodePath("GalleryMenu")
 
 [node name="MainMenu" type="MarginContainer" parent="." unique_id=2092104801]
 layout_mode = 1
@@ -219,6 +221,7 @@ texture_normal = ExtResource("3_t4txf")
 stretch_mode = 4
 script = ExtResource("4_juowy")
 animationPlayer = NodePath("StartButtonAnimation")
+modulationAlphaValue = 0.8
 
 [node name="StartButtonAnimation" type="AnimationPlayer" parent="MainMenu/HBoxContainer/VBoxContainer/StartButton" unique_id=29640416]
 libraries/ = SubResource("AnimationLibrary_j2g7l")
@@ -230,6 +233,7 @@ texture_normal = ExtResource("4_3empu")
 stretch_mode = 4
 script = ExtResource("4_juowy")
 animationPlayer = NodePath("SettingsButtonAnimationPlayer")
+modulationAlphaValue = 0.8
 
 [node name="SettingsButtonAnimationPlayer" type="AnimationPlayer" parent="MainMenu/HBoxContainer/VBoxContainer/SettingsButton" unique_id=1022191503]
 libraries/ = SubResource("AnimationLibrary_7bu0s")
@@ -241,6 +245,7 @@ texture_normal = ExtResource("5_w08h0")
 stretch_mode = 4
 script = ExtResource("4_juowy")
 animationPlayer = NodePath("GalleryButtonAnimationPlayer")
+modulationAlphaValue = 0.8
 
 [node name="GalleryButtonAnimationPlayer" type="AnimationPlayer" parent="MainMenu/HBoxContainer/VBoxContainer/GalleryButton" unique_id=400685768]
 libraries/ = SubResource("AnimationLibrary_2rvg2")
@@ -252,6 +257,7 @@ texture_normal = ExtResource("6_rqs10")
 stretch_mode = 4
 script = ExtResource("4_juowy")
 animationPlayer = NodePath("QuitButtonAnimationPlayer")
+modulationAlphaValue = 0.8
 
 [node name="QuitButtonAnimationPlayer" type="AnimationPlayer" parent="MainMenu/HBoxContainer/VBoxContainer/QuitButton" unique_id=1541850782]
 libraries/ = SubResource("AnimationLibrary_w3qru")
@@ -266,3 +272,5 @@ stretch_mode = 5
 [node name="SettingsMenu" parent="." unique_id=1096745901 instance=ExtResource("8_w08h0")]
 
 [node name="PauseMenu" parent="." unique_id=1558052985 instance=ExtResource("9_rqs10")]
+
+[node name="GalleryMenu" parent="." unique_id=73764127 instance=ExtResource("19_7bu0s")]

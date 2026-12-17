@@ -6,8 +6,9 @@ namespace Chimera.Utilities;
 /// </summary>
 public class ArtworkData
 {
+    public string ArtWorkTexturePath { get; init; }
+    public string CommissionerName  { get; init; }
+    public string ArtistName { get; init; }
     public Texture2D ArtWorkTexture { get; set; }
-    public string CommissionerName  { get; set; }
-    public string ArtistName { get; set; }
 
 } // end method

@@ -1,7 +1,9 @@
 using Godot;
 using System;
+using Chimera.Components;
 using Chimera.Statics;
 using Chimera.Utilities;
+namespace Chimera.UI;
 
 /// <summary>
 /// A class used by the art system menu to display information about
@@ -27,10 +29,9 @@ public partial class ArtMenu : CanvasLayer
     [Export] private TextureRect artTexture;
     [Export] private Label commissionerName;
     [Export] private Label artistName;
-    [Export] private TextureButton returnBtn;
+    [Export] private CAnimatedTextureButton returnBtn;
     [Export] private AnimationPlayer presentAnimationPlayer;
     [Export] private AnimationPlayer artworkAnimationPlayer;
-    [Export] private AnimationPlayer buttonAnimationPlayer;
 
     #endregion
     
@@ -39,9 +40,8 @@ public partial class ArtMenu : CanvasLayer
     /// <inheritdoc/>
     public override void _Ready()
     {
-        returnBtn.Pressed += HandleOnReturnButtonPressed;
+        returnBtn.OnButtonAnimationEnded += HandleOnReturnButtonAnimationFinished;
         presentAnimationPlayer.AnimationFinished += HandleOnAnimationFinished;
-        buttonAnimationPlayer.AnimationFinished += HandleOnReturnButtonAnimationFinished;
         
         SetArtworkInformation("Jem");
         LoadArtworkDisplay();
@@ -53,9 +53,8 @@ public partial class ArtMenu : CanvasLayer
     /// <inheritdoc/>
     public override void _ExitTree()
     {
-        returnBtn.Pressed -= HandleOnReturnButtonPressed;
+        returnBtn.OnButtonAnimationEnded -= HandleOnReturnButtonAnimationFinished;
         presentAnimationPlayer.AnimationFinished -= HandleOnAnimationFinished;
-        buttonAnimationPlayer.AnimationFinished -= HandleOnReturnButtonAnimationFinished;
         OnReadyToClose = null;
         
         base._ExitTree();
@@ -97,13 +96,15 @@ public partial class ArtMenu : CanvasLayer
     #endregion
     
     #region PRIVATE METHODS
-
+    
     /// <summary>
-    /// Handler for when the button pressed event is fired by close button.
+    /// Handler for when the OnAnimationFinished event if fired from the animated texture button.
     /// </summary>
-    private void HandleOnReturnButtonPressed()
+    /// <param name="sender">The object that fired the event</param>
+    /// <param name="args">The arguments passed by the sender</param>
+    private void HandleOnReturnButtonAnimationFinished(object sender, EventArgs args)
     {
-        buttonAnimationPlayer.Play(AnimationStatics.BUTTON_PRESSED);
+        OnReadyToClose?.Invoke(this, EventArgs.Empty);
         
     } // end method
     
@@ -118,17 +119,6 @@ public partial class ArtMenu : CanvasLayer
 
         presentAnimationPlayer.Play(AnimationStatics.OPEN_GIFT);
         artworkAnimationPlayer.Play(AnimationStatics.FADE_IN);
-        
-    } // end method
-
-    /// <summary>
-    /// Handles the OnAnimationFinished event sent by the animation player.
-    /// </summary>
-    /// <param name="animationName">The name of the previous animation</param>
-    private void HandleOnReturnButtonAnimationFinished(StringName animationName)
-    {
-        OnReadyToClose?.Invoke(this, EventArgs.Empty);
-        buttonAnimationPlayer.Stop();
         
     } // end method
     

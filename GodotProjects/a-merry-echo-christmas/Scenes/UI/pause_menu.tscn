@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dxbl2fu1kwbvu" path="res://Assets/User Interface/Quit/y.png" id="4_kdnb7"]
 [ext_resource type="Texture2D" uid="uid://qhgqqjle28bl" path="res://Assets/User Interface/Quit/n.png" id="5_702e2"]
 [ext_resource type="Texture2D" uid="uid://dys2quk20qrcc" path="res://Assets/User Interface/Quit/y2.png" id="5_qyryt"]
+[ext_resource type="Script" uid="uid://b3im6epufcmy" path="res://Scripts/Components/CAnimatedTextureButton.cs" id="5_yq7um"]
 [ext_resource type="Texture2D" uid="uid://dxawdpb6hgwj" path="res://Assets/User Interface/Quit/y3.png" id="6_23me3"]
 [ext_resource type="Texture2D" uid="uid://mllpvqyxtses" path="res://Assets/User Interface/Quit/n2.png" id="8_deree"]
 [ext_resource type="Texture2D" uid="uid://tuxtmu2gb1uc" path="res://Assets/User Interface/Quit/n3.png" id="9_yq7um"]
@@ -86,14 +87,12 @@ _data = {
 &"RESET": SubResource("Animation_hanoc")
 }
 
-[node name="PauseMenu" type="CanvasLayer" unique_id=1558052985 node_paths=PackedStringArray("yesBtn", "noBtn", "yesButtonAnimationPlayer", "noButtonAnimationPlayer")]
+[node name="PauseMenu" type="CanvasLayer" unique_id=1558052985 node_paths=PackedStringArray("yesBtn", "noBtn")]
 process_mode = 3
 visible = false
 script = ExtResource("1_8rf44")
 yesBtn = NodePath("InterfaceParent/Panel/VBoxContainer/HBoxContainer/YesButton")
 noBtn = NodePath("InterfaceParent/Panel/VBoxContainer/HBoxContainer/NoButton")
-yesButtonAnimationPlayer = NodePath("InterfaceParent/Panel/VBoxContainer/HBoxContainer/YesButton/YesButtonPressed")
-noButtonAnimationPlayer = NodePath("InterfaceParent/Panel/VBoxContainer/HBoxContainer/NoButton/NoButtonPressed")
 
 [node name="InterfaceParent" type="Control" parent="." unique_id=310425187]
 layout_mode = 3
@@ -156,24 +155,30 @@ layout_mode = 2
 theme_override_constants/separation = 125
 alignment = 1
 
-[node name="YesButton" type="TextureButton" parent="InterfaceParent/Panel/VBoxContainer/HBoxContainer" unique_id=27477231]
+[node name="YesButton" type="TextureButton" parent="InterfaceParent/Panel/VBoxContainer/HBoxContainer" unique_id=27477231 node_paths=PackedStringArray("animationPlayer")]
 layout_mode = 2
 size_flags_horizontal = 4
 action_mode = 0
 texture_normal = ExtResource("4_kdnb7")
 texture_pressed = ExtResource("4_kdnb7")
 stretch_mode = 5
+script = ExtResource("5_yq7um")
+animationPlayer = NodePath("YesButtonPressed")
+modulationAlphaValue = 0.8
 
 [node name="YesButtonPressed" type="AnimationPlayer" parent="InterfaceParent/Panel/VBoxContainer/HBoxContainer/YesButton" unique_id=2068009110]
 libraries/ = SubResource("AnimationLibrary_nqqw2")
 
-[node name="NoButton" type="TextureButton" parent="InterfaceParent/Panel/VBoxContainer/HBoxContainer" unique_id=493404791]
+[node name="NoButton" type="TextureButton" parent="InterfaceParent/Panel/VBoxContainer/HBoxContainer" unique_id=493404791 node_paths=PackedStringArray("animationPlayer")]
 layout_mode = 2
 size_flags_horizontal = 4
 action_mode = 0
 texture_normal = ExtResource("5_702e2")
 texture_pressed = ExtResource("5_702e2")
 stretch_mode = 5
+script = ExtResource("5_yq7um")
+animationPlayer = NodePath("NoButtonPressed")
+modulationAlphaValue = 0.8
 
 [node name="NoButtonPressed" type="AnimationPlayer" parent="InterfaceParent/Panel/VBoxContainer/HBoxContainer/NoButton" unique_id=1025303901]
 libraries/ = SubResource("AnimationLibrary_kxh81")

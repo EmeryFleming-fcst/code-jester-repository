@@ -1,6 +1,6 @@
 using Godot;
 using System;
-using Chimera.Statics;
+using Chimera.Components;
 
 /// <summary>
 /// A class used for a victory menu containing a return to menu button.
@@ -15,8 +15,7 @@ public partial class VictoryMenu : CanvasLayer
     
     #region EXPORT VARIABLES
 
-    [Export] private TextureButton mainMenuBtn;
-    [Export] private AnimationPlayer animationPlayer;
+    [Export] private CAnimatedTextureButton mainMenuBtn;
 
     #endregion
 
@@ -25,8 +24,7 @@ public partial class VictoryMenu : CanvasLayer
     /// <inheritdoc/>
     public override void _Ready()
     {
-        mainMenuBtn.Pressed += HandleMainMenuBtnPressed;
-        animationPlayer.AnimationFinished += HandleOnAnimationFinished;
+        mainMenuBtn.OnButtonAnimationEnded += HandleOnMainMenuButtonAnimationEnded;
         
         base._Ready();
         
@@ -35,8 +33,7 @@ public partial class VictoryMenu : CanvasLayer
     /// <inheritdoc/>
     public override void _ExitTree()
     {
-        mainMenuBtn.Pressed -= HandleMainMenuBtnPressed;
-        animationPlayer.AnimationFinished -= HandleOnAnimationFinished;
+        mainMenuBtn.OnButtonAnimationEnded -= HandleOnMainMenuButtonAnimationEnded;
         OnReadyToReturnToMainMenu = null;
         base._ExitTree();
         
@@ -45,25 +42,10 @@ public partial class VictoryMenu : CanvasLayer
     #endregion
     
     #region PRIVATE METHODS
-
-    /// <summary>
-    /// Handler for the button pressed event
-    /// fired from the Main Menu button.
-    /// </summary>
-    private void HandleMainMenuBtnPressed()
+    
+    private void HandleOnMainMenuButtonAnimationEnded(object sender, EventArgs args)
     {
-        animationPlayer.Play(AnimationStatics.BUTTON_PRESSED);
-        
-    } // end method
-
-    /// <summary>
-    /// Handler for the AnimationFinished event fired by the animation player.
-    /// </summary>
-    /// <param name="animationName">The name of the animation</param>
-    private void HandleOnAnimationFinished(StringName animationName)
-    {
-        OnReadyToReturnToMainMenu?.Invoke(this, EventArgs.Empty);
-        animationPlayer.Stop();
+        OnReadyToReturnToMainMenu?.Invoke(this, args);
         
     } // end method
     

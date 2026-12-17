@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bgd141ureggud" path="res://Assets/User Interface/Return.png" id="3_0tlti"]
 [ext_resource type="Texture2D" uid="uid://xavscg1kygxc" path="res://Assets/User Interface/Return2.png" id="4_gixpg"]
 [ext_resource type="Texture2D" uid="uid://bwdobysdet4jb" path="res://Assets/User Interface/Return3.png" id="5_e2t0y"]
+[ext_resource type="Script" uid="uid://b3im6epufcmy" path="res://Scripts/Components/CAnimatedTextureButton.cs" id="5_vbdkd"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_n1vyy"]
 font = ExtResource("2_0tlti")
@@ -54,12 +55,11 @@ _data = {
 &"RESET": SubResource("Animation_yq7um")
 }
 
-[node name="VictoryMenu" type="CanvasLayer" unique_id=1558052985 node_paths=PackedStringArray("mainMenuBtn", "animationPlayer")]
+[node name="VictoryMenu" type="CanvasLayer" unique_id=1558052985 node_paths=PackedStringArray("mainMenuBtn")]
 process_mode = 3
 visible = false
 script = ExtResource("1_gixpg")
 mainMenuBtn = NodePath("InterfaceParent/Panel/VBoxContainer/HBoxContainer/ReturnButton")
-animationPlayer = NodePath("InterfaceParent/Panel/VBoxContainer/HBoxContainer/ReturnButton/ReturnButtonPressed")
 
 [node name="InterfaceParent" type="Control" parent="." unique_id=310425187]
 layout_mode = 3
@@ -121,12 +121,15 @@ layout_mode = 2
 theme_override_constants/separation = 125
 alignment = 1
 
-[node name="ReturnButton" type="TextureButton" parent="InterfaceParent/Panel/VBoxContainer/HBoxContainer" unique_id=27477231]
+[node name="ReturnButton" type="TextureButton" parent="InterfaceParent/Panel/VBoxContainer/HBoxContainer" unique_id=27477231 node_paths=PackedStringArray("animationPlayer")]
 layout_mode = 2
 size_flags_horizontal = 4
 action_mode = 0
 texture_normal = ExtResource("3_0tlti")
 stretch_mode = 5
+script = ExtResource("5_vbdkd")
+animationPlayer = NodePath("ReturnButtonPressed")
+modulationAlphaValue = 0.8
 
 [node name="ReturnButtonPressed" type="AnimationPlayer" parent="InterfaceParent/Panel/VBoxContainer/HBoxContainer/ReturnButton" unique_id=2068009110]
 libraries/ = SubResource("AnimationLibrary_nqqw2")

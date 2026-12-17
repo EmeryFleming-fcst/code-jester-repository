@@ -16,7 +16,7 @@ public static class ArtworkStatics
             "Cheetah",
             new ArtworkData // TODO
             {
-                ArtWorkTexture = GD.Load<Texture2D>("res://Assets/DELETELATER/6b1da446804fe_og.jpg"),
+                ArtWorkTexturePath = "res://Assets/DELETELATER/6b1da446804fe_og.jpg",
                 CommissionerName = "CheetahDude",
                 ArtistName = "Pipi"
             }
@@ -25,7 +25,7 @@ public static class ArtworkStatics
             "Cixia",
             new ArtworkData
             {
-                ArtWorkTexture = GD.Load<Texture2D>("res://Assets/Gifts/cixevyn_volts_gift_by_genie.jpg"),
+                ArtWorkTexturePath = "res://Assets/Gifts/cixevyn_volts_gift_by_genie.jpg",
                 CommissionerName = "Cixia",
                 ArtistName = "Genie"
             }
@@ -34,7 +34,7 @@ public static class ArtworkStatics
             "Doom",
             new ArtworkData
             {
-                ArtWorkTexture = GD.Load<Texture2D>("res://Assets/Gifts/Doomturkey_gift_by_Nymph_Rhythm.png"),
+                ArtWorkTexturePath = "res://Assets/Gifts/Doomturkey_gift_by_Nymph_Rhythm.png",
                 CommissionerName = "Doomturkey",
                 ArtistName = "Nymph Rhythm"
             }
@@ -43,7 +43,7 @@ public static class ArtworkStatics
             "Hunter",
             new ArtworkData
             {
-                ArtWorkTexture = GD.Load<Texture2D>("res://Assets/Gifts/WeaponHunterX.jpg"),
+                ArtWorkTexturePath = "res://Assets/Gifts/WeaponHunterX.jpg",
                 CommissionerName = "WeaponHunterX",
                 ArtistName = "WeaponHunterX"
             }
@@ -52,7 +52,7 @@ public static class ArtworkStatics
             "Jem",
             new ArtworkData
             {
-                ArtWorkTexture = GD.Load<Texture2D>("res://Assets/Gifts/44jem44_AND_NushiSushi_gift_by_Haniriko.png"),
+                ArtWorkTexturePath = "res://Assets/Gifts/44jem44_AND_NushiSushi_gift_by_Haniriko.png",
                 CommissionerName = "44jem44 and NushiSushi",
                 ArtistName = "Haniriko"
             }
@@ -61,7 +61,7 @@ public static class ArtworkStatics
             "Nushi",
             new ArtworkData
             {
-                ArtWorkTexture = GD.Load<Texture2D>("res://Assets/Gifts/44jem44_AND_NushiSushi_gift_by_Haniriko.png"),
+                ArtWorkTexturePath = "res://Assets/Gifts/44jem44_AND_NushiSushi_gift_by_Haniriko.png",
                 CommissionerName = "NushiSushi and 44jem44",
                 ArtistName = "Haniriko"
             }
@@ -70,7 +70,7 @@ public static class ArtworkStatics
             "Orange",
             new ArtworkData
             {
-                ArtWorkTexture = GD.Load<Texture2D>("res://Assets/Gifts/Orange_gift_by_himeyamayuri.png"),
+                ArtWorkTexturePath = "res://Assets/Gifts/Orange_gift_by_himeyamayuri.png",
                 CommissionerName = "Orange",
                 ArtistName = "Himeyamayuri"
             }
@@ -79,7 +79,7 @@ public static class ArtworkStatics
             "Perpetual", // TODO
             new ArtworkData
             {
-                ArtWorkTexture = GD.Load<Texture2D>("res://Assets/DELETELATER/6b1da446804fe_og.jpg"),
+                ArtWorkTexturePath = "res://Assets/DELETELATER/6b1da446804fe_og.jpg",
                 CommissionerName = "PerpetualFlaw",
                 ArtistName = "Pipi"
             }
@@ -88,7 +88,7 @@ public static class ArtworkStatics
             "Ryzen",
             new ArtworkData
             {
-                ArtWorkTexture = GD.Load<Texture2D>("res://Assets/Gifts/ryzen_gift_by_ZinniaFloof.png"),
+                ArtWorkTexturePath = "res://Assets/Gifts/ryzen_gift_by_ZinniaFloof.png",
                 CommissionerName = "Ryzen",
                 ArtistName = "ZinniaFloof"
             }
@@ -97,7 +97,7 @@ public static class ArtworkStatics
             "Platy",
             new ArtworkData
             {
-                ArtWorkTexture = GD.Load<Texture2D>("res://Assets/Gifts/platypustom_gift_by_mame.jpg"),
+                ArtWorkTexturePath = "res://Assets/Gifts/platypustom_gift_by_mame.jpg",
                 CommissionerName = "Platyplustom",
                 ArtistName = "Mame"
             }
@@ -106,7 +106,7 @@ public static class ArtworkStatics
             "Gilcongane", // TODO
             new ArtworkData
             {
-                ArtWorkTexture = GD.Load<Texture2D>("res://Assets/DELETELATER/6b1da446804fe_og.jpg"),
+                ArtWorkTexturePath = "res://Assets/DELETELATER/6b1da446804fe_og.jpg",
                 CommissionerName = "Gilcongane",
                 ArtistName = "Pipi"
             }
@@ -115,7 +115,7 @@ public static class ArtworkStatics
             "ActualSatan", // TODO
             new ArtworkData
             {
-                ArtWorkTexture = GD.Load<Texture2D>("res://Assets/DELETELATER/6b1da446804fe_og.jpg"),
+                ArtWorkTexturePath = "res://Assets/DELETELATER/6b1da446804fe_og.jpg",
                 CommissionerName = "ActualSatan",
                 ArtistName = "Pipi"
             }
@@ -124,7 +124,7 @@ public static class ArtworkStatics
             "Ace", // TODO
             new ArtworkData
             {
-                ArtWorkTexture = GD.Load<Texture2D>("res://Assets/DELETELATER/6b1da446804fe_og.jpg"),
+                ArtWorkTexturePath = "res://Assets/DELETELATER/6b1da446804fe_og.jpg",
                 CommissionerName = "Ace",
                 ArtistName = "Pipi"
             }
@@ -133,9 +133,18 @@ public static class ArtworkStatics
             "Promising", // TODO
             new ArtworkData
             {
-                ArtWorkTexture = GD.Load<Texture2D>("res://Assets/DELETELATER/6b1da446804fe_og.jpg"),
+                ArtWorkTexturePath = "res://Assets/DELETELATER/6b1da446804fe_og.jpg",
                 CommissionerName = "Promi-sing",
                 ArtistName = "Pipi"
+            }
+        },
+        {
+            "Konzu",
+            new ArtworkData
+            {
+                ArtWorkTexturePath = "res://Assets/Gifts/Konzu_gift_Echo_Smores.png",
+                CommissionerName = "Konzu",
+                ArtistName = "Konzu"
             }
         },
     };
@@ -151,7 +160,23 @@ public static class ArtworkStatics
     /// <returns>An ArtworkData reference. Null if the key is invalid</returns>
     public static ArtworkData GetArtworkData(string key)
     {
+        if (!ArtworkDatabase.TryGetValue(key, out ArtworkData artworkData)) return null;
+
+        artworkData.ArtWorkTexture ??= GD.Load<Texture2D>(artworkData.ArtWorkTexturePath);
+        
         return ArtworkDatabase[key];
+        
+    } // end method
+
+    /// <summary>
+    /// Prewarms the artwork statics and loads them into memory.
+    /// </summary>
+    public static void PrewarmArtworkStatics()
+    {
+        foreach (ArtworkData artworkData in ArtworkDatabase.Values)
+        {
+            artworkData.ArtWorkTexture ??= GD.Load<Texture2D>(artworkData.ArtWorkTexturePath);
+        }
         
     } // end method
     

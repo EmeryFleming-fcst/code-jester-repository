@@ -8,6 +8,7 @@ using Chimera.Modules.Input;
 using Chimera.Modules.Pooling;
 using Chimera.Modules.Processing;
 using Chimera.Modules.Spawning;
+using Chimera.UI;
 
 /// <summary>
 /// The glue class for the MainLevel of AMerryEchoChristmas.
@@ -31,14 +32,15 @@ public partial class LevelLoader : Node
         GD.Load<PackedScene>("res://Scenes/Actors/NPCs/ace.tscn"),
         GD.Load<PackedScene>("res://Scenes/Actors/NPCs/actualSatan.tscn"),
         GD.Load<PackedScene>("res://Scenes/Actors/NPCs/gilcongane.tscn"),
-        GD.Load<PackedScene>("res://Scenes/Actors/NPCs/promi_sing.tscn")
+        GD.Load<PackedScene>("res://Scenes/Actors/NPCs/promi_sing.tscn"),
+        GD.Load<PackedScene>("res://Scenes/Actors/NPCs/konzu.tscn")
     ];
     
     #endregion
     
     #region EVENTS
 
-    public event EventHandler OnReadyToReturnToMainMenu;
+    public event EventHandler<bool> OnReadyToReturnToMainMenu;
     
     #endregion
     
@@ -99,7 +101,7 @@ public partial class LevelLoader : Node
         
         // Initialize the different controllers.
         InitializeCharacterController();
-        InitializeTrackerController(); ;
+        InitializeTrackerController();
         InitializeUniversalInputs();
         InitializeEnemySpawners();
         
@@ -576,7 +578,6 @@ public partial class LevelLoader : Node
         frag.OnReadyToDespawn -= HandleOnReadyToDespawn;
         frag.OnReadyToDestroy -= HandleOnReadyToDespawn;
         
-        GD.Print("Called here");
         // Handle Destruction
         if (frag.IsReadyForDeletion)
         {
@@ -621,7 +622,7 @@ public partial class LevelLoader : Node
     /// <param name="args">The arguments passed by the sender</param>
     private void HandleOnPauseMenuYesPressed(object sender, EventArgs args)
     {
-        OnReadyToReturnToMainMenu?.Invoke(this, EventArgs.Empty);
+        OnReadyToReturnToMainMenu?.Invoke(this, false);
         
     } // end method
 
@@ -654,7 +655,7 @@ public partial class LevelLoader : Node
     /// <param name="args">The arguments passed by the sender</param>
     private void HandleOnReadyToReturnToMainMenu(object sender, EventArgs args)
     {
-        OnReadyToReturnToMainMenu?.Invoke(this, EventArgs.Empty);
+        OnReadyToReturnToMainMenu?.Invoke(this, true);
         
     } // end method
     

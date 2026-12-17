@@ -1,6 +1,6 @@
 using Godot;
 using System;
-using Chimera.Statics;
+using Chimera.Components;
 
 /// <summary>
 /// A class used by a Pause Menu with a continue button and a return to menu button.
@@ -16,17 +16,9 @@ public partial class PauseMenu : CanvasLayer
     
     #region EXPORT VARIABLES
 
-    [Export] private TextureButton yesBtn;
-    [Export] private TextureButton noBtn;
-    [Export] private AnimationPlayer yesButtonAnimationPlayer;
-    [Export] private AnimationPlayer noButtonAnimationPlayer;
+    [Export] private CAnimatedTextureButton yesBtn;
+    [Export] private CAnimatedTextureButton noBtn;
 
-    #endregion
-    
-    #region PRIVATE VARIABLES
-
-    private bool isButtonPressed;
-    
     #endregion
 
     #region GODOT METHODS
@@ -34,10 +26,8 @@ public partial class PauseMenu : CanvasLayer
     /// <inheritdoc/>
     public override void _Ready()
     {
-        yesBtn.Pressed += Yes;
-        noBtn.Pressed += No;
-        yesButtonAnimationPlayer.AnimationFinished += HandleOnYesAnimationFinished;
-        noButtonAnimationPlayer.AnimationFinished += HandleOnNoAnimationFinished;
+        yesBtn.OnButtonAnimationEnded += HandleOnYesButtonAnimationFinished;
+        noBtn.OnButtonAnimationEnded += HandleOnNoButtonAnimationFinished;
 
         base._Ready();
         
@@ -46,14 +36,10 @@ public partial class PauseMenu : CanvasLayer
     /// <inheritdoc/>
     public override void _ExitTree()
     {
-        yesBtn.Pressed -= Yes;
-        noBtn.Pressed -= No;
+        yesBtn.OnButtonAnimationEnded -= HandleOnYesButtonAnimationFinished;
+        noBtn.OnButtonAnimationEnded -= HandleOnNoButtonAnimationFinished;
         OnYesPressed = null;
         OnNoPressed = null;
-        yesButtonAnimationPlayer.AnimationFinished -= HandleOnYesAnimationFinished;
-        noButtonAnimationPlayer.AnimationFinished -= HandleOnNoAnimationFinished;
-        yesButtonAnimationPlayer.Stop();
-        noButtonAnimationPlayer.Stop();
         
         base._ExitTree();
         
@@ -61,51 +47,27 @@ public partial class PauseMenu : CanvasLayer
 
     #endregion
     
-    #region PUBLIC METHODS
+    #region PRIVATE METHODS
     
     /// <summary>
-    /// Exits the game
+    /// Handlers for the OnButtonAnimationFinished event fired by the yes button.
     /// </summary>
-    private void Yes()
-    {
-        if (isButtonPressed) return;
-        
-        yesButtonAnimationPlayer.Play(AnimationStatics.BUTTON_PRESSED);
-        isButtonPressed = true;
-        
-    } // end method
-
-    /// <summary>
-    /// Unpauses the game
-    /// </summary>
-    private void No()
-    {
-        if(isButtonPressed) return;
-        
-        noButtonAnimationPlayer.Play(AnimationStatics.BUTTON_PRESSED);
-        isButtonPressed = false;
-        
-    } // end method
-
-    /// <summary>
-    /// Handler for the On Animation Finished event fired by the yes animation player.
-    /// </summary>
-    /// <param name="animationName">The name of the animation</param>
-    private void HandleOnYesAnimationFinished(StringName animationName)
+    /// <param name="sender">The object that fired the event</param>
+    /// <param name="args">The arguments passed by the sender</param>
+    private void HandleOnYesButtonAnimationFinished(object sender, EventArgs args)
     {
         OnYesPressed?.Invoke(this, EventArgs.Empty);
-        isButtonPressed = false;
 
     } // end method
     
     /// <summary>
-    /// Handles for the On Animation Finished event fired by the no animation player.
+    /// Handlers for the OnButtonAnimationFinished event fired by the no button.
     /// </summary>
-    /// <param name="animationName">The name of the animation</param>
-    private void HandleOnNoAnimationFinished(StringName animationName)
+    /// <param name="sender">The object that fired the event</param>
+    /// <param name="args">The arguments passed by the sender</param>
+    private void HandleOnNoButtonAnimationFinished(object sender, EventArgs args)
     {
         OnNoPressed?.Invoke(this, EventArgs.Empty);
-        isButtonPressed = false;
         
     } // end method
     

@@ -370,6 +370,7 @@ size_flags_vertical = 8
 texture_normal = ExtResource("7_cs2gm")
 script = ExtResource("10_gqlue")
 animationPlayer = NodePath("AnimationPlayer")
+modulationAlphaValue = 0.8
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Control/MarginContainer/VBoxContainer/FooterHBox/ReturnButton" unique_id=91362431]
 libraries/ = SubResource("AnimationLibrary_rjkbt")

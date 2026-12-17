@@ -1,0 +1,693 @@
+[gd_scene format=3 uid="uid://o7fe5cvi8ugt"]
+
+[ext_resource type="Script" uid="uid://3snekvwju5db" path="res://Scripts/UI/GalleryMenu.cs" id="1_k2ed6"]
+[ext_resource type="Theme" uid="uid://bv0bsem7gwj8r" path="res://Scenes/UI/base_theme.tres" id="2_gfk7j"]
+[ext_resource type="Texture2D" uid="uid://k2re84hv5dqq" path="res://Assets/User Interface/Gallery/slider.png" id="4_hm4yi"]
+[ext_resource type="Texture2D" uid="uid://41r5amsbljnv" path="res://Assets/User Interface/Gallery/behindbar.png" id="5_7jn8k"]
+[ext_resource type="Texture2D" uid="uid://b1hxpfie2f5o7" path="res://Assets/User Interface/Gallery/Gallery.png" id="6_bcn4o"]
+[ext_resource type="Script" uid="uid://bvbeipmq4pv3q" path="res://Scripts/Components/CStaticTextureButton.cs" id="7_5b1dk"]
+[ext_resource type="Texture2D" uid="uid://bgd141ureggud" path="res://Assets/User Interface/Return.png" id="7_7jn8k"]
+[ext_resource type="Script" uid="uid://b3im6epufcmy" path="res://Scripts/Components/CAnimatedTextureButton.cs" id="8_chege"]
+[ext_resource type="Texture2D" uid="uid://xavscg1kygxc" path="res://Assets/User Interface/Return2.png" id="8_deyt4"]
+[ext_resource type="Texture2D" uid="uid://bwdobysdet4jb" path="res://Assets/User Interface/Return3.png" id="9_chege"]
+[ext_resource type="Texture2D" uid="uid://birly1ckq0fkl" path="res://Assets/User Interface/Gallery/box.png" id="11_ri3gp"]
+[ext_resource type="Texture2D" uid="uid://d1iir3tjv75b0" path="res://Assets/DELETELATER/6b1da446804fe_og.jpg" id="12_67c54"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n1vyy"]
+texture = ExtResource("11_ri3gp")
+
+[sub_resource type="LabelSettings" id="LabelSettings_n1vyy"]
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 3
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(2, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4sf2g"]
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 3
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(2, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4sf2g"]
+texture = ExtResource("4_hm4yi")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hm4yi"]
+texture = ExtResource("4_hm4yi")
+modulate_color = Color(0.83889705, 0.83889705, 0.838897, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bcn4o"]
+texture = ExtResource("4_hm4yi")
+modulate_color = Color(0.8392157, 0.8392157, 0.8392157, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hvrxd"]
+texture = ExtResource("5_7jn8k")
+texture_margin_left = 10.0
+modulate_color = Color(1, 1, 1, 0.5882353)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7jn8k"]
+texture = ExtResource("5_7jn8k")
+modulate_color = Color(0.8392157, 0.8392157, 0.8392157, 0.5882353)
+
+[sub_resource type="Theme" id="Theme_n1vyy"]
+VScrollBar/styles/grabber = SubResource("StyleBoxTexture_4sf2g")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxTexture_hm4yi")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxTexture_bcn4o")
+VScrollBar/styles/scroll = SubResource("StyleBoxTexture_hvrxd")
+VScrollBar/styles/scroll_focus = SubResource("StyleBoxTexture_7jn8k")
+
+[sub_resource type="Theme" id="Theme_chege"]
+
+[sub_resource type="Animation" id="Animation_7jn8k"]
+resource_name = "ButtonPressed"
+length = 0.3000100044704974
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture_normal")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("7_7jn8k"), ExtResource("8_deyt4"), ExtResource("9_chege"), ExtResource("7_7jn8k")]
+}
+
+[sub_resource type="Animation" id="Animation_5b1dk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture_normal")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("7_7jn8k")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bcn4o"]
+_data = {
+&"ButtonPressed": SubResource("Animation_7jn8k"),
+&"RESET": SubResource("Animation_5b1dk")
+}
+
+[node name="GalleryMenu" type="CanvasLayer" unique_id=1558052985 node_paths=PackedStringArray("galleryButtons", "galleryImage", "returnButton", "commissionerLabel", "artistLabel")]
+process_mode = 3
+visible = false
+script = ExtResource("1_k2ed6")
+galleryButtons = [NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton1"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton2"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton3"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton4"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton5"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton6"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton7"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton8"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton9"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton10"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton11"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton12"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton13"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton14"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton15")]
+galleryImage = NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/PanelContainer/MarginContainer/ImageRectangle")
+returnButton = NodePath("ParentNode/MarginContainer/VBoxContainer/ReturnButton")
+commissionerLabel = NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainerComm/Commissioner Label")
+artistLabel = NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainerArt/Artist Label")
+
+[node name="ParentNode" type="Control" parent="." unique_id=310425187]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_gfk7j")
+
+[node name="BackgroundPanel" type="Panel" parent="ParentNode" unique_id=2023413081]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="ParentNode" unique_id=1630768253]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -18.0
+offset_bottom = 18.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ParentNode/MarginContainer" unique_id=207888217]
+layout_mode = 2
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ParentNode/MarginContainer/VBoxContainer" unique_id=1684244784]
+layout_mode = 2
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer" unique_id=512177308]
+custom_maximum_size = Vector2(-1, 340)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=102253618]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1122546497]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxTexture_n1vyy")
+
+[node name="MarginContainer" type="MarginContainer" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/PanelContainer" unique_id=1573604100]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="ImageRectangle" type="TextureRect" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/PanelContainer/MarginContainer" unique_id=1797754254]
+texture_filter = 4
+custom_minimum_size = Vector2(300, 220)
+layout_mode = 2
+texture = ExtResource("12_67c54")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HBoxContainerComm" type="HBoxContainer" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1981087262]
+propagate_maximum_size = false
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 140
+
+[node name="Commissioner Label" type="Label" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainerComm" unique_id=953972995]
+custom_minimum_size = Vector2(310, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Commissioner: "
+label_settings = SubResource("LabelSettings_n1vyy")
+autowrap_mode = 2
+
+[node name="HBoxContainerArt" type="HBoxContainer" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1252454350]
+propagate_maximum_size = false
+layout_mode = 2
+theme_override_constants/separation = 140
+
+[node name="Artist Label" type="Label" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainerArt" unique_id=1440698853]
+layout_mode = 2
+text = "Artist: "
+label_settings = SubResource("LabelSettings_4sf2g")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1273683779]
+custom_minimum_size = Vector2(220, 200)
+custom_maximum_size = Vector2(220, 300)
+layout_mode = 2
+theme = SubResource("Theme_n1vyy")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer" unique_id=334843975]
+layout_mode = 2
+
+[node name="GalleryButton1" type="TextureButton" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=1484167071]
+self_modulate = Color(1, 1, 1, 0.5882353)
+layout_mode = 2
+theme = SubResource("Theme_chege")
+texture_normal = ExtResource("6_bcn4o")
+script = ExtResource("7_5b1dk")
+GiftTag = "Ace"
+modulationAlphaValue = 0.5
+
+[node name="NameLabel" type="Label" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton1" unique_id=232253271]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -17.0
+offset_top = -10.5
+offset_right = 17.0
+offset_bottom = 10.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_outline_size = 2
+text = "AceofSpades"
+horizontal_alignment = 1
+
+[node name="GalleryButton2" type="TextureButton" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=2146750220]
+self_modulate = Color(1, 1, 1, 0.5882353)
+layout_mode = 2
+texture_normal = ExtResource("6_bcn4o")
+script = ExtResource("7_5b1dk")
+GiftTag = "ActualSatan"
+modulationAlphaValue = 0.5
+
+[node name="NameLabel" type="Label" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton2" unique_id=1544618457]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -17.0
+offset_top = -10.5
+offset_right = 17.0
+offset_bottom = 10.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_outline_size = 2
+text = "ActualSatan"
+horizontal_alignment = 1
+
+[node name="GalleryButton3" type="TextureButton" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=1241141077]
+self_modulate = Color(1, 1, 1, 0.5882353)
+layout_mode = 2
+texture_normal = ExtResource("6_bcn4o")
+script = ExtResource("7_5b1dk")
+GiftTag = "Cheetah"
+modulationAlphaValue = 0.5
+
+[node name="NameLabel" type="Label" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton3" unique_id=1472038497]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -17.0
+offset_top = -10.5
+offset_right = 17.0
+offset_bottom = 10.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_outline_size = 2
+text = "CheetahDude"
+horizontal_alignment = 1
+
+[node name="GalleryButton4" type="TextureButton" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=1579130489]
+self_modulate = Color(1, 1, 1, 0.5882353)
+layout_mode = 2
+texture_normal = ExtResource("6_bcn4o")
+script = ExtResource("7_5b1dk")
+GiftTag = "Cixia"
+modulationAlphaValue = 0.5
+
+[node name="NameLabel" type="Label" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton4" unique_id=1812459924]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -17.0
+offset_top = -10.5
+offset_right = 17.0
+offset_bottom = 10.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_outline_size = 2
+text = "Cixia"
+horizontal_alignment = 1
+
+[node name="GalleryButton5" type="TextureButton" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=918119479]
+self_modulate = Color(1, 1, 1, 0.5882353)
+layout_mode = 2
+texture_normal = ExtResource("6_bcn4o")
+script = ExtResource("7_5b1dk")
+GiftTag = "Doom"
+modulationAlphaValue = 0.5
+
+[node name="NameLabel" type="Label" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton5" unique_id=748750521]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -17.0
+offset_top = -10.5
+offset_right = 17.0
+offset_bottom = 10.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_outline_size = 2
+text = "Doomturkey"
+horizontal_alignment = 1
+
+[node name="GalleryButton6" type="TextureButton" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=299710476]
+self_modulate = Color(1, 1, 1, 0.5882353)
+layout_mode = 2
+texture_normal = ExtResource("6_bcn4o")
+script = ExtResource("7_5b1dk")
+GiftTag = "Gilcongane"
+modulationAlphaValue = 0.5
+
+[node name="NameLabel" type="Label" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton6" unique_id=1940266583]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -17.0
+offset_top = -10.5
+offset_right = 17.0
+offset_bottom = 10.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_outline_size = 2
+text = "Gilcogane"
+horizontal_alignment = 1
+
+[node name="GalleryButton7" type="TextureButton" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=377353409]
+self_modulate = Color(1, 1, 1, 0.5882353)
+layout_mode = 2
+texture_normal = ExtResource("6_bcn4o")
+script = ExtResource("7_5b1dk")
+GiftTag = "Jem"
+modulationAlphaValue = 0.5
+
+[node name="NameLabel" type="Label" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton7" unique_id=1739779441]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -17.0
+offset_top = -10.5
+offset_right = 17.0
+offset_bottom = 10.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_outline_size = 2
+text = "Jem"
+horizontal_alignment = 1
+
+[node name="GalleryButton8" type="TextureButton" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=1253411266]
+self_modulate = Color(1, 1, 1, 0.5882353)
+layout_mode = 2
+texture_normal = ExtResource("6_bcn4o")
+script = ExtResource("7_5b1dk")
+GiftTag = "Konzu"
+modulationAlphaValue = 0.5
+
+[node name="NameLabel" type="Label" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton8" unique_id=658331162]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -17.0
+offset_top = -10.5
+offset_right = 17.0
+offset_bottom = 10.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_outline_size = 2
+text = "Konzu"
+horizontal_alignment = 1
+
+[node name="GalleryButton9" type="TextureButton" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=249739826]
+self_modulate = Color(1, 1, 1, 0.5882353)
+layout_mode = 2
+texture_normal = ExtResource("6_bcn4o")
+script = ExtResource("7_5b1dk")
+GiftTag = "Nushi"
+modulationAlphaValue = 0.5
+
+[node name="NameLabel" type="Label" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton9" unique_id=875384384]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -17.0
+offset_top = -10.5
+offset_right = 17.0
+offset_bottom = 10.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_outline_size = 2
+text = "Nushi"
+horizontal_alignment = 1
+
+[node name="GalleryButton10" type="TextureButton" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=1777046770]
+self_modulate = Color(1, 1, 1, 0.5882353)
+layout_mode = 2
+texture_normal = ExtResource("6_bcn4o")
+script = ExtResource("7_5b1dk")
+GiftTag = "Orange"
+modulationAlphaValue = 0.5
+
+[node name="NameLabel" type="Label" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton10" unique_id=1550623941]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -17.0
+offset_top = -10.5
+offset_right = 17.0
+offset_bottom = 10.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_outline_size = 2
+text = "Orange"
+horizontal_alignment = 1
+
+[node name="GalleryButton11" type="TextureButton" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=445553327]
+self_modulate = Color(1, 1, 1, 0.5882353)
+layout_mode = 2
+texture_normal = ExtResource("6_bcn4o")
+script = ExtResource("7_5b1dk")
+GiftTag = "Perpetual"
+modulationAlphaValue = 0.5
+
+[node name="NameLabel" type="Label" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton11" unique_id=16422331]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -17.0
+offset_top = -10.5
+offset_right = 17.0
+offset_bottom = 10.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_outline_size = 2
+text = "PerpetualFlaw"
+horizontal_alignment = 1
+
+[node name="GalleryButton12" type="TextureButton" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=1937265015]
+self_modulate = Color(1, 1, 1, 0.5882353)
+layout_mode = 2
+texture_normal = ExtResource("6_bcn4o")
+script = ExtResource("7_5b1dk")
+GiftTag = "Platy"
+modulationAlphaValue = 0.5
+
+[node name="NameLabel" type="Label" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton12" unique_id=1745176055]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -17.0
+offset_top = -10.5
+offset_right = 17.0
+offset_bottom = 10.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_outline_size = 2
+text = "Platypustom"
+horizontal_alignment = 1
+
+[node name="GalleryButton13" type="TextureButton" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=1193386494]
+self_modulate = Color(1, 1, 1, 0.5882353)
+layout_mode = 2
+texture_normal = ExtResource("6_bcn4o")
+script = ExtResource("7_5b1dk")
+GiftTag = "Promising"
+modulationAlphaValue = 0.5
+
+[node name="NameLabel" type="Label" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton13" unique_id=1353606741]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -17.0
+offset_top = -10.5
+offset_right = 17.0
+offset_bottom = 10.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_outline_size = 2
+text = "Promi_Sing"
+horizontal_alignment = 1
+
+[node name="GalleryButton14" type="TextureButton" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=89052779]
+self_modulate = Color(1, 1, 1, 0.5882353)
+layout_mode = 2
+texture_normal = ExtResource("6_bcn4o")
+script = ExtResource("7_5b1dk")
+GiftTag = "Ryzen"
+modulationAlphaValue = 0.5
+
+[node name="NameLabel" type="Label" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton14" unique_id=650566397]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -17.0
+offset_top = -10.5
+offset_right = 17.0
+offset_bottom = 10.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_outline_size = 2
+text = "Ryzen"
+horizontal_alignment = 1
+
+[node name="GalleryButton15" type="TextureButton" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=1604771895]
+self_modulate = Color(1, 1, 1, 0.5882353)
+layout_mode = 2
+texture_normal = ExtResource("6_bcn4o")
+script = ExtResource("7_5b1dk")
+GiftTag = "Hunter"
+modulationAlphaValue = 0.5
+
+[node name="NameLabel" type="Label" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton15" unique_id=1867633423]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -17.0
+offset_top = -10.5
+offset_right = 17.0
+offset_bottom = 10.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_outline_size = 2
+text = "WeaponHunterX"
+horizontal_alignment = 1
+
+[node name="ReturnButton" type="TextureButton" parent="ParentNode/MarginContainer/VBoxContainer" unique_id=1738069202 node_paths=PackedStringArray("animationPlayer")]
+custom_minimum_size = Vector2(0, 30)
+custom_maximum_size = Vector2(-1, 50)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(10, 0)
+texture_normal = ExtResource("7_7jn8k")
+stretch_mode = 4
+script = ExtResource("8_chege")
+animationPlayer = NodePath("AnimationPlayer")
+modulationAlphaValue = 0.8
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ParentNode/MarginContainer/VBoxContainer/ReturnButton" unique_id=1795506357]
+libraries/ = SubResource("AnimationLibrary_bcn4o")

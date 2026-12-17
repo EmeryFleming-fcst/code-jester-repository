@@ -7,14 +7,14 @@ namespace Chimera.Components;
 /// A class to be used by Texture buttons that are animated. It ensures that the animation is completed
 /// before the event fires.
 /// </summary>
-public partial class CAnimatedTextureButton : TextureButton
+public partial class CAnimatedTextureButton : CStaticTextureButton
 {
     #region EVENTS
 
     public event EventHandler OnButtonAnimationEnded;
-
+    
     #endregion
-
+    
     #region EXPORT VARIABLES
     
     [Export] private AnimationPlayer animationPlayer;
@@ -26,36 +26,36 @@ public partial class CAnimatedTextureButton : TextureButton
     /// <inheritdoc/>
     public override void _Ready()
     {
-        Pressed += HandleOnButtonPressed;
-        animationPlayer.AnimationFinished += HandleOnAnimationFinished;
-        
         base._Ready();
+        animationPlayer.AnimationFinished += HandleOnAnimationFinished;
         
     } // end method
 
     /// <inheritdoc/>
     public override void _ExitTree()
     {
-        Pressed -= HandleOnButtonPressed;
+        base._ExitTree();
         animationPlayer.AnimationFinished -= HandleOnAnimationFinished;
         OnButtonAnimationEnded = null;
-        
-        base._ExitTree();
         
     } // end method
 
     #endregion
     
-    #region PRIVATE METHODS
-
+    #region PROTECTED METHODS
+    
     /// <summary>
     /// Handler for the Pressed event fired by the button.
     /// </summary>
-    private void HandleOnButtonPressed()
+    protected override void HandleOnButtonPressed()
     {
         animationPlayer.Play(AnimationStatics.BUTTON_PRESSED);
         
     } // end method
+    
+    #endregion
+    
+    #region PRIVATE METHODS
 
     /// <summary>
     /// Handler for the Animation Finished event fired by the button.

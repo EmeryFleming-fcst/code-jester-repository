@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://d32un035oxv1j" path="res://Assets/Gift Animation/Open/GifOpen2.png" id="8_njggw"]
 [ext_resource type="Texture2D" uid="uid://t76atcp8lhnv" path="res://Assets/Gift Animation/Open/GifOpen3.png" id="9_ahutx"]
 [ext_resource type="Texture2D" uid="uid://ch0xyyp34oi37" path="res://Assets/Gift Animation/Open/GifOpen4.png" id="10_obt5h"]
+[ext_resource type="Script" uid="uid://b3im6epufcmy" path="res://Scripts/Components/CAnimatedTextureButton.cs" id="14_ahutx"]
 [ext_resource type="Texture2D" uid="uid://xavscg1kygxc" path="res://Assets/User Interface/Return2.png" id="14_njggw"]
 [ext_resource type="Texture2D" uid="uid://bwdobysdet4jb" path="res://Assets/User Interface/Return3.png" id="15_ahutx"]
 
@@ -91,6 +92,44 @@ outline_color = Color(0, 0, 0, 1)
 shadow_size = 3
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(2, 1)
+
+[sub_resource type="Animation" id="Animation_obt5h"]
+resource_name = "ButtonPressed"
+length = 0.4000100059606135
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer/HBoxContainerReturn/Return Button:texture_normal")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.19999999, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("5_mgijk"), ExtResource("14_njggw"), ExtResource("15_ahutx"), ExtResource("5_mgijk")]
+}
+
+[sub_resource type="Animation" id="Animation_bvnj2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer/HBoxContainerReturn/Return Button:texture_normal")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("5_mgijk")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6xopa"]
+_data = {
+&"ButtonPressed": SubResource("Animation_obt5h"),
+&"RESET": SubResource("Animation_bvnj2")
+}
 
 [sub_resource type="Animation" id="Animation_tkg0a"]
 resource_name = "FadeIn"
@@ -174,45 +213,7 @@ _data = {
 &"RESET": SubResource("Animation_cidu4")
 }
 
-[sub_resource type="Animation" id="Animation_obt5h"]
-resource_name = "ButtonPressed"
-length = 0.4000100059606135
-step = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("VBoxContainer/HBoxContainerReturn/Return Button:texture_normal")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.099999994, 0.19999999, 0.3),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [ExtResource("5_mgijk"), ExtResource("14_njggw"), ExtResource("15_ahutx"), ExtResource("5_mgijk")]
-}
-
-[sub_resource type="Animation" id="Animation_bvnj2"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("VBoxContainer/HBoxContainerReturn/Return Button:texture_normal")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("5_mgijk")]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_6xopa"]
-_data = {
-&"ButtonPressed": SubResource("Animation_obt5h"),
-&"RESET": SubResource("Animation_bvnj2")
-}
-
-[node name="ArtMenu" type="CanvasLayer" unique_id=1558052985 node_paths=PackedStringArray("artTexture", "commissionerName", "artistName", "returnBtn", "presentAnimationPlayer", "artworkAnimationPlayer", "buttonAnimationPlayer")]
+[node name="ArtMenu" type="CanvasLayer" unique_id=1558052985 node_paths=PackedStringArray("artTexture", "commissionerName", "artistName", "returnBtn", "presentAnimationPlayer", "artworkAnimationPlayer")]
 process_mode = 3
 script = ExtResource("1_wu82g")
 artTexture = NodePath("ParentNode/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/ImageRectangle")
@@ -221,7 +222,6 @@ artistName = NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainerArt
 returnBtn = NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainerReturn/Return Button")
 presentAnimationPlayer = NodePath("ParentNode/TextureRect/TextureRectAnimationPlayer")
 artworkAnimationPlayer = NodePath("ParentNode/MarginContainerAnimationPlayer")
-buttonAnimationPlayer = NodePath("ParentNode/ButtonAnimator")
 
 [node name="ParentNode" type="Control" parent="." unique_id=310425187]
 layout_mode = 3
@@ -321,18 +321,21 @@ size_flags_vertical = 4
 theme_override_constants/separation = 140
 alignment = 2
 
-[node name="Return Button" type="TextureButton" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainerReturn" unique_id=294273173]
+[node name="Return Button" type="TextureButton" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainerReturn" unique_id=294273173 node_paths=PackedStringArray("animationPlayer")]
 custom_maximum_size = Vector2(150, 48)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
 texture_normal = ExtResource("5_mgijk")
 stretch_mode = 5
+script = ExtResource("14_ahutx")
+animationPlayer = NodePath("ButtonAnimator")
+modulationAlphaValue = 0.8
+
+[node name="ButtonAnimator" type="AnimationPlayer" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainerReturn/Return Button" unique_id=784091455]
+root_node = NodePath("../../../..")
+libraries/ = SubResource("AnimationLibrary_6xopa")
 
 [node name="MarginContainerAnimationPlayer" type="AnimationPlayer" parent="ParentNode" unique_id=314039716]
 root_node = NodePath("../MarginContainer")
 libraries/ = SubResource("AnimationLibrary_ahutx")
-
-[node name="ButtonAnimator" type="AnimationPlayer" parent="ParentNode" unique_id=784091455]
-root_node = NodePath("../MarginContainer")
-libraries/ = SubResource("AnimationLibrary_6xopa")

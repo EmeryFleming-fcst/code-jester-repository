@@ -45,6 +45,7 @@ public partial class MainMenu : Control
     [Export] private MarginContainer mainMenu;
     [Export] private SettingsMenu settingsMenu;
     [Export] private PauseMenu pauseMenu;
+    [Export] private GalleryMenu galleryMenu;
     
     #endregion
     
@@ -60,6 +61,7 @@ public partial class MainMenu : Control
         pauseMenu.OnYesPressed += HandleOnReadyToCloseGame;
         pauseMenu.OnNoPressed += HandleOnPauseMenuNoPressed;
         settingsMenu.OnReadyToClose += HandleOnSettingsReadyToClose;
+        galleryMenu.OnReadyToReturnToMainMenu += HandleOnGalleryReadyToReturnToMainMenu;
         
         startGameBtn.GrabFocus();
         
@@ -77,6 +79,7 @@ public partial class MainMenu : Control
         pauseMenu.OnYesPressed -= HandleOnReadyToCloseGame;
         pauseMenu.OnNoPressed -= HandleOnPauseMenuNoPressed;
         settingsMenu.OnReadyToClose -= HandleOnSettingsReadyToClose;
+        galleryMenu.OnReadyToReturnToMainMenu -= HandleOnGalleryReadyToReturnToMainMenu;
         
         OnStartGameBtnPressed = null;
         OnSettingsMenuClosed = null;
@@ -101,6 +104,16 @@ public partial class MainMenu : Control
     #endregion
     
     #region PUBLIC METHODS
+
+    /// <summary>
+    /// Loads the main menu with necessary settings.
+    /// </summary>
+    /// <param name="isGalleryEnabled">True if the gallery is enabled</param>
+    public void LoadMainMenu(bool isGalleryEnabled)
+    {
+        galleryBtn.Visible = isGalleryEnabled;
+        
+    } // end method
 
     /// <summary>
     /// Called to load the settings menu from the Bootstrapper.
@@ -137,7 +150,7 @@ public partial class MainMenu : Control
     private void HandleOnGalleryBtnPressed(object sender, EventArgs args)
     {
         mainMenu.SetVisible(false);
-        // TODO: Gallery Menu
+        galleryMenu.LoadGalleryMenu();
         
     } // end method
     
@@ -186,6 +199,11 @@ public partial class MainMenu : Control
             SerializedSaveEventArgs args = new(settingsMenu.TryGetValueData());
             OnSettingsMenuClosed?.Invoke(this, args);
         }
+        else if (galleryMenu.Visible)
+        {
+            galleryMenu.SetVisible(false);
+            mainMenu.SetVisible(true);
+        }
         else
         {
             // In the pause menu.
@@ -228,6 +246,18 @@ public partial class MainMenu : Control
         settingsMenu.SetVisible(false);
         mainMenu.SetVisible(true);
         OnSettingsMenuClosed?.Invoke(this, args);
+        
+    } // end method
+
+    /// <summary>
+    /// Handler for the OnReadyToReturnToMainMenu event fired from the gallery menu.
+    /// </summary>
+    /// <param name="sender">The object that fired the event</param>
+    /// <param name="args">The arguments passed by the sender</param>
+    private void HandleOnGalleryReadyToReturnToMainMenu(object sender, EventArgs args)
+    {
+        galleryMenu.SetVisible(false);
+        mainMenu.SetVisible(true);
         
     } // end method
     

@@ -1,6 +1,6 @@
 using System;
-using Chimera.Actors;
 using Chimera.Animations;
+using Chimera.Statics;
 using Chimera.UI;
 using Chimera.Utilities;
 using Godot;
@@ -54,6 +54,9 @@ public partial class Bootstrapper : Node
         TryLoadSaveData();
         InitializeBackgroundScene();
         InitializeMainMenuScene();
+        
+        ArtworkStatics.PrewarmArtworkStatics();
+        
         base._Ready();
         
     } // end method
@@ -69,31 +72,6 @@ public partial class Bootstrapper : Node
         
     } // end method
 
-    #endregion
-    
-    #region PUBLIC METHODS
-
-    /// <summary>
-    /// Saves the game values.
-    /// </summary>
-    /// <param name="save">The values to be saved</param>
-    public void SaveGame(SerializedSave save)
-    {
-        GD.Print("Attempting to save new settings");
-        DebugSaveData(save);
-        
-        saveData = save;
-        
-        settings.SetValue("audio", "master_volume", save.MasterVolume);
-        settings.SetValue("audio", "music_volume", save.MusicVolume);
-        settings.SetValue("audio", "sfx_volume", save.SfxVolume);
-        settings.SetValue("graphic", "resolution", save.Resolution.ToString());
-        settings.SetValue("graphic", "window_type", save.WindowMode.ToString());
-        settings.SetValue("save", "gallery_unlocked", IsGalleryAvailable);
-        settings.Save(saveDataPath);
-
-    } // end method
-    
     #endregion
     
     #region PRIVATE METHODS
@@ -121,6 +99,7 @@ public partial class Bootstrapper : Node
         mainMenu.OnReadyToCloseGame += HandleOnReadyToCloseGamePressed;
         mainMenu.OnSettingsMenuClosed += HandleOnSettingsMenuClosed;
         mainMenu.OnReadyToOpenSettings += HandleOnReadyToOpenSettings;
+        mainMenu.LoadMainMenu(IsGalleryAvailable);
         sceneNode.AddChild(mainMenu);
         
     } // end method
@@ -182,9 +161,16 @@ public partial class Bootstrapper : Node
     /// Handlers for the OnReadyToReturnToMainMenu event fired by the LevelLoader.
     /// </summary>
     /// <param name="sender">The object that signaled the event</param>
-    /// <param name="args">The arguments passed by the sender</param>
-    private void HandleOnReadyToReturnToMainMenu(object sender, EventArgs args)
+    /// <param name="victoryAchieved">True if the victory condition was met</param>
+    private void HandleOnReadyToReturnToMainMenu(object sender, bool victoryAchieved)
     {
+        // Prevent overriding the gallery unlock.
+        if (!IsGalleryAvailable)
+        {
+            IsGalleryAvailable = victoryAchieved;
+            SaveGame(saveData);
+        }
+        
         UninitializeMainLevelScene();
         InitializeMainMenuScene();
         GetTree().Paused = false;
@@ -356,6 +342,24 @@ public partial class Bootstrapper : Node
             windowMode,
             windowResolution
         );
+
+    } // end method
+    
+    /// <summary>
+    /// Saves the game values.
+    /// </summary>
+    /// <param name="save">The values to be saved</param>
+    private void SaveGame(SerializedSave save)
+    {
+        saveData = save;
+        
+        settings.SetValue("audio", "master_volume", save.MasterVolume);
+        settings.SetValue("audio", "music_volume", save.MusicVolume);
+        settings.SetValue("audio", "sfx_volume", save.SfxVolume);
+        settings.SetValue("graphic", "resolution", save.Resolution.ToString());
+        settings.SetValue("graphic", "window_type", save.WindowMode.ToString());
+        settings.SetValue("save", "gallery_unlocked", IsGalleryAvailable);
+        settings.Save(saveDataPath);
 
     } // end method
     
