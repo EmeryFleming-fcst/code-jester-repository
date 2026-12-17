@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bvdsrlas1ehy1"]
 
+[ext_resource type="Script" uid="uid://cwg2dm2xcne4y" path="res://Scripts/UI/SettingsMenu.cs" id="1_7vbwh"]
 [ext_resource type="FontFile" uid="uid://yy8jdmmb5ir7" path="res://Assets/Fonts/Silkscreen-Bold.ttf" id="1_kfh4b"]
 [ext_resource type="Theme" uid="uid://bv0bsem7gwj8r" path="res://Scenes/UI/base_theme.tres" id="1_oadur"]
 [ext_resource type="Texture2D" uid="uid://q2ctrrv3nccd" path="res://Assets/User Interface/Settings/slider marker.png" id="2_lqryc"]
@@ -9,6 +10,10 @@
 [ext_resource type="Texture2D" uid="uid://bsw7gisj0l1s3" path="res://Assets/User Interface/Settings/Cm3.png" id="6_n6o6n"]
 [ext_resource type="Texture2D" uid="uid://bgd141ureggud" path="res://Assets/User Interface/Return.png" id="7_cs2gm"]
 [ext_resource type="FontFile" uid="uid://crh6xbema6grh" path="res://Assets/Fonts/Silkscreen-Regular.ttf" id="8_sv08j"]
+[ext_resource type="ButtonGroup" uid="uid://ceqscauxidfak" path="res://GodotFiles/settings_button_group.tres" id="9_ulty1"]
+[ext_resource type="Texture2D" uid="uid://xavscg1kygxc" path="res://Assets/User Interface/Return2.png" id="10_8t2tk"]
+[ext_resource type="Script" uid="uid://b3im6epufcmy" path="res://Scripts/Components/CAnimatedTextureButton.cs" id="10_gqlue"]
+[ext_resource type="Texture2D" uid="uid://bwdobysdet4jb" path="res://Assets/User Interface/Return3.png" id="11_gqlue"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4sf2g"]
 bg_color = Color(1, 1, 1, 0.03529412)
@@ -70,15 +75,60 @@ shadow_size = 4
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(3, 2)
 
-[sub_resource type="ButtonGroup" id="ButtonGroup_sv08j"]
-
 [sub_resource type="Theme" id="Theme_245he"]
 default_font = ExtResource("8_sv08j")
 PopupMenu/constants/outline_size = 8
 PopupMenu/fonts/font = ExtResource("8_sv08j")
 
-[node name="SettingsMenu" type="CanvasLayer" unique_id=1096745901]
+[sub_resource type="Animation" id="Animation_7vbwh"]
+resource_name = "ButtonPressed"
+length = 0.4000100059606135
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture_normal")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("7_cs2gm"), ExtResource("10_8t2tk"), ExtResource("11_gqlue"), ExtResource("7_cs2gm")]
+}
+
+[sub_resource type="Animation" id="Animation_ulty1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture_normal")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("7_cs2gm")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rjkbt"]
+_data = {
+&"ButtonPressed": SubResource("Animation_7vbwh"),
+&"RESET": SubResource("Animation_ulty1")
+}
+
+[node name="SettingsMenu" type="CanvasLayer" unique_id=1096745901 node_paths=PackedStringArray("returnBtn", "masterVolumeSlider", "musicVolumeSlider", "sfxVolumeSlider", "fullscreenButton", "windowedButton", "borderlessButton", "resolutionOptionButton")]
 visible = false
+script = ExtResource("1_7vbwh")
+returnBtn = NodePath("Control/MarginContainer/VBoxContainer/FooterHBox/ReturnButton")
+masterVolumeSlider = NodePath("Control/MarginContainer/VBoxContainer/SettingsHBox/SoundSettingsHBox/SoundSettingsSlidersVBox/MasterVolumeSlider")
+musicVolumeSlider = NodePath("Control/MarginContainer/VBoxContainer/SettingsHBox/SoundSettingsHBox/SoundSettingsSlidersVBox/MusicVolumeSlider")
+sfxVolumeSlider = NodePath("Control/MarginContainer/VBoxContainer/SettingsHBox/SoundSettingsHBox/SoundSettingsSlidersVBox/SFXVolumeSlider")
+fullscreenButton = NodePath("Control/MarginContainer/VBoxContainer/SettingsHBox/GraphicsSettingsHBox/GraphicSettingsButtonVBox/FullscreenRadioButton")
+windowedButton = NodePath("Control/MarginContainer/VBoxContainer/SettingsHBox/GraphicsSettingsHBox/GraphicSettingsButtonVBox/WindowedRadioButton")
+borderlessButton = NodePath("Control/MarginContainer/VBoxContainer/SettingsHBox/GraphicsSettingsHBox/GraphicSettingsButtonVBox/BorderlessWindowedRadioButton")
+resolutionOptionButton = NodePath("Control/MarginContainer/VBoxContainer/ResolutionHBox/OptionButton")
 
 [node name="Control" type="Control" parent="." unique_id=346222542]
 layout_mode = 3
@@ -192,7 +242,9 @@ theme_override_icons/grabber_highlight = ExtResource("2_lqryc")
 theme_override_icons/grabber_disabled = ExtResource("2_lqryc")
 theme_override_styles/grabber_area = SubResource("StyleBoxTexture_ynxh7")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxTexture_gqlue")
-value = 75.0
+max_value = 1.0
+step = 0.001
+value = 1.0
 
 [node name="MusicVolumeSlider" type="HSlider" parent="Control/MarginContainer/VBoxContainer/SettingsHBox/SoundSettingsHBox/SoundSettingsSlidersVBox" unique_id=115290368]
 custom_minimum_size = Vector2(100, 0)
@@ -203,7 +255,9 @@ theme_override_icons/grabber_highlight = ExtResource("2_lqryc")
 theme_override_icons/grabber_disabled = ExtResource("2_lqryc")
 theme_override_styles/grabber_area = SubResource("StyleBoxTexture_ynxh7")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxTexture_7vbwh")
-value = 75.0
+max_value = 1.0
+step = 0.001
+value = 1.0
 
 [node name="SFXVolumeSlider" type="HSlider" parent="Control/MarginContainer/VBoxContainer/SettingsHBox/SoundSettingsHBox/SoundSettingsSlidersVBox" unique_id=1559711940]
 custom_minimum_size = Vector2(100, 0)
@@ -214,7 +268,9 @@ theme_override_icons/grabber_highlight = ExtResource("2_lqryc")
 theme_override_icons/grabber_disabled = ExtResource("2_lqryc")
 theme_override_styles/grabber_area = SubResource("StyleBoxTexture_ynxh7")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxTexture_ulty1")
-value = 75.0
+max_value = 1.0
+step = 0.001
+value = 1.0
 
 [node name="GraphicsSettingsHBox" type="HBoxContainer" parent="Control/MarginContainer/VBoxContainer/SettingsHBox" unique_id=1008702813]
 layout_mode = 2
@@ -259,7 +315,7 @@ theme_override_icons/radio_unchecked = ExtResource("4_ynxh7")
 theme_override_icons/checked_disabled = ExtResource("6_n6o6n")
 button_pressed = true
 action_mode = 0
-button_group = SubResource("ButtonGroup_sv08j")
+button_group = ExtResource("9_ulty1")
 
 [node name="WindowedRadioButton" type="CheckBox" parent="Control/MarginContainer/VBoxContainer/SettingsHBox/GraphicsSettingsHBox/GraphicSettingsButtonVBox" unique_id=183479320]
 layout_mode = 2
@@ -267,7 +323,7 @@ theme_override_icons/radio_checked = ExtResource("5_n6o6n")
 theme_override_icons/radio_unchecked = ExtResource("4_ynxh7")
 theme_override_icons/checked_disabled = ExtResource("6_n6o6n")
 action_mode = 0
-button_group = SubResource("ButtonGroup_sv08j")
+button_group = ExtResource("9_ulty1")
 
 [node name="BorderlessWindowedRadioButton" type="CheckBox" parent="Control/MarginContainer/VBoxContainer/SettingsHBox/GraphicsSettingsHBox/GraphicSettingsButtonVBox" unique_id=1002620973]
 layout_mode = 2
@@ -275,7 +331,7 @@ theme_override_icons/radio_checked = ExtResource("5_n6o6n")
 theme_override_icons/radio_unchecked = ExtResource("4_ynxh7")
 theme_override_icons/radio_checked_disabled = ExtResource("6_n6o6n")
 action_mode = 0
-button_group = SubResource("ButtonGroup_sv08j")
+button_group = ExtResource("9_ulty1")
 alignment = 2
 
 [node name="ResolutionHBox" type="HBoxContainer" parent="Control/MarginContainer/VBoxContainer" unique_id=2115720115]
@@ -295,20 +351,25 @@ theme_override_font_sizes/font_size = 16
 selected = 1
 item_count = 4
 popup/item_0/text = "2560 x 1440"
-popup/item_0/id = 3
+popup/item_0/id = 0
 popup/item_1/text = "1920 x 1080"
-popup/item_1/id = 0
+popup/item_1/id = 1
 popup/item_2/text = "1280 x 720"
-popup/item_2/id = 1
+popup/item_2/id = 2
 popup/item_3/text = "640 x 360"
-popup/item_3/id = 4
+popup/item_3/id = 3
 
 [node name="FooterHBox" type="HBoxContainer" parent="Control/MarginContainer/VBoxContainer" unique_id=451838950]
 custom_minimum_size = Vector2(0, 80)
 custom_maximum_size = Vector2(-1, 80)
 layout_mode = 2
 
-[node name="ReturnButton" type="TextureButton" parent="Control/MarginContainer/VBoxContainer/FooterHBox" unique_id=258574990]
+[node name="ReturnButton" type="TextureButton" parent="Control/MarginContainer/VBoxContainer/FooterHBox" unique_id=258574990 node_paths=PackedStringArray("animationPlayer")]
 layout_mode = 2
 size_flags_vertical = 8
 texture_normal = ExtResource("7_cs2gm")
+script = ExtResource("10_gqlue")
+animationPlayer = NodePath("AnimationPlayer")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Control/MarginContainer/VBoxContainer/FooterHBox/ReturnButton" unique_id=91362431]
+libraries/ = SubResource("AnimationLibrary_rjkbt")

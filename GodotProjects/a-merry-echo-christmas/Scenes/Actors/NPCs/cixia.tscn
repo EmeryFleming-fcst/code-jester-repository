@@ -113,8 +113,8 @@ _data = {
 }
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3fygf"]
-radius = 19.0
-height = 136.0
+radius = 21.0
+height = 42.0
 
 [node name="Cixia" type="CharacterBody2D" unique_id=1396837506 node_paths=PackedStringArray("shadowSprite", "baseAnimationPlayer", "shadowAnimationPlayer", "visibleOnScreenNotifier2D", "baseSprite", "movementModule")]
 z_index = 10
@@ -151,7 +151,7 @@ texture = ExtResource("11_n1rqb")
 libraries/ = SubResource("AnimationLibrary_hpi41")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=48911675]
-position = Vector2(0, -52)
+position = Vector2(0, -9)
 shape = SubResource("CapsuleShape2D_3fygf")
 
 [node name="MovementModule" type="Node" parent="." unique_id=102758413]

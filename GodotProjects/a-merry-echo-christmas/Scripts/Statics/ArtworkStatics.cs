@@ -32,11 +32,11 @@ public static class ArtworkStatics
         },
         {
             "Doom",
-            new ArtworkData // TODO
+            new ArtworkData
             {
-                ArtWorkTexture = GD.Load<Texture2D>("res://Assets/DELETELATER/6b1da446804fe_og.jpg"),
+                ArtWorkTexture = GD.Load<Texture2D>("res://Assets/Gifts/Doomturkey_gift_by_Nymph_Rhythm.png"),
                 CommissionerName = "Doomturkey",
-                ArtistName = "Pipi"
+                ArtistName = "Nymph Rhythm"
             }
         },
         {

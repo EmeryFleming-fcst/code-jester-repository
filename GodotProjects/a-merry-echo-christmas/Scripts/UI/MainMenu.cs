@@ -1,6 +1,7 @@
 using System;
 using Chimera.Components;
 using Chimera.Enums;
+using Chimera.Utilities;
 using Godot;
 namespace Chimera.UI;
 
@@ -27,6 +28,8 @@ public partial class MainMenu : Control
     
     public event EventHandler OnStartGameBtnPressed;
     public event EventHandler OnReadyToCloseGame;
+    public event EventHandler<SerializedSaveEventArgs> OnSettingsMenuClosed;
+    public event EventHandler OnReadyToOpenSettings;
     
     #endregion
     
@@ -40,7 +43,7 @@ public partial class MainMenu : Control
 
     [ExportGroup("Menus")] 
     [Export] private MarginContainer mainMenu;
-    [Export] private CanvasLayer settingsMenu;
+    [Export] private SettingsMenu settingsMenu;
     [Export] private PauseMenu pauseMenu;
     
     #endregion
@@ -56,12 +59,13 @@ public partial class MainMenu : Control
         exitGameBtn.OnButtonAnimationEnded += HandleOnExitGameBtnPressed;
         pauseMenu.OnYesPressed += HandleOnReadyToCloseGame;
         pauseMenu.OnNoPressed += HandleOnPauseMenuNoPressed;
+        settingsMenu.OnReadyToClose += HandleOnSettingsReadyToClose;
         
         startGameBtn.GrabFocus();
         
         base._Ready();
         
-    }
+    } // end method
 
     /// <inheritdoc/>
     public override void _ExitTree()
@@ -72,8 +76,11 @@ public partial class MainMenu : Control
         exitGameBtn.OnButtonAnimationEnded -= HandleOnExitGameBtnPressed;
         pauseMenu.OnYesPressed -= HandleOnReadyToCloseGame;
         pauseMenu.OnNoPressed -= HandleOnPauseMenuNoPressed;
+        settingsMenu.OnReadyToClose -= HandleOnSettingsReadyToClose;
         
         OnStartGameBtnPressed = null;
+        OnSettingsMenuClosed = null;
+        OnReadyToOpenSettings = null;
         
         base._ExitTree();
         
@@ -91,6 +98,22 @@ public partial class MainMenu : Control
         
     } // end method
 
+    #endregion
+    
+    #region PUBLIC METHODS
+
+    /// <summary>
+    /// Called to load the settings menu from the Bootstrapper.
+    /// </summary>
+    /// <param name="saveData">The save data to load the settings menu with</param>
+    public void LoadSettingsMenu(SerializedSave saveData)
+    {
+        settingsMenu.LoadSettingData(saveData);
+        mainMenu.SetVisible(false);
+        settingsMenu.EnableSettingsMenu();
+        
+    } // end method
+    
     #endregion
     
     #region PRIVATE METHODS
@@ -126,7 +149,7 @@ public partial class MainMenu : Control
     private void HandleOnSettingsBtnPressed(object sender, EventArgs args)
     {
         mainMenu.SetVisible(false);
-        settingsMenu.SetVisible(true);
+        OnReadyToOpenSettings?.Invoke(this, args);
         
     } // end method
     
@@ -156,11 +179,12 @@ public partial class MainMenu : Control
         }
         else if (settingsMenu.Visible)
         {
-            // In the settings menu.
-            // TODO: Save the settings using BootLoader.
-            settingsMenu.SetVisible(false);
             mainMenu.SetVisible(true);
+            settingsMenu.SetVisible(false);
             
+            // Intercept it to save
+            SerializedSaveEventArgs args = new(settingsMenu.TryGetValueData());
+            OnSettingsMenuClosed?.Invoke(this, args);
         }
         else
         {
@@ -183,7 +207,7 @@ public partial class MainMenu : Control
     } // end method
 
     /// <summary>
-    /// Handlers for the OnNo event being fired from the pause menu.
+    /// Handler for the OnNo event being fired from the pause menu.
     /// </summary>
     /// <param name="sender">The object that fired the event</param>
     /// <param name="args">The arguments passed by the sender</param>
@@ -191,6 +215,19 @@ public partial class MainMenu : Control
     {
         pauseMenu.SetVisible(false);
         mainMenu.SetVisible(true);
+        
+    } // end method
+
+    /// <summary>
+    /// Handler for the OnSettingsReadyToClose event fired from settings.
+    /// </summary>
+    /// <param name="sender">The object that fired the event</param>
+    /// <param name="args">The arguments passed by the sender</param>
+    private void HandleOnSettingsReadyToClose(object sender, SerializedSaveEventArgs args)
+    {
+        settingsMenu.SetVisible(false);
+        mainMenu.SetVisible(true);
+        OnSettingsMenuClosed?.Invoke(this, args);
         
     } // end method
     

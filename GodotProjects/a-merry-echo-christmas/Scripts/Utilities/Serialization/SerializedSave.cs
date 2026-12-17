@@ -9,6 +9,6 @@ public record struct SerializedSave(bool IsGalleryUnlocked,
     EWindowMode WindowMode, EWindowResolution Resolution)
 {
     public static SerializedSave Default = new(false, 1.0f,
-        0.75f, 0.75f, EWindowMode.Borderless, EWindowResolution.OneNineTwoZero);
+        0.75f, 0.75f, EWindowMode.Windowed, EWindowResolution.OneTwoEightZero);
 
 } // end struct

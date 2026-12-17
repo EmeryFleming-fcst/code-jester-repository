@@ -1,4 +1,5 @@
 using System;
+using Chimera.Actors;
 using Chimera.Animations;
 using Chimera.UI;
 using Chimera.Utilities;
@@ -50,6 +51,7 @@ public partial class Bootstrapper : Node
     /// <inheritdoc/>
     public override void _Ready()
     {
+        TryLoadSaveData();
         InitializeBackgroundScene();
         InitializeMainMenuScene();
         base._Ready();
@@ -59,6 +61,7 @@ public partial class Bootstrapper : Node
     /// <inheritdoc/>
     public override void _ExitTree()
     {
+        SaveGame(saveData);
         UninitializeBackgroundScene();
         UninitializeMainLevelScene();
         UninitializeMainMenuScene();
@@ -76,6 +79,9 @@ public partial class Bootstrapper : Node
     /// <param name="save">The values to be saved</param>
     public void SaveGame(SerializedSave save)
     {
+        GD.Print("Attempting to save new settings");
+        DebugSaveData(save);
+        
         saveData = save;
         
         settings.SetValue("audio", "master_volume", save.MasterVolume);
@@ -83,7 +89,7 @@ public partial class Bootstrapper : Node
         settings.SetValue("audio", "sfx_volume", save.SfxVolume);
         settings.SetValue("graphic", "resolution", save.Resolution.ToString());
         settings.SetValue("graphic", "window_type", save.WindowMode.ToString());
-        settings.SetValue("save", "gallery_unlocked", save.IsGalleryUnlocked);
+        settings.SetValue("save", "gallery_unlocked", IsGalleryAvailable);
         settings.Save(saveDataPath);
 
     } // end method
@@ -97,8 +103,6 @@ public partial class Bootstrapper : Node
     /// </summary>
     private void InitializeMainLevelScene()
     {
-        ulong start = Time.GetTicksUsec();
-        
         Node node = mainLevelScene.Instantiate();
         mainLevel = (LevelLoader)node;
         mainLevel.OnReadyToReturnToMainMenu += HandleOnReadyToReturnToMainMenu;
@@ -115,6 +119,8 @@ public partial class Bootstrapper : Node
         mainMenu = (MainMenu)node;
         mainMenu.OnStartGameBtnPressed += HandleOnStartGameBtnPressed;
         mainMenu.OnReadyToCloseGame += HandleOnReadyToCloseGamePressed;
+        mainMenu.OnSettingsMenuClosed += HandleOnSettingsMenuClosed;
+        mainMenu.OnReadyToOpenSettings += HandleOnReadyToOpenSettings;
         sceneNode.AddChild(mainMenu);
         
     } // end method
@@ -137,6 +143,8 @@ public partial class Bootstrapper : Node
     {
         mainMenu.OnStartGameBtnPressed -= HandleOnStartGameBtnPressed;
         mainMenu.OnReadyToCloseGame -= HandleOnReadyToCloseGamePressed;
+        mainMenu.OnSettingsMenuClosed -= HandleOnSettingsMenuClosed;
+        mainMenu.OnReadyToOpenSettings -= HandleOnReadyToOpenSettings;
         mainMenu?.QueueFree();
         mainMenu = null;
         
@@ -207,26 +215,55 @@ public partial class Bootstrapper : Node
     } // end method
 
     /// <summary>
+    /// Handler for the OnSettingsMenuClosed event fired from the main menu.
+    /// </summary>
+    /// <param name="sender">The object that fired the event</param>
+    /// <param name="args">The arguments passed by the sender</param>
+    private void HandleOnSettingsMenuClosed(object sender, SerializedSaveEventArgs args)
+    {
+        SaveGame(args.SaveData);
+        
+    } // end method
+
+    /// <summary>
+    /// Handler for the OnReadyToOpenSettings event fired from the main menu.
+    /// </summary>
+    /// <param name="sender">The object that fired the event</param>
+    /// <param name="args">The arguments passed by the sender</param>
+    private void HandleOnReadyToOpenSettings(object sender, EventArgs args)
+    {
+        mainMenu.LoadSettingsMenu(saveData);
+        
+    } // end method
+
+    /// <summary>
     /// Loads the save data for the game. 
     /// </summary>
     private void TryLoadSaveData()
     {
+        // Try to load the save.
         settings = new ConfigFile();
         Error error = settings.Load(saveDataPath);
 
         if (error != Error.Ok)
         {
-            // Load Default settings in.
+            // Load Default settings in if loading failed.
             saveData = SerializedSave.Default;
+            
+            // Save the settings.
             SaveGame(saveData);
-            TryApplySettings(saveData);
+            
         }
         else
         {
+            GD.Print("Data Successfully loaded");
             // Load the settings
             TryLoadSettings();
         }
 
+        // Apply the settings
+        TryApplySettings(saveData);
+        
     } // end method
     
     /// <summary>
@@ -236,17 +273,63 @@ public partial class Bootstrapper : Node
     private void TryApplySettings(SerializedSave data)
     {
         // Gallery
-        IsGalleryAvailable = saveData.IsGalleryUnlocked;
+        IsGalleryAvailable = data.IsGalleryUnlocked;
         
         // Volume
         int masterBusIndex = AudioServer.GetBusIndex("Master");
         int musicBusIndex = AudioServer.GetBusIndex("Music");
         int sfxBusIndex = AudioServer.GetBusIndex("SFX");
-        AudioServer.SetBusVolumeDb(masterBusIndex, saveData.MasterVolume);
-        AudioServer.SetBusVolumeDb(musicBusIndex, saveData.MusicVolume);
-        AudioServer.SetBusVolumeDb(sfxBusIndex, saveData.SfxVolume);
+        AudioServer.SetBusVolumeDb(masterBusIndex, data.MasterVolume);
+        AudioServer.SetBusVolumeDb(musicBusIndex, data.MusicVolume);
+        AudioServer.SetBusVolumeDb(sfxBusIndex, data.SfxVolume);
         
         // Windowed information
+        if (data.WindowMode == EWindowMode.Fullscreen)
+        {
+            DisplayServer.WindowSetMode(DisplayServer.WindowMode.ExclusiveFullscreen);
+            Input.MouseMode = Input.MouseModeEnum.Confined;
+        }
+        else if (data.WindowMode == EWindowMode.Windowed)
+        {
+            DisplayServer.WindowSetMode(DisplayServer.WindowMode.Windowed);
+            Input.MouseMode = Input.MouseModeEnum.Visible;
+        }
+        else if (data.WindowMode == EWindowMode.Borderless)
+        {
+            DisplayServer.WindowSetMode(DisplayServer.WindowMode.Fullscreen);
+            Input.MouseMode = Input.MouseModeEnum.Visible;
+        }
+        
+        // Resolution Information
+        Vector2I newResolution = new(1920, 1080);
+        
+        // Use index values to decide resolution.
+        if (data.Resolution == EWindowResolution.TwoFiveSixZero)
+        {
+            newResolution = new Vector2I(2560, 1440);
+        }
+        else if (data.Resolution == EWindowResolution.OneNineTwoZero)
+        {
+            newResolution = new Vector2I(1920, 1080);
+        }
+        else if (data.Resolution == EWindowResolution.OneTwoEightZero)
+        {
+            newResolution = new Vector2I(1280, 720);
+        }
+        else if (data.Resolution == EWindowResolution.SixFourZero)
+        {
+            newResolution = new Vector2I(640, 360);
+        }
+        
+        DisplayServer.WindowSetMode(DisplayServer.WindowMode.Windowed);
+        DisplayServer.WindowSetSize(newResolution);
+        
+        // Make sure screen is centered after being resized.
+        int currentScreen = DisplayServer.WindowGetCurrentScreen();
+        Vector2I screenPosition = DisplayServer.ScreenGetPosition(currentScreen);
+        Vector2I screenSize = DisplayServer.ScreenGetSize(currentScreen);
+        Vector2I centeredPosition = screenPosition + (screenSize - newResolution) / 2;
+        DisplayServer.WindowSetPosition(centeredPosition);
         
         
     } // end method
@@ -260,8 +343,10 @@ public partial class Bootstrapper : Node
         float masterVolume = (float) settings.GetValue("audio", "master_volume", 1.0f);
         float musicVolume = (float) settings.GetValue("audio", "music_volume", 0.75f);
         float sfxVolume = (float) settings.GetValue("audio", "sfx_volume", 0.75f);
-        EWindowMode windowMode = Enum.Parse<EWindowMode>((string)settings.GetValue("graphic", "window_type"));
-        EWindowResolution windowResolution = Enum.Parse<EWindowResolution>((string)settings.GetValue("graphic", "resolution"));
+        EWindowMode windowMode = 
+            Enum.Parse<EWindowMode>((string)settings.GetValue("graphic", "window_type"));
+        EWindowResolution windowResolution = 
+            Enum.Parse<EWindowResolution>((string)settings.GetValue("graphic", "resolution"));
 
         saveData = new SerializedSave(
             isGalleryUnlocked,
@@ -271,9 +356,26 @@ public partial class Bootstrapper : Node
             windowMode,
             windowResolution
         );
-        
-        TryApplySettings(saveData);
 
+    } // end method
+    
+    #endregion
+    
+    #region DEBUG METHODS
+
+    /// <summary>
+    /// A Debug statement to print out information about saved data.
+    /// </summary>
+    /// <param name="data">The data to be displayed</param>
+    private void DebugSaveData(SerializedSave data)
+    {
+        GD.Print("Gallery Unlocked: ", data.IsGalleryUnlocked);
+        GD.Print("Master Volume: ", data.MasterVolume);
+        GD.Print("Music Volume: ", data.MusicVolume);
+        GD.Print("SFX Volume: ", data.SfxVolume);
+        GD.Print("Window Mode: ", data.WindowMode);
+        GD.Print("Resolution: ", data.Resolution);
+        
     } // end method
     
     #endregion
