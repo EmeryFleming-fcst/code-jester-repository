@@ -27,7 +27,7 @@ public partial class LevelLoader : Node
         "res://Scenes/Actors/NPCs/nushi.tscn",
         "res://Scenes/Actors/NPCs/orange.tscn",
         "res://Scenes/Actors/NPCs/perpetual.tscn",
-        "res://Scenes/Actors/NPCs/platypustom.tscn",
+        "res://Scenes/Actors/NPCs/lyu.tscn",
         "res://Scenes/Actors/NPCs/ryzen.tscn",
         "res://Scenes/Actors/NPCs/ace.tscn",
         "res://Scenes/Actors/NPCs/actualSatan.tscn",

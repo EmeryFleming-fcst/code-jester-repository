@@ -13,11 +13,11 @@ public static class ArtworkStatics
     private static readonly Dictionary<string, ArtworkData> ArtworkDatabase = new()
     {
         {
-            "Cheetah",
+            "Lyu",
             new ArtworkData // TODO
             {
                 ArtWorkTexturePath = "res://Assets/DELETELATER/6b1da446804fe_og.jpg",
-                CommissionerName = "CheetahDude",
+                CommissionerName = "Lyu",
                 ArtistName = "Pipi"
             }
         },
@@ -94,11 +94,11 @@ public static class ArtworkStatics
             }
         },
         {
-            "Platy",
+            "Cheetah",
             new ArtworkData
             {
                 ArtWorkTexturePath = "res://Assets/Gifts/platypustom_gift_by_mame.jpg",
-                CommissionerName = "Platyplustom",
+                CommissionerName = "CheetahDude",
                 ArtistName = "Mame"
             }
         },

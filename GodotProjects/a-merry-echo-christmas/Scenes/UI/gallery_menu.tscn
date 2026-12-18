@@ -463,6 +463,37 @@ theme_override_constants/shadow_outline_size = 2
 text = "Konzu"
 horizontal_alignment = 1
 
+[node name="GalleryButton12" type="TextureButton" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=1937265015]
+self_modulate = Color(1, 1, 1, 0.5882353)
+layout_mode = 2
+texture_normal = ExtResource("6_bcn4o")
+script = ExtResource("7_5b1dk")
+GiftTag = "Lyu"
+modulationAlphaValue = 0.5
+
+[node name="NameLabel" type="Label" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton12" unique_id=1745176055]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -17.0
+offset_top = -10.5
+offset_right = 17.0
+offset_bottom = 10.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_outline_size = 2
+text = "Lyu"
+horizontal_alignment = 1
+
 [node name="GalleryButton9" type="TextureButton" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=249739826]
 self_modulate = Color(1, 1, 1, 0.5882353)
 layout_mode = 2
@@ -554,37 +585,6 @@ theme_override_constants/shadow_offset_y = 1
 theme_override_constants/outline_size = 2
 theme_override_constants/shadow_outline_size = 2
 text = "PerpetualFlaw"
-horizontal_alignment = 1
-
-[node name="GalleryButton12" type="TextureButton" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=1937265015]
-self_modulate = Color(1, 1, 1, 0.5882353)
-layout_mode = 2
-texture_normal = ExtResource("6_bcn4o")
-script = ExtResource("7_5b1dk")
-GiftTag = "Platy"
-modulationAlphaValue = 0.5
-
-[node name="NameLabel" type="Label" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton12" unique_id=1745176055]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -17.0
-offset_top = -10.5
-offset_right = 17.0
-offset_bottom = 10.5
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_offset_x = 2
-theme_override_constants/shadow_offset_y = 1
-theme_override_constants/outline_size = 2
-theme_override_constants/shadow_outline_size = 2
-text = "Platypustom"
 horizontal_alignment = 1
 
 [node name="GalleryButton13" type="TextureButton" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=1193386494]

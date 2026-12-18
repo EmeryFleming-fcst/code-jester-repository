@@ -1,20 +1,20 @@
 [gd_scene format=3 uid="uid://dv71m1ce1wxk6"]
 
-[ext_resource type="Script" uid="uid://ddh6mpb661pya" path="res://Scripts/Actors/ASubwoofer.cs" id="1_dcp05"]
-[ext_resource type="Texture2D" uid="uid://jnpce0ipqph6" path="res://Assets/SubwoofersWalking/BaseWoofer/BaseWoofer1.png" id="2_dcp05"]
-[ext_resource type="Texture2D" uid="uid://bsp5dy2ec0red" path="res://Assets/Subwoofers Pull/Subwoofer/Woofer1.png" id="3_my2mw"]
-[ext_resource type="Texture2D" uid="uid://b2nv231apv7l7" path="res://Assets/Subwoofers Pull/Subwoofer/Woofer2.png" id="4_kb4rj"]
-[ext_resource type="Texture2D" uid="uid://bubcif3naut64" path="res://Assets/Subwoofers Pull/Subwoofer/Woofer3.png" id="5_vpx2n"]
-[ext_resource type="Texture2D" uid="uid://bn4eakb66c8pi" path="res://Assets/Subwoofers Pull/Subwoofer/Woofer4.png" id="6_i6mgc"]
-[ext_resource type="Texture2D" uid="uid://ctrhwfglrucvl" path="res://Assets/SubwoofersWalking/BaseWoofer/BaseWoofer2.png" id="7_x7suo"]
-[ext_resource type="Texture2D" uid="uid://iw5w6n2qghb0" path="res://Assets/SubwoofersWalking/BaseWoofer/BaseWoofer3.png" id="8_i5wju"]
-[ext_resource type="Texture2D" uid="uid://du7myretxm5pp" path="res://Assets/SubwoofersWalking/BaseWoofer/BaseWoofer4.png" id="9_wsgya"]
-[ext_resource type="Texture2D" uid="uid://c1j8sy7fyssk4" path="res://Assets/Subwoofers Pull/Shadow1.png" id="10_gtqfn"]
-[ext_resource type="Texture2D" uid="uid://dwbe6j74bi3m6" path="res://Assets/Subwoofers Pull/Shadow2.png" id="11_l12ey"]
-[ext_resource type="Texture2D" uid="uid://bsej8250pm7dc" path="res://Assets/Subwoofers Pull/Shadow3.png" id="12_n0fsf"]
-[ext_resource type="Texture2D" uid="uid://dn25jnf4xiayf" path="res://Assets/Subwoofers Pull/Shadow4.png" id="13_7rvbk"]
-[ext_resource type="Script" uid="uid://c622t26ln2q0x" path="res://Scripts/Modules/Movement/MMovementModule.cs" id="14_mwsaf"]
-[ext_resource type="Script" uid="uid://mjehctlycg7w" path="res://Scripts/Modules/Movement/FLinearDirectionalMovementFragment.cs" id="15_yq3cb"]
+[ext_resource type="Script" uid="uid://ddh6mpb661pya" path="res://Scripts/Actors/ASubwoofer.cs" id="1_64hrk"]
+[ext_resource type="Texture2D" uid="uid://2hoapqc7li14" path="res://Assets/SubwoofersWalking/Lyu/Lyu1.png" id="2_n3jsl"]
+[ext_resource type="Texture2D" uid="uid://cagetc3rtp7bb" path="res://Assets/Subwoofers Pull/Lyu/LyuPull1.png" id="3_emkag"]
+[ext_resource type="Texture2D" uid="uid://b2148hs86y14m" path="res://Assets/Subwoofers Pull/Lyu/LyuPull2.png" id="4_ndkls"]
+[ext_resource type="Texture2D" uid="uid://cwy7uyknw3xme" path="res://Assets/Subwoofers Pull/Lyu/LyuPull3.png" id="5_06l2b"]
+[ext_resource type="Texture2D" uid="uid://8lhlhpplvv2v" path="res://Assets/Subwoofers Pull/Lyu/LyuPull4.png" id="6_fhcra"]
+[ext_resource type="Texture2D" uid="uid://hfiah1xxcyja" path="res://Assets/SubwoofersWalking/Lyu/Lyu2.png" id="7_mfswd"]
+[ext_resource type="Texture2D" uid="uid://0myay6nvsj1s" path="res://Assets/SubwoofersWalking/Lyu/Lyu3.png" id="8_uwmbd"]
+[ext_resource type="Texture2D" uid="uid://dubqy3wbuyq1h" path="res://Assets/SubwoofersWalking/Lyu/Lyu4.png" id="9_rj583"]
+[ext_resource type="Texture2D" uid="uid://c1j8sy7fyssk4" path="res://Assets/Subwoofers Pull/Shadow1.png" id="10_fpxju"]
+[ext_resource type="Texture2D" uid="uid://dwbe6j74bi3m6" path="res://Assets/Subwoofers Pull/Shadow2.png" id="11_uq0y5"]
+[ext_resource type="Texture2D" uid="uid://bsej8250pm7dc" path="res://Assets/Subwoofers Pull/Shadow3.png" id="12_qwjud"]
+[ext_resource type="Texture2D" uid="uid://dn25jnf4xiayf" path="res://Assets/Subwoofers Pull/Shadow4.png" id="13_bbprf"]
+[ext_resource type="Script" uid="uid://c622t26ln2q0x" path="res://Scripts/Modules/Movement/MMovementModule.cs" id="14_fks1w"]
+[ext_resource type="Script" uid="uid://mjehctlycg7w" path="res://Scripts/Modules/Movement/FLinearDirectionalMovementFragment.cs" id="15_b6vqi"]
 
 [sub_resource type="Animation" id="Animation_vudax"]
 resource_name = "Jump"
@@ -31,7 +31,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.099999994, 0.19999999, 0.3),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [ExtResource("3_my2mw"), ExtResource("4_kb4rj"), ExtResource("5_vpx2n"), ExtResource("6_i6mgc")]
+"values": [ExtResource("3_emkag"), ExtResource("4_ndkls"), ExtResource("5_06l2b"), ExtResource("6_fhcra")]
 }
 
 [sub_resource type="Animation" id="Animation_uruh3"]
@@ -46,7 +46,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("2_dcp05")]
+"values": [ExtResource("2_n3jsl")]
 }
 
 [sub_resource type="Animation" id="Animation_op154"]
@@ -64,7 +64,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.099999994, 0.19999999, 0.3),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [ExtResource("2_dcp05"), ExtResource("7_x7suo"), ExtResource("8_i5wju"), ExtResource("9_wsgya")]
+"values": [ExtResource("2_n3jsl"), ExtResource("7_mfswd"), ExtResource("8_uwmbd"), ExtResource("9_rj583")]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_tlwek"]
@@ -86,7 +86,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("10_gtqfn")]
+"values": [ExtResource("10_fpxju")]
 }
 
 [sub_resource type="Animation" id="Animation_y2mag"]
@@ -103,7 +103,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.099999994, 0.19999999, 0.3, 0.39999998),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
-"values": [ExtResource("10_gtqfn"), ExtResource("11_l12ey"), ExtResource("12_n0fsf"), ExtResource("13_7rvbk"), null]
+"values": [ExtResource("10_fpxju"), ExtResource("11_uq0y5"), ExtResource("12_qwjud"), ExtResource("13_bbprf"), null]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_hpi41"]
@@ -116,18 +116,18 @@ _data = {
 radius = 20.0
 height = 40.0
 
-[node name="Platypustom" type="CharacterBody2D" unique_id=1396837506 node_paths=PackedStringArray("shadowSprite", "baseAnimationPlayer", "shadowAnimationPlayer", "visibleOnScreenNotifier2D", "baseSprite", "movementModule")]
+[node name="Lyu" type="CharacterBody2D" unique_id=1396837506 node_paths=PackedStringArray("shadowSprite", "baseAnimationPlayer", "shadowAnimationPlayer", "visibleOnScreenNotifier2D", "baseSprite", "movementModule")]
 z_index = 10
 z_as_relative = false
 collision_layer = 2
 collision_mask = 0
 motion_mode = 1
-script = ExtResource("1_dcp05")
+script = ExtResource("1_64hrk")
 shadowSprite = NodePath("Shadow")
 baseAnimationPlayer = NodePath("Body/BodyAnimator")
 shadowAnimationPlayer = NodePath("Shadow/ShadowAnimator")
 visibleOnScreenNotifier2D = NodePath("VisibleOnScreenNotifier2D")
-giftCode = "Platy"
+giftCode = "Lyu"
 baseSprite = NodePath("Body")
 movementModule = NodePath("MovementModule")
 processingFragmentType = 1
@@ -137,7 +137,7 @@ movementSpeed = 75.0
 [node name="Body" type="Sprite2D" parent="." unique_id=797575086]
 z_index = 4
 position = Vector2(0, -61)
-texture = ExtResource("2_dcp05")
+texture = ExtResource("2_n3jsl")
 
 [node name="BodyAnimator" type="AnimationPlayer" parent="Body" unique_id=2082041060]
 root_node = NodePath("../..")
@@ -145,7 +145,7 @@ libraries/ = SubResource("AnimationLibrary_tlwek")
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=291681455]
 z_index = 3
-texture = ExtResource("10_gtqfn")
+texture = ExtResource("10_fpxju")
 
 [node name="ShadowAnimator" type="AnimationPlayer" parent="Shadow" unique_id=1749866038]
 libraries/ = SubResource("AnimationLibrary_hpi41")
@@ -155,10 +155,10 @@ position = Vector2(0, -8)
 shape = SubResource("CapsuleShape2D_3fygf")
 
 [node name="MovementModule" type="Node" parent="." unique_id=102758413]
-script = ExtResource("14_mwsaf")
+script = ExtResource("14_fks1w")
 
 [node name="LinearMovement" type="Node" parent="MovementModule" unique_id=1785196200]
-script = ExtResource("15_yq3cb")
+script = ExtResource("15_b6vqi")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1380274379]
 rect = Rect2(-198, -120, 396, 136)
