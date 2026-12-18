@@ -51,11 +51,10 @@ public partial class Bootstrapper : Node
     /// <inheritdoc/>
     public override void _Ready()
     {
+        ArtworkStatics.PrewarmArtworkStatics();
         TryLoadSaveData();
         InitializeBackgroundScene();
         InitializeMainMenuScene();
-        
-        ArtworkStatics.PrewarmArtworkStatics();
         
         base._Ready();
         

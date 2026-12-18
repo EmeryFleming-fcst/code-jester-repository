@@ -18,6 +18,10 @@ config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 
 buses/default_bus_layout="res://GodotFiles/default_bus_layout.tres"
 
+[autoload]
+
+AudioModule="*uid://d3uiplky1elg4"
+
 [display]
 
 window/size/viewport_width=640
