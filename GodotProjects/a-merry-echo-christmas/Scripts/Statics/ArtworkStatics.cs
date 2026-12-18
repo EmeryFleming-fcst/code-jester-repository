@@ -76,12 +76,12 @@ public static class ArtworkStatics
             }
         },
         {
-            "Perpetual", // TODO
+            "Perpetual",
             new ArtworkData
             {
-                ArtWorkTexturePath = "res://Assets/DELETELATER/6b1da446804fe_og.jpg",
-                CommissionerName = "PerpetualFlaw",
-                ArtistName = "Pipi"
+                ArtWorkTexturePath = "res://Assets/Gifts/Perpetual_gift_by_Psypolo.jpg",
+                CommissionerName = "Perpetual****",
+                ArtistName = "Psypolo"
             }
         },
         {
