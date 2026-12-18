@@ -522,7 +522,7 @@ theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 1
 theme_override_constants/outline_size = 2
 theme_override_constants/shadow_outline_size = 2
-text = "Nushi"
+text = "NushiSushi"
 horizontal_alignment = 1
 
 [node name="GalleryButton10" type="TextureButton" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=1777046770]
@@ -584,7 +584,7 @@ theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 1
 theme_override_constants/outline_size = 2
 theme_override_constants/shadow_outline_size = 2
-text = "PerpetualFlaw"
+text = "Perpetual****"
 horizontal_alignment = 1
 
 [node name="GalleryButton13" type="TextureButton" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=1193386494]

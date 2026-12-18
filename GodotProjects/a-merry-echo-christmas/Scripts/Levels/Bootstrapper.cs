@@ -1,5 +1,6 @@
 using System;
 using Chimera.Animations;
+using Chimera.Modules;
 using Chimera.Statics;
 using Chimera.UI;
 using Chimera.Utilities;
@@ -14,7 +15,13 @@ public partial class Bootstrapper : Node
     #region CONSTANT VARIABLES
 
     private string saveDataPath = OS.GetExecutablePath().GetBaseDir().PathJoin("settings.cfg");
-    
+
+    private static readonly string[] PreloadedAudio = [
+        "res://Assets/Audio/Ambience.wav",
+        "res://Assets/Audio/Chasing_Cackler.mp3",
+        "res://Assets/Audio/Footsteps.wav"
+    ];
+
     #endregion
     
     #region EXPORT VARIABLES
@@ -55,6 +62,7 @@ public partial class Bootstrapper : Node
         TryLoadSaveData();
         InitializeBackgroundScene();
         InitializeMainMenuScene();
+        InitializeAudioModule();
         
         base._Ready();
         
@@ -67,6 +75,8 @@ public partial class Bootstrapper : Node
         UninitializeBackgroundScene();
         UninitializeMainLevelScene();
         UninitializeMainMenuScene();
+        UninitializeAudioModule();
+        
         base._ExitTree();
         
     } // end method
@@ -108,6 +118,8 @@ public partial class Bootstrapper : Node
     /// </summary>
     private void UninitializeMainLevelScene()
     {
+        if (mainLevel == null) return;
+        
         mainLevel.OnReadyToReturnToMainMenu -= HandleOnReadyToReturnToMainMenu;
         mainLevel?.QueueFree();
         mainLevel = null;
@@ -119,6 +131,8 @@ public partial class Bootstrapper : Node
     /// </summary>
     private void UninitializeMainMenuScene()
     {
+        if (mainMenu == null) return;
+        
         mainMenu.OnStartGameBtnPressed -= HandleOnStartGameBtnPressed;
         mainMenu.OnReadyToCloseGame -= HandleOnReadyToCloseGamePressed;
         mainMenu.OnSettingsMenuClosed -= HandleOnSettingsMenuClosed;
@@ -153,6 +167,25 @@ public partial class Bootstrapper : Node
         backgroundAnimatorComponent?.StopAnimation();
         backgroundAnimatorComponent?.QueueFree();
         backgroundAnimatorComponent = null;
+        
+    } // end method
+
+    /// <summary>
+    /// Initializes the audio module.
+    /// </summary>
+    private void InitializeAudioModule()
+    {
+        AudioModule.Instance.PreloadAudioStreams(PreloadedAudio);
+        AudioModule.Instance.PlayAmbienceChannel(true, 3.0f);
+        
+    } // end method
+
+    /// <summary>
+    /// Uninitializes the audio module.
+    /// </summary>
+    private void UninitializeAudioModule()
+    {
+        AudioModule.Instance.FlushAllCachedAudioStreams();
         
     } // end method
 
@@ -238,16 +271,14 @@ public partial class Bootstrapper : Node
             // Save the settings.
             SaveGame(saveData);
             
+            // Apply the settings
+            TryApplySettings(saveData);
         }
         else
         {
-            GD.Print("Data Successfully loaded");
             // Load the settings
             TryLoadSettings();
         }
-
-        // Apply the settings
-        TryApplySettings(saveData);
         
     } // end method
     
@@ -264,9 +295,9 @@ public partial class Bootstrapper : Node
         int masterBusIndex = AudioServer.GetBusIndex("Master");
         int musicBusIndex = AudioServer.GetBusIndex("Music");
         int sfxBusIndex = AudioServer.GetBusIndex("SFX");
-        AudioServer.SetBusVolumeDb(masterBusIndex, data.MasterVolume);
-        AudioServer.SetBusVolumeDb(musicBusIndex, data.MusicVolume);
-        AudioServer.SetBusVolumeDb(sfxBusIndex, data.SfxVolume);
+        AudioServer.SetBusVolumeDb(masterBusIndex, Mathf.LinearToDb(data.MasterVolume));
+        AudioServer.SetBusVolumeDb(musicBusIndex, Mathf.LinearToDb(data.MusicVolume));
+        AudioServer.SetBusVolumeDb(sfxBusIndex, Mathf.LinearToDb(data.SfxVolume));
         
         // Windowed information
         if (data.WindowMode == EWindowMode.Fullscreen)
@@ -341,6 +372,8 @@ public partial class Bootstrapper : Node
             windowMode,
             windowResolution
         );
+        
+        TryApplySettings(saveData);
 
     } // end method
     

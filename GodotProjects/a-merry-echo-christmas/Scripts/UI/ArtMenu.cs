@@ -1,6 +1,7 @@
 using Godot;
 using System;
 using Chimera.Components;
+using Chimera.Modules;
 using Chimera.Statics;
 using Chimera.Utilities;
 namespace Chimera.UI;
@@ -44,7 +45,6 @@ public partial class ArtMenu : CanvasLayer
         presentAnimationPlayer.AnimationFinished += HandleOnAnimationFinished;
         
         SetArtworkInformation("Jem");
-        LoadArtworkDisplay();
         
         base._Ready();
         
@@ -90,6 +90,7 @@ public partial class ArtMenu : CanvasLayer
         presentAnimationPlayer.Stop();
         artworkAnimationPlayer.Stop();
         presentAnimationPlayer.Play(AnimationStatics.CLOSE_GIFT);
+        AudioModule.Instance.PlayNotifyChannelTwo("res://Assets/Audio/BX_Open_Start.wav");
         
     } // end method
     
@@ -119,6 +120,7 @@ public partial class ArtMenu : CanvasLayer
 
         presentAnimationPlayer.Play(AnimationStatics.OPEN_GIFT);
         artworkAnimationPlayer.Play(AnimationStatics.FADE_IN);
+        AudioModule.Instance.PlayNotifyChannelTwo("res://Assets/Audio/BX_Open_Final.wav", true);
         
     } // end method
     

@@ -222,6 +222,7 @@ stretch_mode = 4
 script = ExtResource("4_juowy")
 animationPlayer = NodePath("StartButtonAnimation")
 modulationAlphaValue = 0.8
+buttonPressedSound = "res://Assets/Audio/UI_Btn_Start.wav"
 
 [node name="StartButtonAnimation" type="AnimationPlayer" parent="MainMenu/HBoxContainer/VBoxContainer/StartButton" unique_id=29640416]
 libraries/ = SubResource("AnimationLibrary_j2g7l")

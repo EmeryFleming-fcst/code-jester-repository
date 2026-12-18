@@ -18,10 +18,18 @@ public partial class TrackerController : Node2D, IProcessingFragment
     
     #endregion
     
+    #region CONSTANT VARIABLES
+
+    private const float MovementStopDelay = 0.1f;
+    private const float MovementThreshold = 0.01f;
+    
+    #endregion
+    
     #region EXPORT VARIABLES
 
     [ExportGroup("Components")]
     [Export] private AnimationPlayer animationPlayer;
+    [Export] private AudioStreamPlayer2D clawAudioStreamPlayer;
     
     [ExportGroup("Processing Settings")]
     [Export] private EProcessingFragmentType processingFragmentType;
@@ -41,8 +49,14 @@ public partial class TrackerController : Node2D, IProcessingFragment
     #endregion
     
     #region PRIVATE VARIABLES
-    
+
+    private Vector2 targetLastPosition;
+    private Tween loweringTween;
+    private AudioStream clawMove;
+    private AudioStream clawLower;
+    private AudioStream clawGrab;
     private bool canTrack;
+    private float movementStopTimer;
     
     #endregion
     
@@ -95,7 +109,10 @@ public partial class TrackerController : Node2D, IProcessingFragment
     public void Initialize(Node2D targetToTrack)
     {
         target = targetToTrack;
+        PreLoadAudioStreams();
+        clawAudioStreamPlayer.Stream = clawMove;
         canTrack = true;
+        targetLastPosition = targetToTrack.GlobalPosition;
 
     } // end method
     
@@ -125,7 +142,25 @@ public partial class TrackerController : Node2D, IProcessingFragment
             lockXAxis ? GlobalPosition.X : targetPosition.X + xOffset,
             lockYAxis ? GlobalPosition.Y : targetPosition.Y + yOffset
         );
+
+        bool targetMoving =
+            targetPosition.DistanceSquaredTo(targetLastPosition) > MovementThreshold;
+
+        if (targetMoving)
+        {
+            movementStopTimer = MovementStopDelay;
+            
+            if(!clawAudioStreamPlayer.IsPlaying()) clawAudioStreamPlayer.Play();
+        }
+        else if (clawAudioStreamPlayer.IsPlaying())
+        {
+            movementStopTimer -= (float)GetPhysicsProcessDeltaTime();
+            
+            if(movementStopTimer <= 0) clawAudioStreamPlayer.Stop();
+        }
         
+        targetLastPosition = targetPosition;
+
     } // end method
 
     /// <summary>
@@ -134,12 +169,22 @@ public partial class TrackerController : Node2D, IProcessingFragment
     private void TrackToTargetOverTime()
     {
         canTrack = false;
+
+        if (loweringTween != null && loweringTween.IsRunning()) return;
         
-        Tween tween = GetTree().CreateTween();
+        loweringTween = GetTree().CreateTween();
         Vector2 startingPosition = GlobalPosition;
+
+        loweringTween.TweenCallback(Callable.From(() =>
+        {
+            clawAudioStreamPlayer.Stop();
+            clawAudioStreamPlayer.Stream = clawLower;
+            clawAudioStreamPlayer.Play();
+
+        }));
         
         // Tween to the target.
-        tween.TweenProperty(
+        loweringTween.TweenProperty(
             this,
             "global_position",
             new Vector2(
@@ -149,37 +194,57 @@ public partial class TrackerController : Node2D, IProcessingFragment
             ).SetEase(Tween.EaseType.Out);
 
         // Fire an event whenever the tween is completed.
-        tween.TweenCallback(Callable.From(() =>
+        loweringTween.TweenCallback(Callable.From(() =>
         {
             OnTargetReached?.Invoke(this, EventArgs.Empty);
             animationPlayer.Play(AnimationStatics.JUMP);
+            clawAudioStreamPlayer.Stop();
+            clawAudioStreamPlayer.Stream = clawGrab;
+            clawAudioStreamPlayer.Play();
         }));
         
         // Add an interval
-        tween.TweenInterval(tweenIntervalDelay);
+        loweringTween.TweenInterval(tweenIntervalDelay);
         
         // Fire an event whenever the tween starts returning to it's starting position.
-        tween.TweenCallback(Callable.From(() =>
+        loweringTween.TweenCallback(Callable.From(() =>
         {
             OnTrackToTargetStartReturning?.Invoke(this, EventArgs.Empty);
+            clawAudioStreamPlayer.Stop();
+            clawAudioStreamPlayer.Stream = clawLower;
+            clawAudioStreamPlayer.Play();
         }));
         
         // Return to the starting position.
-        tween.TweenProperty(
+        loweringTween.TweenProperty(
             this,
             "global_position",
             startingPosition,
             tweenFromDuration
             ).SetEase(Tween.EaseType.InOut);
 
-        tween.TweenCallback(Callable.From(() =>
+        loweringTween.TweenCallback(Callable.From(() =>
         {
             canTrack = true;
             animationPlayer.Stop();
             OnTrackToTargetCompleted?.Invoke(this, EventArgs.Empty);
+            clawAudioStreamPlayer.Stop();
+            clawAudioStreamPlayer.Stream = clawMove;
+            loweringTween = null;
         }));
 
-        tween.Play();
+        loweringTween.Play();
+        
+    } // end method
+
+    /// <summary>
+    /// Preloads the audio streams.
+    /// </summary>
+    private void PreLoadAudioStreams()
+    {
+        clawMove = GD.Load<AudioStream>("res://Assets/Audio/Claw_Move.wav");
+        clawLower = GD.Load<AudioStream>("res://Assets/Audio/Claw_Lower.wav");
+        clawGrab = GD.Load<AudioStream>("res://Assets/Audio/Claw_Reach_Target.wav");
         
     } // end method
     

@@ -1,4 +1,5 @@
 ﻿using System;
+using Chimera.Modules;
 using Godot;
 using Chimera.Statics;
 namespace Chimera.Components;
@@ -50,6 +51,7 @@ public partial class CAnimatedTextureButton : CStaticTextureButton
     protected override void HandleOnButtonPressed()
     {
         animationPlayer.Play(AnimationStatics.BUTTON_PRESSED);
+        AudioModule.Instance.PlayButtonClickChannel(buttonPressedSound);
         
     } // end method
     

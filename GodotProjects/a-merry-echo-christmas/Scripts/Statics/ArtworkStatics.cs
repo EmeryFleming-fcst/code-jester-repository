@@ -34,7 +34,7 @@ public static class ArtworkStatics
             "Doom",
             new ArtworkData
             {
-                ArtWorkTexturePath = "res://Assets/Gifts/Doomturkey_gift_by_Nymph_Rhythm.png",
+                ArtWorkTexturePath = "res://Assets/Gifts/doomturkey_gift_by_Nymph_rhythm_2.png",
                 CommissionerName = "Doomturkey",
                 ArtistName = "Nymph Rhythm"
             }
@@ -61,8 +61,8 @@ public static class ArtworkStatics
             "Nushi",
             new ArtworkData
             {
-                ArtWorkTexturePath = "res://Assets/Gifts/44jem44_AND_NushiSushi_gift_by_Haniriko.png",
-                CommissionerName = "NushiSushi and 44jem44",
+                ArtWorkTexturePath = "res://Assets/Gifts/NushiSushi_comms.jpg",
+                CommissionerName = "NushiSushi",
                 ArtistName = "Haniriko"
             }
         },

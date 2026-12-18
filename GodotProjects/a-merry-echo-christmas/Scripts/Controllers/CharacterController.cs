@@ -145,10 +145,10 @@ public partial class CharacterController : AMovingActor
             if (queuedInputs.Count > 0)
             {
                 int lastIndex = queuedInputs.Count - 1;
-                
+
                 activeInputType = queuedInputs[lastIndex];
                 queuedInputs.RemoveAt(lastIndex);
-                
+
                 SetMovementDirection(activeInputType.Value);
             }
         }
@@ -168,7 +168,7 @@ public partial class CharacterController : AMovingActor
     public void HandleOnJumpPressed(object sender, InputTypeEventArgs args)
     {
         jumpPressedDelayTimer.Start();
-        
+
     } // end method
     
     /// <summary>

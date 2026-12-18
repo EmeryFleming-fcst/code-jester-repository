@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using Chimera.Modules;
 
 /// <summary>
 /// A component for a non-animated texture button.
@@ -16,6 +17,7 @@ public partial class CStaticTextureButton : TextureButton
 
     [Export] public string GiftTag { get; private set; }
     [Export] private float modulationAlphaValue;
+    [Export] protected string buttonPressedSound = "res://Assets/Audio/UI_Btn_Click.wav";
 
     #endregion
     
@@ -58,6 +60,7 @@ public partial class CStaticTextureButton : TextureButton
     protected virtual void HandleOnButtonPressed()
     {
         OnButtonPressed?.Invoke(this, GiftTag);
+        AudioModule.Instance.PlayButtonClickChannel(buttonPressedSound);
         
     } // end method
     
@@ -98,6 +101,7 @@ public partial class CStaticTextureButton : TextureButton
     private void HandleOnMouseEntered()
     {
         Modulate = new Color(Modulate, modulationAlphaValue);
+        AudioModule.Instance.PlayButtonHoverChannel("res://Assets/Audio/UI_Btn_Hover.wav", true);
 
     } // end method
     

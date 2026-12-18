@@ -1,6 +1,7 @@
 using Godot;
 using System;
 using Chimera.Components;
+using Chimera.Modules;
 using Chimera.Statics;
 using Chimera.Utilities;
 
@@ -185,11 +186,13 @@ public partial class GalleryMenu : CanvasLayer
                     IsCloseUpMenuEnabled = true;
                     closeUpGalleryImage.Texture = galleryImage.Texture;
                     closeUpMenu.SetVisible(true);
+                    AudioModule.Instance.PlayUserInterfaceWindowChannel("res://Assets/Audio/UI_WND_Open.wav");
                 }
                 else
                 {
                     IsCloseUpMenuEnabled = false;
                     closeUpMenu.SetVisible(false);
+                    AudioModule.Instance.PlayUserInterfaceWindowChannel("res://Assets/Audio/UI_WND_Close.wav");
                 }
             }
         }

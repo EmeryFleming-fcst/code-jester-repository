@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://b5034rhmuu2hp"]
+
+[ext_resource type="Script" uid="uid://d3uiplky1elg4" path="res://Scripts/Modules/Audio/AudioModule.cs" id="1_drpov"]
+[ext_resource type="AudioStream" uid="uid://u5mvt6miy2as" path="res://Assets/Audio/Ambience.wav" id="2_miu10"]
+[ext_resource type="AudioStream" uid="uid://dlcrqrg237ldu" path="res://Assets/Audio/Chasing_Cackler.mp3" id="2_nqfgc"]
+[ext_resource type="AudioStream" uid="uid://0ihcef1o23ay" path="res://Assets/Audio/UI_Btn_Hover.wav" id="3_miu10"]
+[ext_resource type="AudioStream" uid="uid://bw6mxvrknom88" path="res://Assets/Audio/Footsteps.wav" id="4_2r7c0"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_n1vyy"]
+random_pitch = 1.0594631
+random_volume_offset_db = 2.0
+streams_count = 1
+stream_0/stream = ExtResource("3_miu10")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_4sf2g"]
+random_pitch = 1.0594631
+random_volume_offset_db = 2.0
+
+[node name="AudioModule" type="Node" unique_id=2009765893 node_paths=PackedStringArray("notifyChannel", "notifyChannelTwo", "musicChannel", "ambienceChannel", "ambienceChannelTwo", "buttonHoverChannel", "buttonClickChannel", "userInterfaceWindowChannel")]
+script = ExtResource("1_drpov")
+notifyChannel = NodePath("NotifyChannel")
+notifyChannelTwo = NodePath("NotifyChannelTwo")
+musicChannel = NodePath("MusicChannel")
+ambienceChannel = NodePath("AmbienceChannel")
+ambienceChannelTwo = NodePath("AmbienceChannelTwo")
+buttonHoverChannel = NodePath("ButtonHoverChannel")
+buttonClickChannel = NodePath("ButtonClickChannel")
+userInterfaceWindowChannel = NodePath("UserInterfaceWindowChannel")
+
+[node name="NotifyChannel" type="AudioStreamPlayer" parent="." unique_id=2051496452]
+bus = &"SFX"
+
+[node name="NotifyChannelTwo" type="AudioStreamPlayer" parent="." unique_id=463640107]
+bus = &"SFX"
+
+[node name="MusicChannel" type="AudioStreamPlayer" parent="." unique_id=1526909474]
+process_mode = 3
+stream = ExtResource("2_nqfgc")
+bus = &"Music"
+parameters/looping = true
+
+[node name="AmbienceChannel" type="AudioStreamPlayer" parent="." unique_id=62462480]
+stream = ExtResource("2_miu10")
+bus = &"Music"
+
+[node name="AmbienceChannelTwo" type="AudioStreamPlayer" parent="." unique_id=102486770]
+stream = ExtResource("4_2r7c0")
+bus = &"Music"
+
+[node name="ButtonHoverChannel" type="AudioStreamPlayer" parent="." unique_id=1603009660]
+stream = SubResource("AudioStreamRandomizer_n1vyy")
+bus = &"SFX"
+
+[node name="ButtonClickChannel" type="AudioStreamPlayer" parent="." unique_id=677921517]
+stream = SubResource("AudioStreamRandomizer_4sf2g")
+bus = &"SFX"
+
+[node name="UserInterfaceWindowChannel" type="AudioStreamPlayer" parent="." unique_id=1288515630]
+bus = &"SFX"

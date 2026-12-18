@@ -20,7 +20,7 @@ buses/default_bus_layout="res://GodotFiles/default_bus_layout.tres"
 
 [autoload]
 
-AudioModule="*uid://d3uiplky1elg4"
+AudioModule="*uid://b5034rhmuu2hp"
 
 [display]
 

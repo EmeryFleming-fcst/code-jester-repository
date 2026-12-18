@@ -1,6 +1,7 @@
 using System;
 using Chimera.Components;
 using Chimera.Enums;
+using Chimera.Modules;
 using Chimera.Utilities;
 using Godot;
 namespace Chimera.UI;
@@ -188,12 +189,13 @@ public partial class MainMenu : Control
         {
             pauseMenu.SetVisible(true);
             mainMenu.SetVisible(false);
-            
+            AudioModule.Instance.PlayUserInterfaceWindowChannel("res://Assets/Audio/UI_WND_Open.wav");
         }
         else if (settingsMenu.Visible)
         {
             mainMenu.SetVisible(true);
             settingsMenu.SetVisible(false);
+            AudioModule.Instance.PlayUserInterfaceWindowChannel("res://Assets/Audio/UI_WND_Close.wav");
             
             // Intercept it to save
             SerializedSaveEventArgs args = new(settingsMenu.TryGetValueData());
@@ -204,11 +206,13 @@ public partial class MainMenu : Control
             if (galleryMenu.IsCloseUpMenuEnabled)
             {
                 galleryMenu.ExitGalleryMenuPopup();
+                AudioModule.Instance.PlayUserInterfaceWindowChannel("res://Assets/Audio/UI_WND_Close.wav");
             }
             else
             {
                 galleryMenu.SetVisible(false);
                 mainMenu.SetVisible(true);
+                AudioModule.Instance.PlayUserInterfaceWindowChannel("res://Assets/Audio/UI_WND_Close.wav");
             }
         }
         else
@@ -216,6 +220,7 @@ public partial class MainMenu : Control
             // In the pause menu.
             pauseMenu.SetVisible(false);
             mainMenu.SetVisible(true);
+            AudioModule.Instance.PlayUserInterfaceWindowChannel("res://Assets/Audio/UI_WND_Close.wav");
         }
         
     } // end method

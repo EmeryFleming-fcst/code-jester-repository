@@ -4,6 +4,7 @@ using Godot;
 using Chimera.Animations;
 using Chimera.Controllers;
 using Chimera.Enums;
+using Chimera.Modules;
 using Chimera.Modules.Input;
 using Chimera.Modules.Pooling;
 using Chimera.Modules.Processing;
@@ -84,7 +85,7 @@ public partial class LevelLoader : Node
     /// <summary>
     /// Called when the object is ready in the scene.
     /// </summary>
-    public override void _Ready()
+    public override async void _Ready()
     {
         halfWayPointOfScreen = GetViewport().GetVisibleRect().Size.Y;
         halfWayPointOfScreen -= halfWayPointOfScreen / 4;
@@ -107,6 +108,13 @@ public partial class LevelLoader : Node
         
         // Enable Subwoofer spawning.
         EnableEnemyProcessor();
+        
+        // Short delay.
+        await ToSignal(GetTree().CreateTimer(actorSpawnDelay), "timeout");
+        
+        AudioModule.Instance.PlayAmbienceChannelTwo(true, 5.0f);
+        AudioModule.Instance.PlayMusicChannel(true, 3.0f);
+        AudioModule.Instance.PlayNotifyChannel("res://Assets/Audio/Game_Start.wav");
 
     } // end method
 
@@ -124,6 +132,9 @@ public partial class LevelLoader : Node
         UninitializeCharacterController();
         UninitializeUniversalInputs();
         UninitializeEnemySpawners();
+        
+        AudioModule.Instance.PlayAmbienceChannelTwo(false);
+        AudioModule.Instance.PlayMusicChannel(false, 2.0f);
         
         base._ExitTree();
         
@@ -475,6 +486,7 @@ public partial class LevelLoader : Node
         if (GetTree().Paused)
         {
             pauseMenu.SetVisible(false);
+            AudioModule.Instance.PlayUserInterfaceWindowChannel("res://Assets/Audio/UI_WND_Close.wav");
             GetTree().SetPause(false);
             EnableEnemyProcessor();
             EnablePlayerProcessor();
@@ -484,6 +496,7 @@ public partial class LevelLoader : Node
         else
         {
             pauseMenu.SetVisible(true);
+            AudioModule.Instance.PlayUserInterfaceWindowChannel("res://Assets/Audio/UI_WND_Open.wav");
             GetTree().SetPause(true);
             DisableEnemyProcessor();
             DisablePlayerProcessor();
@@ -609,6 +622,8 @@ public partial class LevelLoader : Node
             trackerController.ZIndex = frontRowZIndex - 1;
         }
         
+        AudioModule.Instance.PlayNotifyChannel("res://Assets/Audio/SW_Collected.wav");
+        
     } // end method
 
     /// <summary>
@@ -641,6 +656,8 @@ public partial class LevelLoader : Node
     private void HandleArtMenuOnReadyToClose(object sender, EventArgs args)
     {
         DisableArtMenu();
+        
+        AudioModule.Instance.PlayUserInterfaceWindowChannel("res://Assets/Audio/UI_WND_Close.wav");
         
     } // end method
 
