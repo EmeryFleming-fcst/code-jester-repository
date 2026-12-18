@@ -4,12 +4,20 @@ using Chimera.Utilities;
 namespace Chimera.Statics;
 
 /// <summary>
-/// A static class that holds a database of Artwork Data.
+/// A static class that holds artwork data to be fed into various game systems.
+/// <para>
+/// <see cref="GetArtworkData"/> retrieves the Artwork Data 
+/// <see cref="PrewarmArtworkStatics"/> prewarms the Artwork Data 
+/// </para>
 /// </summary>
+/// <remarks>Prewarm the data to avoid hitches in frames</remarks>
 public static class ArtworkStatics
 {
     #region PRIVATE VARIABLES
     
+    /// <summary>
+    /// Holds the artwork data and the keys associated with the data.
+    /// </summary>
     private static readonly Dictionary<string, ArtworkData> ArtworkDatabase = new()
     {
         {
@@ -63,7 +71,7 @@ public static class ArtworkStatics
             {
                 ArtWorkTexturePath = "res://Assets/Gifts/NushiSushi_comms.jpg",
                 CommissionerName = "NushiSushi",
-                ArtistName = "Haniriko"
+                ArtistName = "Serearu"
             }
         },
         {
