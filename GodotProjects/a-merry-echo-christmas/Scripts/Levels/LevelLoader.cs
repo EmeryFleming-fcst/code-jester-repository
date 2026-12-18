@@ -113,7 +113,7 @@ public partial class LevelLoader : Node
         await ToSignal(GetTree().CreateTimer(actorSpawnDelay), "timeout");
         
         AudioModule.Instance.PlayAmbienceChannelTwo(true, 5.0f);
-        AudioModule.Instance.PlayMusicChannel(true, 3.0f);
+        AudioModule.Instance.PlayMusicChannel(true, 2.0f);
         AudioModule.Instance.PlayNotifyChannel("res://Assets/Audio/Game_Start.wav");
 
     } // end method
@@ -134,7 +134,7 @@ public partial class LevelLoader : Node
         UninitializeEnemySpawners();
         
         AudioModule.Instance.PlayAmbienceChannelTwo(false);
-        AudioModule.Instance.PlayMusicChannel(false, 2.0f);
+        AudioModule.Instance.PlayMusicChannel(false, 1.0f);
         
         base._ExitTree();
         

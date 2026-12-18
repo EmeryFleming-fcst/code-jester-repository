@@ -1,6 +1,7 @@
 using Godot;
 using System;
 using Chimera.Components;
+using Chimera.Modules;
 using Chimera.Statics;
 using Chimera.UI;
 using Chimera.Utilities;
@@ -189,6 +190,7 @@ public partial class SettingsMenu : CanvasLayer
         if (isLoadingData) return;
         
         AudioServer.SetBusVolumeDb(masterBusIndex, Mathf.LinearToDb((float)value));
+        AudioModule.Instance.PlayButtonClickChannel("res://Assets/Audio/UI_Btn_Click.wav");
         
     } // end method
     
@@ -201,6 +203,8 @@ public partial class SettingsMenu : CanvasLayer
         if (isLoadingData) return;
         
         AudioServer.SetBusVolumeDb(musicBusIndex, Mathf.LinearToDb((float)value));
+        AudioModule.Instance.PlayButtonClickChannel("res://Assets/Audio/UI_Btn_Click.wav");
+        
         
     } // end method
     
@@ -213,6 +217,8 @@ public partial class SettingsMenu : CanvasLayer
         if (isLoadingData) return;
         
         AudioServer.SetBusVolumeDb(sfxBusIndex, Mathf.LinearToDb((float)value));
+        AudioModule.Instance.PlayButtonClickChannel("res://Assets/Audio/UI_Btn_Click.wav");
+        
         
     } // end method
 
@@ -226,6 +232,7 @@ public partial class SettingsMenu : CanvasLayer
         
         // Stop duplicate presses.
         if (button.ButtonPressed && button == activeWindowButton) return;
+        AudioModule.Instance.PlayButtonClickChannel("res://Assets/Audio/UI_Btn_Click.wav");
         
         if (button == fullscreenButton)
         {
@@ -258,6 +265,7 @@ public partial class SettingsMenu : CanvasLayer
     private void HandleOnResolutionOptionItemSelected(long index)
     {
         if (isLoadingData) return;
+        AudioModule.Instance.PlayButtonClickChannel("res://Assets/Audio/UI_Btn_Click.wav");
         
         Vector2I newResolution = new(1920, 1080);
         
