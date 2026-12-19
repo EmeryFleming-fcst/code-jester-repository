@@ -61,7 +61,7 @@ public static class ArtworkStatics
             new ArtworkData
             {
                 ArtWorkTexturePath = "res://Assets/Gifts/44jem44_AND_NushiSushi_gift_by_Haniriko.png",
-                CommissionerName = "44jem44 and NushiSushi",
+                CommissionerName = "Jem and NushiSushi",
                 ArtistName = "Haniriko"
             }
         },
@@ -111,12 +111,12 @@ public static class ArtworkStatics
             }
         },
         {
-            "Gilcongane", // TODO
+            "Gilcongane",
             new ArtworkData
             {
-                ArtWorkTexturePath = "res://Assets/Gifts/Echo_Placeholder.png",
-                CommissionerName = "Gilcongane",
-                ArtistName = "Pipi"
+                ArtWorkTexturePath = "res://Assets/Gifts/gil_echo_gift.png",
+                CommissionerName = "Gil",
+                ArtistName = "zeranium17"
             }
         },
         {
@@ -129,12 +129,12 @@ public static class ArtworkStatics
             }
         },
         {
-            "Ace", // TODO
+            "Ace",
             new ArtworkData
             {
-                ArtWorkTexturePath = "res://Assets/Gifts/Echo_Placeholder.png",
+                ArtWorkTexturePath = "res://Assets/Gifts/Ace_EchoGift.png",
                 CommissionerName = "Ace",
-                ArtistName = "Pipi"
+                ArtistName = "a_kiribey"
             }
         },
         {
