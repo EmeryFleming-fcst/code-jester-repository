@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b2upj8xhamqd"
-path="res://.godot/imported/GilconganePull3.png-33c32bc2ed4926cc9d83894475aba3fc.ctex"
+uid="uid://unaa81thmwpn"
+path="res://.godot/imported/Gil3.png-1cf4e8df141af82fe1de59b2ef2ded83.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Subwoofers Pull/Gilcongane/GilconganePull3.png"
-dest_files=["res://.godot/imported/GilconganePull3.png-33c32bc2ed4926cc9d83894475aba3fc.ctex"]
+source_file="res://Assets/Subwoofers Pull/Gilcongane/Gil3.png"
+dest_files=["res://.godot/imported/Gil3.png-1cf4e8df141af82fe1de59b2ef2ded83.ctex"]
 
 [params]
 

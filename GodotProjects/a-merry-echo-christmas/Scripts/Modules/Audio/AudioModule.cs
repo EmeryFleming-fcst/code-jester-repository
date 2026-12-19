@@ -23,6 +23,7 @@ public partial class AudioModule : Node
     [Export] private AudioStreamPlayer ambienceChannelTwo;
     [Export] private AudioStreamPlayer buttonHoverChannel;
     [Export] private AudioStreamPlayer buttonClickChannel;
+    [Export] private AudioStreamPlayer buttonTickChannel;
     [Export] private AudioStreamPlayer userInterfaceWindowChannel;
     
     #endregion
@@ -224,8 +225,19 @@ public partial class AudioModule : Node
     {
         if(buttonClickChannel.IsPlaying() && !overrideSound) return;
         
-        buttonClickChannel.Stream = TryGetAudio(audioPath);
+        //buttonClickChannel.Stream = TryGetAudio(audioPath);
         buttonClickChannel.Play();
+        
+    } // end method
+
+    /// <summary>
+    /// Plays a sound through the button tick channel
+    /// </summary>
+    /// <param name="overrideSound">If true, any audio actively playing will be overridden</param>
+    public void PlayButtonTickChannel(bool overrideSound = false)
+    {
+        if(buttonTickChannel.IsPlaying() && !overrideSound) return;
+        buttonTickChannel.Play();
         
     } // end method
 

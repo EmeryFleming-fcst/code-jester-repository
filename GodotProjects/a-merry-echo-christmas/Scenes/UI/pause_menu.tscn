@@ -179,7 +179,6 @@ stretch_mode = 5
 script = ExtResource("5_yq7um")
 animationPlayer = NodePath("NoButtonPressed")
 modulationAlphaValue = 0.8
-buttonPressedSound = "res://Assets/Audio/UI_Btn_Cancel.wav"
 
 [node name="NoButtonPressed" type="AnimationPlayer" parent="InterfaceParent/Panel/VBoxContainer/HBoxContainer/NoButton" unique_id=1025303901]
 libraries/ = SubResource("AnimationLibrary_kxh81")

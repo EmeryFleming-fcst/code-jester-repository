@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://mbfcc3lckaps" path="res://Scripts/UI/ArtMenu.cs" id="1_wu82g"]
 [ext_resource type="Theme" uid="uid://bv0bsem7gwj8r" path="res://Scenes/UI/base_theme.tres" id="2_wu82g"]
 [ext_resource type="Texture2D" uid="uid://birly1ckq0fkl" path="res://Assets/User Interface/Gallery/box.png" id="3_ahfdf"]
-[ext_resource type="Texture2D" uid="uid://d1iir3tjv75b0" path="res://Assets/DELETELATER/6b1da446804fe_og.jpg" id="3_wu82g"]
 [ext_resource type="Texture2D" uid="uid://t3drj8en0tnq" path="res://Assets/Gift Animation/Closed/GifClosed2.png" id="4_sq1k3"]
 [ext_resource type="Texture2D" uid="uid://bgd141ureggud" path="res://Assets/User Interface/Return.png" id="5_mgijk"]
 [ext_resource type="Texture2D" uid="uid://bt5kgv2yknp61" path="res://Assets/Gift Animation/Closed/GifClosed3.png" id="5_yifgi"]
@@ -291,7 +290,6 @@ theme_override_constants/margin_bottom = 5
 texture_filter = 2
 custom_minimum_size = Vector2(400, 220)
 layout_mode = 2
-texture = ExtResource("3_wu82g")
 expand_mode = 1
 stretch_mode = 5
 

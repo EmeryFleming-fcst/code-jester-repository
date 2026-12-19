@@ -109,11 +109,13 @@ public partial class LevelLoader : Node
         // Enable Subwoofer spawning.
         EnableEnemyProcessor();
         
+        ToggleMouseCursor(false);
+        
         // Short delay.
         await ToSignal(GetTree().CreateTimer(actorSpawnDelay), "timeout");
         
         AudioModule.Instance.PlayAmbienceChannelTwo(true, 5.0f);
-        AudioModule.Instance.PlayMusicChannel(true, 2.0f);
+        AudioModule.Instance.PlayMusicChannel(true, 1.0f);
         AudioModule.Instance.PlayNotifyChannel("res://Assets/Audio/Game_Start.wav");
 
     } // end method
@@ -135,6 +137,8 @@ public partial class LevelLoader : Node
         
         AudioModule.Instance.PlayAmbienceChannelTwo(false);
         AudioModule.Instance.PlayMusicChannel(false, 1.0f);
+        AudioModule.Instance.StopNotifyChannel();
+        AudioModule.Instance.StopNotifyChannelTwo();
         
         base._ExitTree();
         
@@ -419,6 +423,7 @@ public partial class LevelLoader : Node
         isInArtMenu = false;
         
         artMenu.SetVisible(false);
+        ToggleMouseCursor(false);
 
         if (spawnerCount == 0)
         {
@@ -435,7 +440,6 @@ public partial class LevelLoader : Node
         EnableEnemyProcessor();
         EnablePlayerProcessor();
         inputModule.ToggleAllInputProcessing(true);
-
         
     } // end method
     
@@ -480,6 +484,7 @@ public partial class LevelLoader : Node
         if (isInArtMenu)
         {
             DisableArtMenu();
+            AudioModule.Instance.PlayUserInterfaceWindowChannel("res://Assets/Audio/UI_WND_Close.wav");
             return;
         }
         
@@ -487,6 +492,7 @@ public partial class LevelLoader : Node
         {
             pauseMenu.SetVisible(false);
             AudioModule.Instance.PlayUserInterfaceWindowChannel("res://Assets/Audio/UI_WND_Close.wav");
+            ToggleMouseCursor(false);
             GetTree().SetPause(false);
             EnableEnemyProcessor();
             EnablePlayerProcessor();
@@ -497,6 +503,7 @@ public partial class LevelLoader : Node
         {
             pauseMenu.SetVisible(true);
             AudioModule.Instance.PlayUserInterfaceWindowChannel("res://Assets/Audio/UI_WND_Open.wav");
+            ToggleMouseCursor(true);
             GetTree().SetPause(true);
             DisableEnemyProcessor();
             DisablePlayerProcessor();
@@ -591,6 +598,7 @@ public partial class LevelLoader : Node
         if (frag.IsReadyForDeletion)
         {
             EnableArtMenu((frag as ASubwoofer)?.GetIdenitifer());
+            ToggleMouseCursor(true);
         }
         
     } // end method
@@ -668,6 +676,7 @@ public partial class LevelLoader : Node
     /// <param name="args">The arguments passed by the sender</param>
     private void HandleOnReadyToReturnToMainMenu(object sender, EventArgs args)
     {
+        ToggleMouseCursor(true);
         OnReadyToReturnToMainMenu?.Invoke(this, true);
         
     } // end method
@@ -736,6 +745,30 @@ public partial class LevelLoader : Node
         victoryMenu.SetVisible(true);
         inputModule.ToggleInputProcessing(EInputType.Escape, false);
         
+    } // end method
+
+    /// <summary>
+    /// Toggles the mouse cursor on and off.
+    /// </summary>
+    /// <param name="cursorVisible">True if the mouse cursor should be visible, otherwise false</param>
+    private void ToggleMouseCursor(bool cursorVisible)
+    {
+        DisplayServer.WindowMode windowMode = DisplayServer.WindowGetMode();
+        
+        bool isFullscreen = windowMode == DisplayServer.WindowMode.ExclusiveFullscreen;
+        
+        if (isFullscreen)
+        {
+            Input.MouseMode = cursorVisible ? 
+                Input.MouseModeEnum.Confined : Input.MouseModeEnum.ConfinedHidden;
+            
+        }
+        else
+        {
+            Input.MouseMode = cursorVisible ? 
+                Input.MouseModeEnum.Visible : Input.MouseModeEnum.Hidden;
+        }
+
     } // end method
     
     #endregion

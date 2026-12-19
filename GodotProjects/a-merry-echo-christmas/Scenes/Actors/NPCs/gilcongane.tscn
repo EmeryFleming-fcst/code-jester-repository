@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://djnqroioqaim3"]
 
 [ext_resource type="Script" uid="uid://ddh6mpb661pya" path="res://Scripts/Actors/ASubwoofer.cs" id="1_o14j4"]
-[ext_resource type="Texture2D" uid="uid://b5pvh1l4agrdp" path="res://Assets/SubwoofersWalking/Gilcogane/Gil1.png" id="2_o14j4"]
-[ext_resource type="Texture2D" uid="uid://xgqqmc33locg" path="res://Assets/Subwoofers Pull/Gilcongane/GilconganePull1.png" id="3_r31ca"]
-[ext_resource type="Texture2D" uid="uid://csvrxa3d26mvg" path="res://Assets/Subwoofers Pull/Gilcongane/GilconganePull2.png" id="4_0u3xu"]
-[ext_resource type="Texture2D" uid="uid://b2upj8xhamqd" path="res://Assets/Subwoofers Pull/Gilcongane/GilconganePull3.png" id="5_yh08e"]
-[ext_resource type="Texture2D" uid="uid://ha3kq5ggyatl" path="res://Assets/Subwoofers Pull/Gilcongane/GilconganePull4.png" id="6_ogvxf"]
-[ext_resource type="Texture2D" uid="uid://bwsjw55h0ua5k" path="res://Assets/SubwoofersWalking/Gilcogane/Gil2.png" id="7_4ufrd"]
-[ext_resource type="Texture2D" uid="uid://cxssb7ced6a6d" path="res://Assets/SubwoofersWalking/Gilcogane/Gil3.png" id="8_6pjwn"]
-[ext_resource type="Texture2D" uid="uid://cjxjcw1s6espp" path="res://Assets/SubwoofersWalking/Gilcogane/Gil4.png" id="9_vn71f"]
+[ext_resource type="Texture2D" uid="uid://d1rp0jigl4lti" path="res://Assets/SubwoofersWalking/Gilcogane/Gil1.png" id="2_o14j4"]
+[ext_resource type="Texture2D" uid="uid://c4e51savyk3wh" path="res://Assets/Subwoofers Pull/Gilcongane/Gil1.png" id="3_o14j4"]
+[ext_resource type="Texture2D" uid="uid://cbf3a6fv0id11" path="res://Assets/Subwoofers Pull/Gilcongane/Gil2.png" id="4_r31ca"]
+[ext_resource type="Texture2D" uid="uid://unaa81thmwpn" path="res://Assets/Subwoofers Pull/Gilcongane/Gil3.png" id="5_0u3xu"]
+[ext_resource type="Texture2D" uid="uid://d0p65ew1oldyf" path="res://Assets/Subwoofers Pull/Gilcongane/Gil4.png" id="6_yh08e"]
+[ext_resource type="Texture2D" uid="uid://dw0lcrm4auqm0" path="res://Assets/SubwoofersWalking/Gilcogane/Gil2.png" id="7_4ufrd"]
+[ext_resource type="Texture2D" uid="uid://d0vyq4e4q6fsk" path="res://Assets/SubwoofersWalking/Gilcogane/Gil3.png" id="8_6pjwn"]
+[ext_resource type="Texture2D" uid="uid://bxqy3eltf1waq" path="res://Assets/SubwoofersWalking/Gilcogane/Gil4.png" id="9_vn71f"]
 [ext_resource type="Texture2D" uid="uid://c1j8sy7fyssk4" path="res://Assets/Subwoofers Pull/Shadow1.png" id="10_bmqdl"]
 [ext_resource type="Texture2D" uid="uid://dwbe6j74bi3m6" path="res://Assets/Subwoofers Pull/Shadow2.png" id="11_7y65m"]
 [ext_resource type="Texture2D" uid="uid://bsej8250pm7dc" path="res://Assets/Subwoofers Pull/Shadow3.png" id="12_6q2bj"]
@@ -31,7 +31,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.099999994, 0.19999999, 0.3),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [ExtResource("3_r31ca"), ExtResource("4_0u3xu"), ExtResource("5_yh08e"), ExtResource("6_ogvxf")]
+"values": [ExtResource("3_o14j4"), ExtResource("4_r31ca"), ExtResource("5_0u3xu"), ExtResource("6_yh08e")]
 }
 
 [sub_resource type="Animation" id="Animation_uruh3"]

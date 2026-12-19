@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d1iir3tjv75b0"
-path="res://.godot/imported/6b1da446804fe_og.jpg-844b658f6661b23982917b20c0e3078e.ctex"
+uid="uid://cviuoy0v1m70f"
+path="res://.godot/imported/Cursor.png-8dbc2ff1ad17817a233e71e52bc38d49.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/DELETELATER/6b1da446804fe_og.jpg"
-dest_files=["res://.godot/imported/6b1da446804fe_og.jpg-844b658f6661b23982917b20c0e3078e.ctex"]
+source_file="res://Assets/User Interface/Cursor.png"
+dest_files=["res://.godot/imported/Cursor.png-8dbc2ff1ad17817a233e71e52bc38d49.ctex"]
 
 [params]
 

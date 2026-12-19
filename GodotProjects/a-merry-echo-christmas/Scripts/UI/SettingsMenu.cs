@@ -59,6 +59,7 @@ public partial class SettingsMenu : CanvasLayer
         musicVolumeSlider.ValueChanged += HandleOnMusicVolumeChanged;
         sfxVolumeSlider.ValueChanged += HandleOnSfxVolumeChanged;
         resolutionOptionButton.ItemSelected += HandleOnResolutionOptionItemSelected;
+        resolutionOptionButton.Pressed += HandleOnResolutionOptionPressed;
 
         windowModeGroup = fullscreenButton.GetButtonGroup();
         windowModeGroup.Pressed += HandleOnWindowModeButtonGroupPressed;
@@ -77,6 +78,7 @@ public partial class SettingsMenu : CanvasLayer
         sfxVolumeSlider.ValueChanged -= HandleOnSfxVolumeChanged;
         windowModeGroup.Pressed -= HandleOnWindowModeButtonGroupPressed;
         resolutionOptionButton.ItemSelected -= HandleOnResolutionOptionItemSelected;
+        resolutionOptionButton.Pressed -= HandleOnResolutionOptionPressed;
         
         base._ExitTree();
         
@@ -190,7 +192,7 @@ public partial class SettingsMenu : CanvasLayer
         if (isLoadingData) return;
         
         AudioServer.SetBusVolumeDb(masterBusIndex, Mathf.LinearToDb((float)value));
-        AudioModule.Instance.PlayButtonClickChannel("res://Assets/Audio/UI_Btn_Click.wav");
+        AudioModule.Instance.PlayButtonTickChannel();
         
     } // end method
     
@@ -203,7 +205,7 @@ public partial class SettingsMenu : CanvasLayer
         if (isLoadingData) return;
         
         AudioServer.SetBusVolumeDb(musicBusIndex, Mathf.LinearToDb((float)value));
-        AudioModule.Instance.PlayButtonClickChannel("res://Assets/Audio/UI_Btn_Click.wav");
+        AudioModule.Instance.PlayButtonTickChannel();
         
         
     } // end method
@@ -217,8 +219,7 @@ public partial class SettingsMenu : CanvasLayer
         if (isLoadingData) return;
         
         AudioServer.SetBusVolumeDb(sfxBusIndex, Mathf.LinearToDb((float)value));
-        AudioModule.Instance.PlayButtonClickChannel("res://Assets/Audio/UI_Btn_Click.wav");
-        
+        AudioModule.Instance.PlayButtonTickChannel();
         
     } // end method
 
@@ -353,6 +354,15 @@ public partial class SettingsMenu : CanvasLayer
         return new SerializedSave(false, masterVolume, musicVolume, sfxVolume, windowMode, resolution);
         
     } // end method
+    
+    /// <summary>
+    /// Handler for the Pressed event fired by the option button.
+    /// </summary>
+    private void HandleOnResolutionOptionPressed()
+    {
+        AudioModule.Instance.PlayButtonClickChannel("res://Assets/Audio/UI_Btn_Click.wav");
+    }
+    // end method
 
     #endregion
 

@@ -24,7 +24,7 @@ public static class ArtworkStatics
             "Lyu",
             new ArtworkData // TODO
             {
-                ArtWorkTexturePath = "res://Assets/DELETELATER/6b1da446804fe_og.jpg",
+                ArtWorkTexturePath = "res://Assets/Gifts/Echo_Placeholder.png",
                 CommissionerName = "Lyu",
                 ArtistName = "Pipi"
             }
@@ -114,7 +114,7 @@ public static class ArtworkStatics
             "Gilcongane", // TODO
             new ArtworkData
             {
-                ArtWorkTexturePath = "res://Assets/DELETELATER/6b1da446804fe_og.jpg",
+                ArtWorkTexturePath = "res://Assets/Gifts/Echo_Placeholder.png",
                 CommissionerName = "Gilcongane",
                 ArtistName = "Pipi"
             }
@@ -123,7 +123,7 @@ public static class ArtworkStatics
             "ActualSatan", // TODO
             new ArtworkData
             {
-                ArtWorkTexturePath = "res://Assets/DELETELATER/6b1da446804fe_og.jpg",
+                ArtWorkTexturePath = "res://Assets/Gifts/Echo_Placeholder.png",
                 CommissionerName = "ActualSatan",
                 ArtistName = "Pipi"
             }
@@ -132,7 +132,7 @@ public static class ArtworkStatics
             "Ace", // TODO
             new ArtworkData
             {
-                ArtWorkTexturePath = "res://Assets/DELETELATER/6b1da446804fe_og.jpg",
+                ArtWorkTexturePath = "res://Assets/Gifts/Echo_Placeholder.png",
                 CommissionerName = "Ace",
                 ArtistName = "Pipi"
             }
@@ -141,7 +141,7 @@ public static class ArtworkStatics
             "Promising", // TODO
             new ArtworkData
             {
-                ArtWorkTexturePath = "res://Assets/DELETELATER/6b1da446804fe_og.jpg",
+                ArtWorkTexturePath = "res://Assets/Gifts/Echo_Placeholder.png",
                 CommissionerName = "Promi-sing",
                 ArtistName = "Pipi"
             }
