@@ -744,6 +744,7 @@ public partial class LevelLoader : Node
     {
         victoryMenu.SetVisible(true);
         inputModule.ToggleInputProcessing(EInputType.Escape, false);
+        ToggleMouseCursor(true);
         
     } // end method
 
