@@ -34,7 +34,9 @@ public partial class LevelLoader : Node
         "res://Scenes/Actors/NPCs/actualSatan.tscn",
         "res://Scenes/Actors/NPCs/gilcongane.tscn",
         "res://Scenes/Actors/NPCs/promi_sing.tscn",
-        "res://Scenes/Actors/NPCs/konzu.tscn"
+        "res://Scenes/Actors/NPCs/konzu.tscn",
+        "res://Scenes/Actors/NPCs/aeon.tscn",
+        "res://Scenes/Actors/NPCs/nailwind.tscn"
     ];
     
     #endregion

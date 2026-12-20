@@ -155,6 +155,24 @@ public static class ArtworkStatics
                 ArtistName = "Konzu"
             }
         },
+        {
+            "Aeon",
+            new ArtworkData
+            {
+                ArtWorkTexturePath = "res://Assets/Gifts/Aeon_echo_gift.jpg",
+                CommissionerName = "Aeon",
+                ArtistName = "Aeon"
+            }
+        },
+        {
+            "Nailwind",
+            new ArtworkData
+            {
+                ArtWorkTexturePath = "res://Assets/Gifts/nail_echo_gift.png",
+                CommissionerName = "nailwind",
+                ArtistName = "nailwind"
+            }
+        }
     };
     
     #endregion

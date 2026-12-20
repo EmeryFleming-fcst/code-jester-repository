@@ -113,8 +113,8 @@ _data = {
 }
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3fygf"]
-radius = 22.0
-height = 44.0
+radius = 14.0
+height = 28.0
 
 [node name="Doom" type="CharacterBody2D" unique_id=1396837506 node_paths=PackedStringArray("shadowSprite", "baseAnimationPlayer", "shadowAnimationPlayer", "visibleOnScreenNotifier2D", "baseSprite", "movementModule")]
 z_index = 10

@@ -52,8 +52,8 @@ radius = 27.0
 height = 74.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_c6k4t"]
-radius = 16.0
-height = 32.0
+radius = 11.0
+height = 22.0
 
 [node name="CharacterController" type="CharacterBody2D" unique_id=347922001 node_paths=PackedStringArray("animator", "detectionArea", "jumpPressedDelayTimer", "areaDetectionDurationTimer", "baseSprite", "movementModule")]
 collision_mask = 4
@@ -102,5 +102,5 @@ wait_time = 0.8
 one_shot = true
 
 [node name="TimeActive" type="Timer" parent="Timers" unique_id=1520850811]
-wait_time = 0.5
+wait_time = 0.15
 one_shot = true
