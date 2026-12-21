@@ -31,12 +31,15 @@ public partial class LevelLoader : Node
         "res://Scenes/Actors/NPCs/lyu.tscn",
         "res://Scenes/Actors/NPCs/ryzen.tscn",
         "res://Scenes/Actors/NPCs/ace.tscn",
-        "res://Scenes/Actors/NPCs/actualSatan.tscn",
         "res://Scenes/Actors/NPCs/gilcongane.tscn",
         "res://Scenes/Actors/NPCs/promi_sing.tscn",
         "res://Scenes/Actors/NPCs/konzu.tscn",
         "res://Scenes/Actors/NPCs/aeon.tscn",
-        "res://Scenes/Actors/NPCs/nailwind.tscn"
+        "res://Scenes/Actors/NPCs/nailwind.tscn",
+        "res://Scenes/Actors/NPCs/map.tscn",
+        "res://Scenes/Actors/NPCs/pallyden.tscn",
+        "res://Scenes/Actors/NPCs/sui.tscn",
+        "res://Scenes/Actors/NPCs/dennis.tscn"
     ];
     
     #endregion
@@ -56,6 +59,7 @@ public partial class LevelLoader : Node
     [Export] private int backRowZIndex;
     [Export] private int frontRowZIndex;
     [Export] private float movementSpeed;
+    [Export] private float movementSpeedBackRow;
 
     [ExportCategory("Scene Modules")] 
     [Export] private MInputModule inputModule;
@@ -542,7 +546,7 @@ public partial class LevelLoader : Node
         frag.OnReadyToDespawn += HandleOnReadyToDespawn;
         frag.OnReadyToDestroy += HandleOnReadyToDestroy;
         frag.ZIndex = backRowZIndex;
-        frag.SetMovementSpeed(movementSpeed);
+        frag.SetMovementSpeed(movementSpeedBackRow);
         frag.ToggleMovement(true);
 
     } // end method

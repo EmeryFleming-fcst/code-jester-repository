@@ -22,11 +22,11 @@ public static class ArtworkStatics
     {
         {
             "Lyu",
-            new ArtworkData // TODO
+            new ArtworkData
             {
-                ArtWorkTexturePath = "res://Assets/Gifts/Echo_Placeholder.png",
+                ArtWorkTexturePath = "res://Assets/Gifts/Lyu_gift_by_dolores669.png",
                 CommissionerName = "Lyu",
-                ArtistName = "Pipi"
+                ArtistName = "Dolores669"
             }
         },
         {
@@ -120,15 +120,6 @@ public static class ArtworkStatics
             }
         },
         {
-            "ActualSatan", // TODO
-            new ArtworkData
-            {
-                ArtWorkTexturePath = "res://Assets/Gifts/Echo_Placeholder.png",
-                CommissionerName = "ActualSatan",
-                ArtistName = "Pipi"
-            }
-        },
-        {
             "Ace",
             new ArtworkData
             {
@@ -142,8 +133,8 @@ public static class ArtworkStatics
             new ArtworkData
             {
                 ArtWorkTexturePath = "res://Assets/Gifts/Echo_Placeholder.png",
-                CommissionerName = "Promi-sing",
-                ArtistName = "Pipi"
+                CommissionerName = "Promi-sin-g",
+                ArtistName = "Promi-sin-g"
             }
         },
         {
@@ -172,7 +163,43 @@ public static class ArtworkStatics
                 CommissionerName = "nailwind",
                 ArtistName = "nailwind"
             }
-        }
+        },
+        {
+            "Map1066",
+            new ArtworkData
+            {
+                ArtWorkTexturePath = "res://Assets/Gifts/Map1066_gift_by_grennya.PNG",
+                CommissionerName = "Map1066",
+                ArtistName = "grennya"
+            }
+        },
+        {
+            "pallyden",
+            new ArtworkData
+            {
+                ArtWorkTexturePath = "res://Assets/Gifts/pallyden_echo_gift.png",
+                CommissionerName = "pallyden.",
+                ArtistName = "pallyden."
+            }
+        },
+        {
+            "Sui",
+            new ArtworkData
+            {
+                ArtWorkTexturePath = "res://Assets/Gifts/suimiru_echo_gift.jpg",
+                CommissionerName = "スイミル (Suimiru)",
+                ArtistName = "スイミル (Suimiru)"
+            }
+        },
+        {
+            "Dennis",
+            new ArtworkData
+            {
+                ArtWorkTexturePath = "res://Assets/Gifts/dennis_gift.png",
+                CommissionerName = "Dennis",
+                ArtistName = "Umeicon on flaticon.com"
+            }
+        },
     };
     
     #endregion

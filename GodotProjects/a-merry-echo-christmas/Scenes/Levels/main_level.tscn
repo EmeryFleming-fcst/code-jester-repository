@@ -20,6 +20,7 @@ spawnerCount = 2
 backRowZIndex = 10
 frontRowZIndex = 15
 movementSpeed = 125.0
+movementSpeedBackRow = 175.0
 inputModule = NodePath("Modules/MInputModule")
 playerProcessingModule = NodePath("Modules/PlayerProcessor")
 enemyProcessingModule = NodePath("Modules/EnemyProcessor")
@@ -72,6 +73,7 @@ z_as_relative = false
 z_as_relative = false
 position = Vector2(715, 235)
 scenes = PackedStringArray()
+MaxDelay = 2.0
 
 [node name="TrackerController" parent="Entities/SubwooferActors" unique_id=855480468 node_paths=PackedStringArray("target") instance=ExtResource("6_hmlj4")]
 z_index = 12
@@ -81,7 +83,7 @@ processingFragmentType = 1
 target = NodePath("../../Actors/CharacterController")
 lockYAxis = true
 yOffset = -100.0
-tweenToDuration = 0.8
+tweenToDuration = 1.0
 tweenIntervalDelay = 2.0
 tweenFromDuration = 1.5
 

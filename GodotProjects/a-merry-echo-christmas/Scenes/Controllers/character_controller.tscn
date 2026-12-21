@@ -98,7 +98,6 @@ shape = SubResource("CapsuleShape2D_c6k4t")
 [node name="Timers" type="Node" parent="." unique_id=619569493]
 
 [node name="WaitBeforeActive" type="Timer" parent="Timers" unique_id=806172749]
-wait_time = 0.8
 one_shot = true
 
 [node name="TimeActive" type="Timer" parent="Timers" unique_id=1520850811]

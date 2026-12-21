@@ -103,7 +103,7 @@ bg_color = Color(0, 0, 0, 0.84313726)
 process_mode = 3
 visible = false
 script = ExtResource("1_k2ed6")
-galleryButtons = [NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton1"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton2"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton3"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton4"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton5"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton6"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton7"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton8"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton9"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton10"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton11"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton12"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton13"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton14"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton15"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton16"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton17")]
+galleryButtons = [NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton1"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton2"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton3"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton4"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton5"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton6"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton7"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton8"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton9"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton10"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton11"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton12"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton13"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton14"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton15"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton16"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton17"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton18"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton19"), NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton20")]
 galleryImage = NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/PanelContainer/MarginContainer/ImageRectangle")
 returnButton = NodePath("ParentNode/MarginContainer/VBoxContainer/ReturnButton")
 commissionerLabel = NodePath("ParentNode/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainerComm/Commissioner Label")
@@ -244,37 +244,6 @@ theme_override_constants/shadow_outline_size = 2
 text = "Ace"
 horizontal_alignment = 1
 
-[node name="GalleryButton2" type="TextureButton" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=2146750220]
-self_modulate = Color(1, 1, 1, 0.5882353)
-layout_mode = 2
-texture_normal = ExtResource("6_bcn4o")
-script = ExtResource("7_5b1dk")
-GiftTag = "ActualSatan"
-modulationAlphaValue = 0.5
-
-[node name="NameLabel" type="Label" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton2" unique_id=1544618457]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -17.0
-offset_top = -10.5
-offset_right = 17.0
-offset_bottom = 10.5
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_offset_x = 2
-theme_override_constants/shadow_offset_y = 1
-theme_override_constants/outline_size = 2
-theme_override_constants/shadow_outline_size = 2
-text = "ActualSatan"
-horizontal_alignment = 1
-
 [node name="GalleryButton16" type="TextureButton" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=698147293]
 self_modulate = Color(1, 1, 1, 0.5882353)
 layout_mode = 2
@@ -366,6 +335,37 @@ theme_override_constants/shadow_offset_y = 1
 theme_override_constants/outline_size = 2
 theme_override_constants/shadow_outline_size = 2
 text = "Cixia"
+horizontal_alignment = 1
+
+[node name="GalleryButton2" type="TextureButton" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=2146750220]
+self_modulate = Color(1, 1, 1, 0.5882353)
+layout_mode = 2
+texture_normal = ExtResource("6_bcn4o")
+script = ExtResource("7_5b1dk")
+GiftTag = "Dennis"
+modulationAlphaValue = 0.5
+
+[node name="NameLabel" type="Label" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton2" unique_id=1544618457]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -17.0
+offset_top = -10.5
+offset_right = 17.0
+offset_bottom = 10.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_outline_size = 2
+text = "Dennis"
 horizontal_alignment = 1
 
 [node name="GalleryButton5" type="TextureButton" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=918119479]
@@ -523,6 +523,37 @@ theme_override_constants/shadow_outline_size = 2
 text = "Lyu"
 horizontal_alignment = 1
 
+[node name="GalleryButton18" type="TextureButton" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=1869176773]
+self_modulate = Color(1, 1, 1, 0.5882353)
+layout_mode = 2
+texture_normal = ExtResource("6_bcn4o")
+script = ExtResource("7_5b1dk")
+GiftTag = "Map1066"
+modulationAlphaValue = 0.5
+
+[node name="NameLabel" type="Label" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton18" unique_id=943439858]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -17.0
+offset_top = -10.5
+offset_right = 17.0
+offset_bottom = 10.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_outline_size = 2
+text = "Map1066"
+horizontal_alignment = 1
+
 [node name="GalleryButton17" type="TextureButton" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=649136829]
 self_modulate = Color(1, 1, 1, 0.5882353)
 layout_mode = 2
@@ -616,6 +647,37 @@ theme_override_constants/shadow_outline_size = 2
 text = "Orange"
 horizontal_alignment = 1
 
+[node name="GalleryButton19" type="TextureButton" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=627017426]
+self_modulate = Color(1, 1, 1, 0.5882353)
+layout_mode = 2
+texture_normal = ExtResource("6_bcn4o")
+script = ExtResource("7_5b1dk")
+GiftTag = "pallyden"
+modulationAlphaValue = 0.5
+
+[node name="NameLabel" type="Label" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton19" unique_id=1471381548]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -17.0
+offset_top = -10.5
+offset_right = 17.0
+offset_bottom = 10.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_outline_size = 2
+text = "pallyden."
+horizontal_alignment = 1
+
 [node name="GalleryButton11" type="TextureButton" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=445553327]
 self_modulate = Color(1, 1, 1, 0.5882353)
 layout_mode = 2
@@ -707,6 +769,37 @@ theme_override_constants/shadow_offset_y = 1
 theme_override_constants/outline_size = 2
 theme_override_constants/shadow_outline_size = 2
 text = "Ryzen"
+horizontal_alignment = 1
+
+[node name="GalleryButton20" type="TextureButton" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=1723351069]
+self_modulate = Color(1, 1, 1, 0.5882353)
+layout_mode = 2
+texture_normal = ExtResource("6_bcn4o")
+script = ExtResource("7_5b1dk")
+GiftTag = "Sui"
+modulationAlphaValue = 0.5
+
+[node name="NameLabel" type="Label" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/GalleryButton20" unique_id=210885514]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -17.0
+offset_top = -10.5
+offset_right = 17.0
+offset_bottom = 10.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_outline_size = 2
+text = "スイミル (Suimiru)"
 horizontal_alignment = 1
 
 [node name="GalleryButton15" type="TextureButton" parent="ParentNode/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=1604771895]
