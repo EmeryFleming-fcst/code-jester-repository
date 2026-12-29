@@ -90,4 +90,5 @@ Edit->Project Settings->Search "Anti Aliasing"->Set Anti-Aliasing Method to None
 --- 2.12: Black Screen when Pressing Play after placing down Player Start? Open up the BP_PlayerCharacter blueprint and rotate the camera on the Z Axis -90 degrees.
 ---- 2.15: If Collision is not working, make sure to check that all of the objects are on the same Y-Axis.
 ---- 2.19: Submit Finished Game Video
-
+--- 3.6: If Camera Black Screen -> Select CameraActor in Outliner -> Seach for Auto Activate for Player -> Player 0
+--- 3.9: Character Moving

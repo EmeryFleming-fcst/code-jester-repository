@@ -129,12 +129,12 @@ public static class ArtworkStatics
             }
         },
         {
-            "Promising", // TODO
+            "Promising",
             new ArtworkData
             {
-                ArtWorkTexturePath = "res://Assets/Gifts/Echo_Placeholder.png",
-                CommissionerName = "Promi-sin-g",
-                ArtistName = "Promi-sin-g"
+                ArtWorkTexturePath = "res://Assets/Gifts/RiverAxolotl_echo_gift.png",
+                CommissionerName = "RiverAxolotl",
+                ArtistName = "OG by Kumiko Takahashi"
             }
         },
         {
